@@ -94,6 +94,8 @@ export function dialogueSystem(args: {
   forbiddenTopics: string[];
   evidenceText?: string;
   summary: string;
+  /** Set when he is asked again about something he has already admitted. */
+  recall?: string;
 }): string {
   const npc = content.npc;
   const facts = args.allowedFacts.length
@@ -105,7 +107,7 @@ Who you are: ${npc.persona.en}
 
 THE GAME ENGINE HAS ALREADY DECIDED YOUR STRATEGY FOR THIS REPLY: ${args.behavior.toUpperCase()}.
 ${BEHAVIOR_GUIDE[args.behavior]}
-${args.admission ? `The admission you may make now: "${args.admission}"` : "You may NOT admit any part of the robbery in this reply."}
+${args.admission ? `The admission you may make now: "${args.admission}"` : args.recall ? `He is asking about something you have ALREADY admitted: "${args.recall}". Do not deny it or take it back. Repeat it briefly, tired, in your own words, and admit nothing new.` : "You may NOT admit any part of the robbery in this reply."}
 
 Your current state (0-100): fear ${args.state.fear}, trust in the scribe ${args.state.trust}, resolve ${args.state.resolve}, suspicion ${args.state.suspicion}, willingness to cooperate ${args.state.cooperation}. Let it colour your voice.
 ${args.evidenceText ? `The scribe is showing you: ${args.evidenceText}` : ""}

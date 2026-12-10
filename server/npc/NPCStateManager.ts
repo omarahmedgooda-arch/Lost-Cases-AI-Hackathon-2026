@@ -80,7 +80,8 @@ export function computeDelta(a: TurnAnalysis, m: NpcMemory): StateDelta {
       break;
   }
   if (a.flags.contradiction) {
-    d.resolve -= 10;
+    // Being caught in his own lie in front of the commission hits hard.
+    d.resolve -= 14;
     d.fear += 6;
   }
   if (a.flags.repetition) {
@@ -154,6 +155,11 @@ function pickSecret(a: TurnAnalysis, m: NpcMemory, state: NpcState): Secret | un
   return scored[0]?.s;
 }
 
+/** The admission he has already made that this question is about, if any. */
+export function revealedFor(a: TurnAnalysis, m: NpcMemory) {
+  return content.npc.secrets.filter((s) => m.revealed.includes(s.id)).find((s) => s.topics.some((t) => a.topics.includes(t)));
+}
+
 export function decide(a: TurnAnalysis, m: NpcMemory, state: NpcState): Decision {
   const { fear: F, trust: T, resolve: R, suspicion: S, cooperation: C } = state;
   const pressure = Math.min(strongEvidenceShown(m).length, 5) / 5;
@@ -183,8 +189,17 @@ export function decide(a: TurnAnalysis, m: NpcMemory, state: NpcState): Decision
     u.partial_confession = NEG;
     u.full_admission = NEG;
   }
+  // He remembers what he has already admitted: asked about it again, he does not deny it, he repeats it.
+  if (!secret && revealedFor(a, m)) {
+    u.partial_cooperation += 70;
+    u.denial -= 30;
+    u.deflection -= 20;
+  }
   // Fair play: when nothing incriminating is on the table, an honest question gets an honest (if guarded) answer.
-  if (asksSafe && a.intent !== "threat" && a.intent !== "accusation") u.partial_cooperation += 15;
+  if (asksSafe && a.intent !== "threat" && a.intent !== "accusation") {
+    u.partial_cooperation += 15;
+    u.denial -= 20; // there is nothing to deny about his name, his trade or the hard times
+  }
   // After the full admission he has nothing left to hide about the break-in; he answers, tired.
   if (m.fullAdmission) {
     u.partial_cooperation += 60;

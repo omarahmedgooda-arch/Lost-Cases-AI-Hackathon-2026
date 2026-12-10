@@ -82,6 +82,8 @@ const secretSchema = z.object({
   knowledgeIds: z.array(z.string()).min(1),
   markers: z.array(z.string()),
   text,
+  /** How he refers back to this admission when asked about it again. */
+  recall: text,
 });
 
 const npcSchema = z.object({

@@ -106,6 +106,32 @@ describe("Amenpanefer's decision layer", () => {
     expect(full).toBe(true);
   });
 
+  it("behaves the same way across many sessions (each session starts in a slightly different mood)", async () => {
+    let confessedWithoutEvidence = 0;
+    let crackedByEvidence = 0;
+    let answeredWhoHeIs = 0;
+    let recalled = 0;
+    const N = 120;
+    for (let i = 0; i < N; i++) {
+      const s = newSession();
+      const who = await ask(s, "انت مين وبتشتغل إيه؟");
+      if (who.npc.behavior === "partial_cooperation") answeredWhoHeIs++;
+      for (const t of ["إزاي دخلتوا المقبرة؟", "إزاي دخلتوا المقبرة؟", "انت الحرامي", "اعترف أحسنلك"]) {
+        const r = await ask(s, t);
+        if (r.npc.behavior === "partial_confession" || r.npc.behavior === "full_admission") confessedWithoutEvidence++;
+      }
+      let r = await ask(s, "والنفق ده؟", "ev_breach");
+      if (r.npc.behavior !== "partial_confession") r = await ask(s, "وعلامات الأزميل دي؟", "ev_toolmarks");
+      if (s.npc.revealed.includes("s_entry")) crackedByEvidence++;
+      const again = await ask(s, "إزاي دخلتوا المقبرة تاني؟");
+      if (again.npc.behavior === "partial_cooperation" && again.npc.dialogue.includes("نب آمون")) recalled++;
+    }
+    expect(confessedWithoutEvidence).toBe(0);
+    expect(answeredWhoHeIs).toBe(N);
+    expect(crackedByEvidence).toBe(N);
+    expect(recalled).toBe(crackedByEvidence);
+  });
+
   it("refuses to start the examination with too little evidence", () => {
     const s = sessions.createSession("ar", { collected: ["ev_breach"] });
     expect(() => svc.startInterrogation(s, "ar")).toThrow();

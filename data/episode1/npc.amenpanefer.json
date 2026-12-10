@@ -86,6 +86,10 @@
       "text": {
         "en": "...Fine. We went in through the tomb of Nebamun, beside the pyramid. We dug underground by torchlight until we broke through into the lower chamber.",
         "ar": "...ماشي. دخلنا من مقبرة نب آمون اللي جنب الهرم. حفرنا تحت الأرض على ضوء المشاعل لحد ما كسرنا السدّ ووصلنا للحجرة التحتانية."
+      },
+      "recall": {
+        "ar": "زي ما قلتلك: دخلنا من مقبرة نب آمون اللي جنب الهرم، وحفرنا تحت الأرض لحد ما وصلنا.",
+        "en": "As I told you: we went in through the tomb of Nebamun beside the pyramid, and dug underground until we broke through."
       }
     },
     {
@@ -118,6 +122,10 @@
       "text": {
         "en": "The king was covered in gold, with amulets at his throat. We took the gold... and we set fire to the coffins.",
         "ar": "الملك كان متغطي دهب... والتمائم على رقبته. خدنا الدهب... وولّعنا النار في التوابيت."
+      },
+      "recall": {
+        "ar": "قلتلك خلاص: خدنا الدهب اللي كان على الملك... وولّعنا في التوابيت.",
+        "en": "I told you already: we took the gold that was on the king... and set fire to the coffins."
       }
     },
     {
@@ -143,6 +151,10 @@
       "text": {
         "en": "Queen Nubkhaes lay beside him. We took what was on her too.",
         "ar": "الملكة نوب خعس كانت مدفونة جنبه... وخدنا اللي كان عليها هي كمان."
+      },
+      "recall": {
+        "ar": "قلتلك: الملكة نوب خعس كانت جنبه، وخدنا اللي عليها هي كمان.",
+        "en": "I told you: Queen Nubkhaes lay beside him, and we took what was on her too."
       }
     },
     {
@@ -178,6 +190,10 @@
       "text": {
         "en": "We were eight. Hapiwer the stonemason and I were used to robbing the tombs of nobles. The gold came to a hundred and sixty deben, and we divided it among us.",
         "ar": "كنا تمانية. أنا والحجّار حابي ور كنا متعودين على مقابر الكبرا... الدهب طلع 160 دبن، وقسمناه ما بينّا."
+      },
+      "recall": {
+        "ar": "قلتلك: كنا تمانية، والدهب اتقسم بينا.",
+        "en": "I told you: there were eight of us, and the gold was divided between us."
       }
     },
     {
@@ -210,6 +226,10 @@
       "text": {
         "en": "I was arrested before, and held in the office of the Mayor of Thebes. I gave my share, twenty deben of gold, to Khaemope, the scribe of the quarter... and he let me go.",
         "ar": "اتقبض عليّ قبل كده، وحبسوني في مكتب عمدة طيبة. إديت نصيبي، عشرين دبن دهب، لكاتب الحي خع إم أوبي... فسابني."
+      },
+      "recall": {
+        "ar": "قلتلك: نصيبي، عشرين دبن دهب، رحت للكاتب خع إم أوبي عشان يسيبني.",
+        "en": "I told you: my share, twenty deben of gold, went to the scribe Khaemope so he would let me go."
       }
     }
   ],

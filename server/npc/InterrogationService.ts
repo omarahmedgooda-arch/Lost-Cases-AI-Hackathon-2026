@@ -2,7 +2,7 @@ import { content, pick } from "../content";
 import { liveAIEnabled, config } from "../config";
 import { retrieve } from "../knowledge/HistoricalRetrievalService";
 import { analyzeTurn, type AIAnalysis } from "./TurnAnalyzer";
-import { applyDelta, computeDelta, decide, type StateDelta } from "./NPCStateManager";
+import { applyDelta, computeDelta, decide, revealedFor, type StateDelta } from "./NPCStateManager";
 import { generateJSON, type Content } from "../ai/GeminiClient";
 import { ANALYSIS_SCHEMA, ANALYSIS_SYSTEM, DIALOGUE_SCHEMA, dialogueSystem } from "../ai/prompts";
 import { validateAnalysis, validateDialogue, type ValidDialogue } from "../ai/AIResponseValidator";
@@ -206,6 +206,7 @@ export async function interrogationTurn(
       forbiddenTopics: forbiddenMarkers.length ? content.npc.secrets.filter((s) => !m.revealed.includes(s.id) && s.id !== decision.secret?.id).map((s) => s.title.en) : [],
       evidenceText: evidence ? `${evidence.title.en}: ${evidence.description.en}` : undefined,
       summary: summary(session, lang),
+      recall: decision.behavior === "partial_cooperation" && !decision.secret ? revealedFor(analysis, m)?.text.en : undefined,
     });
     if (statement) system += `\nYour cover story for this topic (say it in your own words): "${statement.text.en}"`;
     const contents: Content[] = [

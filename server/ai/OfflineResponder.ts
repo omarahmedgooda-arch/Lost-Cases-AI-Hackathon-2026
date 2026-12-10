@@ -1,3 +1,4 @@
+import { revealedFor } from "../npc/NPCStateManager";
 import { content, pick } from "../content";
 import type { Decision } from "../npc/NPCStateManager";
 import type { NpcMemory } from "../sessions";
@@ -30,8 +31,8 @@ export function offlineReply(d: Decision, a: TurnAnalysis, m: NpcMemory, lang: L
       if (d.secret) return { dialogue: pick(d.secret.text, lang), knowledgeIds: d.secret.knowledgeIds };
       break;
     case "partial_cooperation": {
-      const revealedTopic = content.npc.secrets.some((s) => m.revealed.includes(s.id) && s.topics.some((t) => a.topics.includes(t)));
-      if (revealedTopic) return { dialogue: pick(L.recall, lang), knowledgeIds: [] };
+      const admitted = revealedFor(a, m);
+      if (admitted) return { dialogue: pick(admitted.recall, lang), knowledgeIds: admitted.knowledgeIds };
       const topic = COOP_TOPICS.find((t) => a.topics.includes(t));
       const line = (topic && L.cooperation[topic]) || L.cooperation.general;
       return { dialogue: pick(line, lang), knowledgeIds: line.knowledgeIds };
