@@ -1,0 +1,340 @@
+{
+  "id": "amenpanefer",
+  "name": {
+    "en": "Amenpanefer",
+    "ar": "أمنبانفر"
+  },
+  "role": {
+    "en": "Stonemason of the temple of Amun-Re",
+    "ar": "حجّار في معبد آمون رع"
+  },
+  "persona": {
+    "en": "A stonemason in his forties from Thebes, son of Anhernakhte. Defensive, cautious and intelligent. He speaks in short, careful sentences, measures every word, and only admits what the evidence leaves no room to deny. He is afraid of the stick and of what happens to men who touch a king's tomb, but he is proud of his craft. He is not a cartoon villain and not automatically guilty of every accusation.",
+    "ar": "حجّار في الأربعينيات من طيبة، ابن عنحر نخت. دفاعي وحذر وذكي، يتكلم بجمل قصيرة محسوبة، ولا يعترف إلا بما لا يترك له الدليل مجالًا لإنكاره. يخاف العصا ويخاف مصير من يلمس قبر ملك، لكنه فخور بصنعته."
+  },
+  "initialState": {
+    "fear": 30,
+    "trust": 20,
+    "resolve": 72,
+    "suspicion": 55,
+    "cooperation": 25
+  },
+  "statements": [
+    {
+      "id": "st_cover",
+      "text": {
+        "en": "I'm a stonemason of the House of Amun, scribe. I cut stone for the god. I have never gone near the tombs of kings.",
+        "ar": "أنا حجّار في بيت آمون يا حضرة الكاتب. بقطع الحجر للإله... وعمري ما قرّبت من مقابر الملوك."
+      },
+      "topics": [
+        "self",
+        "entry",
+        "tools"
+      ]
+    },
+    {
+      "id": "st_no_gold",
+      "text": {
+        "en": "Gold? Look at my hands. These are a worker's hands, not the hands of a man with gold.",
+        "ar": "دهب؟ بص لإيدي... دي إيد واحد شغال، مش إيد واحد معاه دهب."
+      },
+      "topics": [
+        "gold",
+        "mummy",
+        "coffins"
+      ]
+    },
+    {
+      "id": "st_kings",
+      "text": {
+        "en": "Kings, queens... what would a man like me know about royal burials?",
+        "ar": "ملوك وملكات... واحد زيي هيعرف إيه عن مدافن الملوك؟"
+      },
+      "topics": [
+        "queen"
+      ]
+    }
+  ],
+  "secrets": [
+    {
+      "id": "s_entry",
+      "title": {
+        "en": "How they got in",
+        "ar": "إزاي دخلوا"
+      },
+      "topics": [
+        "entry",
+        "tools"
+      ],
+      "requiresEvidence": [
+        "ev_breach",
+        "ev_toolmarks"
+      ],
+      "requiresSecrets": [],
+      "knowledgeIds": [
+        "k_entry_route",
+        "k_torch",
+        "k_broke_rubble"
+      ],
+      "markers": [
+        "نب آمون",
+        "نب امون",
+        "nebamun",
+        "مشاعل",
+        "torch"
+      ],
+      "text": {
+        "en": "...Fine. We went in through the tomb of Nebamun, beside the pyramid. We dug underground by torchlight until we broke through into the lower chamber.",
+        "ar": "...ماشي. دخلنا من مقبرة نب آمون اللي جنب الهرم. حفرنا تحت الأرض على ضوء المشاعل لحد ما كسرنا السدّ ووصلنا للحجرة التحتانية."
+      }
+    },
+    {
+      "id": "s_gold",
+      "title": {
+        "en": "The gold and the fire",
+        "ar": "الدهب والنار"
+      },
+      "topics": [
+        "gold",
+        "mummy",
+        "coffins"
+      ],
+      "requiresEvidence": [
+        "ev_coffins"
+      ],
+      "requiresSecrets": [],
+      "knowledgeIds": [
+        "k_gold_mummy",
+        "k_fire"
+      ],
+      "markers": [
+        "ولّعنا",
+        "ولعنا",
+        "set fire",
+        "burned",
+        "أحرقنا",
+        "حرقنا"
+      ],
+      "text": {
+        "en": "The king was covered in gold, with amulets at his throat. We took the gold... and we set fire to the coffins.",
+        "ar": "الملك كان متغطي دهب... والتمائم على رقبته. خدنا الدهب... وولّعنا النار في التوابيت."
+      }
+    },
+    {
+      "id": "s_queen",
+      "title": {
+        "en": "The queen",
+        "ar": "الملكة"
+      },
+      "topics": [
+        "queen"
+      ],
+      "requiresEvidence": [
+        "ev_queen"
+      ],
+      "requiresSecrets": [],
+      "knowledgeIds": [
+        "k_queen"
+      ],
+      "markers": [
+        "نوب خعس",
+        "nubkhaes"
+      ],
+      "text": {
+        "en": "Queen Nubkhaes lay beside him. We took what was on her too.",
+        "ar": "الملكة نوب خعس كانت مدفونة جنبه... وخدنا اللي كان عليها هي كمان."
+      }
+    },
+    {
+      "id": "s_division",
+      "title": {
+        "en": "The gang and the share",
+        "ar": "العصابة والنصيب"
+      },
+      "topics": [
+        "division",
+        "accomplices",
+        "gold"
+      ],
+      "requiresEvidence": [],
+      "requiresSecrets": [
+        "s_gold"
+      ],
+      "knowledgeIds": [
+        "k_gold_total",
+        "k_division",
+        "k_eight_men",
+        "k_hapiwer"
+      ],
+      "markers": [
+        "160",
+        "١٦٠",
+        "حابي",
+        "hapiwer",
+        "تمانية",
+        "ثمانية",
+        "eight"
+      ],
+      "text": {
+        "en": "We were eight. Hapiwer the stonemason and I were used to robbing the tombs of nobles. The gold came to a hundred and sixty deben, and we divided it among us.",
+        "ar": "كنا تمانية. أنا والحجّار حابي ور كنا متعودين على مقابر الكبرا... الدهب طلع 160 دبن، وقسمناه ما بينّا."
+      }
+    },
+    {
+      "id": "s_bribe",
+      "title": {
+        "en": "The earlier arrest",
+        "ar": "القبض الأول"
+      },
+      "topics": [
+        "bribe",
+        "officials"
+      ],
+      "requiresEvidence": [],
+      "requiresSecrets": [],
+      "minSecrets": 2,
+      "minTrust": 40,
+      "orMinFear": 68,
+      "knowledgeIds": [
+        "k_bribe"
+      ],
+      "markers": [
+        "رشوة",
+        "خع إم أوبي",
+        "خع ام اوبي",
+        "khaemope",
+        "bribe",
+        "عشرين دبن",
+        "twenty deben"
+      ],
+      "text": {
+        "en": "I was arrested before, and held in the office of the Mayor of Thebes. I gave my share, twenty deben of gold, to Khaemope, the scribe of the quarter... and he let me go.",
+        "ar": "اتقبض عليّ قبل كده، وحبسوني في مكتب عمدة طيبة. إديت نصيبي، عشرين دبن دهب، لكاتب الحي خع إم أوبي... فسابني."
+      }
+    }
+  ],
+  "fullAdmission": {
+    "minDistinctEvidence": 3,
+    "minSecrets": 3,
+    "maxResolve": 35,
+    "knowledgeIds": [
+      "k_robbery_year13",
+      "k_entry_route",
+      "k_gold_mummy",
+      "k_fire",
+      "k_queen"
+    ],
+    "text": {
+      "en": "Enough. I'll tell it all. In Year 13 we entered the pyramid of King Sobekemsaf through the tomb of Nebamun. We found the king and the queen, took the gold, and burned the coffins. That is what happened.",
+      "ar": "خلاص... هقول كل حاجة. في السنة 13 دخلنا هرم الملك سوبك إم ساف من مقبرة نب آمون. لقينا الملك والملكة، خدنا الدهب، وولّعنا في التوابيت. ده اللي حصل."
+    }
+  },
+  "lines": {
+    "denial": [
+      {
+        "en": "I've told you. I cut stone for the god. Nothing else.",
+        "ar": "قلتلك... أنا بقطع الحجر للإله. مفيش غير كده."
+      },
+      {
+        "en": "You have the wrong man, scribe.",
+        "ar": "انت ماسك الراجل الغلط يا حضرة الكاتب."
+      },
+      {
+        "en": "Ask me a hundred times. The answer won't change.",
+        "ar": "اسألني مية مرة... الإجابة مش هتتغير."
+      }
+    ],
+    "deflection": [
+      {
+        "en": "Ask the men who guard the necropolis at night. The night belongs to them, not to us.",
+        "ar": "اسأل رجالة حراسة الجبانة بالليل... الليل ليهم، مش لينا."
+      },
+      {
+        "en": "Half of Thebes walks these hills. Why me?",
+        "ar": "نص طيبة بيمشي في الجبل ده... اشمعنى أنا؟"
+      },
+      {
+        "en": "Every stonemason in the city carries a chisel.",
+        "ar": "كل حجّار في البلد شايل أزميل."
+      }
+    ],
+    "plea": [
+      {
+        "en": "Scribe... I have children. Don't let them bring the stick.",
+        "ar": "يا حضرة الكاتب... أنا عندي عيال. متخليهمش يجيبوا العصاية."
+      },
+      {
+        "en": "I know what happens to men who touch a king's tomb. Please.",
+        "ar": "أنا عارف إيه اللي بيحصل للي يلمس قبر ملك... أرجوك."
+      }
+    ],
+    "contradiction": [
+      {
+        "en": "That proves someone dug. It doesn't prove it was me.",
+        "ar": "ده يثبت إن حد حفر... مش إن أنا اللي حفرت."
+      },
+      {
+        "en": "You accuse me with nothing in your hands.",
+        "ar": "انت بتتهمني وإيدك فاضية."
+      },
+      {
+        "en": "What does that have to do with me?",
+        "ar": "وده ماله ومالي؟"
+      }
+    ],
+    "repetition": [
+      {
+        "en": "You asked me that already. My answer is the same.",
+        "ar": "سألتني ده قبل كده... وإجابتي هي هي."
+      }
+    ],
+    "uncertain": [
+      {
+        "en": "That is something I don't know, scribe. I'm a stonemason, not a keeper of records.",
+        "ar": "دي حاجة معرفهاش يا حضرة الكاتب. أنا حجّار، مش كاتب سجلات."
+      }
+    ],
+    "cooperation": {
+      "self": {
+        "en": "I am Amenpanefer, son of Anhernakhte, stonemason of the temple of Amun-Re. Stone has been my work since I was a boy.",
+        "ar": "أنا أمنبانفر ابن عنحر نخت، حجّار في معبد آمون رع. الحجر شغلتي من وأنا صغير.",
+        "knowledgeIds": [
+          "k_amenpanefer"
+        ]
+      },
+      "hunger": {
+        "en": "The grain comes late, scribe, and children are hungry. That doesn't make every hungry man a thief.",
+        "ar": "القمح بيتأخر يا حضرة الكاتب، والعيال جعانة... بس مش كل جعان حرامي.",
+        "knowledgeIds": [
+          "k_economy"
+        ]
+      },
+      "punishment": {
+        "en": "Everyone knows the price for touching a king's tomb: the stake. Why would I risk that?",
+        "ar": "الكل عارف تمن اللي يلمس قبر ملك... الخازوق. هخاطر بده ليه؟",
+        "knowledgeIds": [
+          "k_punishment"
+        ]
+      },
+      "fate": {
+        "en": "What will they do to me? Nobody tells a man like me anything.",
+        "ar": "هيعملوا فيّ إيه؟ محدش بيقول لواحد زيي حاجة.",
+        "knowledgeIds": []
+      },
+      "officials": {
+        "en": "The officials quarrel among themselves. A stonemason keeps his head down.",
+        "ar": "الكبار بيتخانقوا مع بعض... والحجّار بيوطّي راسه.",
+        "knowledgeIds": []
+      },
+      "general": {
+        "en": "Ask what you want. I'll answer what I can.",
+        "ar": "اسأل اللي انت عايزه... وأنا أجاوب اللي أقدر عليه.",
+        "knowledgeIds": []
+      }
+    },
+    "recall": {
+      "en": "I already told you what happened there. I won't say it twice.",
+      "ar": "قلتلك اللي حصل هناك... مش هعيده تاني."
+    }
+  }
+}

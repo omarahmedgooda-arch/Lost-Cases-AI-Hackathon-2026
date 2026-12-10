@@ -1,0 +1,71 @@
+[
+  {
+    "id": "abbott",
+    "title": "Abbott Papyrus",
+    "institution": "British Museum, London",
+    "reference": "EA 10221",
+    "date": "Year 16 of Ramesses IX (c. 1110 BC)",
+    "url": "https://artsandculture.google.com/asset/the-abbott-papyrus/7gHCOyoaYoQdWw",
+    "note": "Official record of the inspection of the royal tombs. Quoted in translation by Winlock (1947) and Peet (1930)."
+  },
+  {
+    "id": "leopold_amherst",
+    "title": "Papyrus Leopold II–Amherst",
+    "institution": "Royal Museums of Art and History, Brussels (E.6857) and the Morgan Library & Museum, New York (Amherst Papyrus 6)",
+    "reference": "Court record with the confessions of the thieves",
+    "date": "Year 16 of Ramesses IX (c. 1110 BC)",
+    "url": "https://en.wikipedia.org/wiki/Papyrus_Leopold_II",
+    "note": "One document torn in two. Published by Capart and Gardiner (1939). The numbering of the Amherst half differs between catalogues (VI or VII)."
+  },
+  {
+    "id": "morgan",
+    "title": "Amherst Egyptian Papyrus 6.2 (catalogue record)",
+    "institution": "Morgan Library & Museum, New York",
+    "reference": "Amh. Egy. Pap. 6.2",
+    "url": "https://themorgan.org/node/940006"
+  },
+  {
+    "id": "winlock1947",
+    "title": "H. E. Winlock, The Rise and Fall of the Middle Kingdom in Thebes (1947), pp. 137–141",
+    "institution": "Heidelberg University Library (digital copy)",
+    "url": "https://digi.ub.uni-heidelberg.de/diglit/winlock1947/0159"
+  },
+  {
+    "id": "laphams",
+    "title": "\"Policing the Necropolis\", Lapham's Quarterly",
+    "url": "https://www.laphamsquarterly.org/roundtable/policing-necropolis"
+  },
+  {
+    "id": "bm_note",
+    "title": "British Museum object description of the Abbott Papyrus",
+    "institution": "British Museum (via Google Arts & Culture)",
+    "url": "https://artsandculture.google.com/asset/the-abbott-papyrus/7gHCOyoaYoQdWw",
+    "note": "Interpretation by the museum, not text of the papyrus itself."
+  },
+  {
+    "id": "wiki_sobekemsaf",
+    "title": "Sobekemsaf II (encyclopedia summary quoting the confession)",
+    "url": "https://en.wikipedia.org/wiki/Sobekemsaf_II"
+  },
+  {
+    "id": "wiki_leopold",
+    "title": "Papyrus Leopold II (encyclopedia summary)",
+    "url": "https://en.wikipedia.org/wiki/Papyrus_Leopold_II"
+  },
+  {
+    "id": "wiki_abbott",
+    "title": "Abbott Papyrus (encyclopedia summary)",
+    "url": "https://en.wikipedia.org/wiki/Abbott_Papyrus"
+  },
+  {
+    "id": "tla",
+    "title": "Thesaurus Linguae Aegyptiae: Papyrus Léopold II und Papyrus Amherst 6",
+    "institution": "Berlin-Brandenburg Academy of Sciences",
+    "url": "https://thesaurus-linguae-aegyptiae.de/text/TMHKU6XSONBIRGNZGC7EWHROO4"
+  },
+  {
+    "id": "gem",
+    "title": "Global Egyptian Museum: Papyrus Leopold II",
+    "url": "https://globalegyptianmuseum.org/detail.aspx?id=1146"
+  }
+]

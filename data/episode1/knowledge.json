@@ -1,0 +1,378 @@
+[
+  {
+    "id": "k_reign",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "The investigation took place under Ramesses IX of the 20th Dynasty, who reigned about 1126–1108 BC.",
+      "ar": "جرى التحقيق في عهد الملك رمسيس التاسع من الأسرة العشرين، وقد حكم تقريبًا بين 1126 و1108 قبل الميلاد."
+    },
+    "tags": ["ramesses", "رمسيس", "reign", "حكم", "dynasty", "اسرة", "when", "امتى", "متى", "date", "تاريخ"],
+    "topics": ["inspection"],
+    "sourceIds": ["bm_note"],
+    "npcKnows": true
+  },
+  {
+    "id": "k_robbery_year13",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "The robbery of the pyramid happened in Year 13 of Ramesses IX, three years before the court record was written.",
+      "ar": "حدثت سرقة الهرم في السنة الثالثة عشرة من حكم رمسيس التاسع، أي قبل كتابة محضر المحكمة بثلاث سنوات."
+    },
+    "tags": ["year 13", "السنة 13", "when", "امتى", "متى", "robbery", "سرقة", "سرقتوا"],
+    "topics": ["entry"],
+    "sourceIds": ["wiki_leopold", "wiki_sobekemsaf"],
+    "npcKnows": true
+  },
+  {
+    "id": "k_record_year16",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "The investigation is dated to Year 16 of Ramesses IX. The inspection of the tombs is dated to the 18th day of the third month of the Akhet season, and the court record of the confessions to the 23rd day.",
+      "ar": "يعود التحقيق إلى السنة السادسة عشرة من حكم رمسيس التاسع. تفتيش المقابر مؤرخ باليوم الثامن عشر من الشهر الثالث من فصل الفيضان، ومحضر الاعترافات باليوم الثالث والعشرين."
+    },
+    "tags": ["year 16", "السنة 16", "investigation", "تحقيق", "date", "تاريخ", "court", "محكمة"],
+    "topics": ["inspection"],
+    "sourceIds": ["winlock1947", "tla"],
+    "npcKnows": false
+  },
+  {
+    "id": "k_paser_reports",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "Paser, the mayor of East Thebes, received reports that royal tombs on the west bank were being robbed, and a commission was sent to inspect them.",
+      "ar": "تلقّى باسر، عمدة شرق طيبة، بلاغات بأن المقابر الملكية في البر الغربي تُسرق، فخرجت لجنة لتفتيشها."
+    },
+    "tags": ["paser", "باسر", "mayor", "عمدة", "east", "شرق", "reports", "بلاغ", "commission", "لجنة"],
+    "topics": ["officials", "inspection"],
+    "sourceIds": ["bm_note", "wiki_abbott"],
+    "npcKnows": false
+  },
+  {
+    "id": "k_ten_tombs",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "The commission inspected ten royal tombs. Only one royal tomb had been broken into: the pyramid of King Sobekemsaf II of the 17th Dynasty.",
+      "ar": "فتّشت اللجنة عشر مقابر ملكية. مقبرة ملكية واحدة فقط وُجدت مقتحمة: هرم الملك سوبك إم ساف الثاني من الأسرة السابعة عشرة."
+    },
+    "tags": ["ten", "عشر", "tombs", "مقابر", "inspection", "تفتيش", "sobekemsaf", "سوبك", "pyramid", "هرم"],
+    "topics": ["inspection"],
+    "sourceIds": ["abbott", "bm_note"],
+    "npcKnows": false
+  },
+  {
+    "id": "k_entry_route",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "The inspectors found that the thieves had mined into the lower chamber of the pyramid from the outer hall of the tomb of Nebamun, overseer of the granary under King Thutmose III.",
+      "ar": "وجد المفتشون أن اللصوص حفروا نفقًا إلى الحجرة السفلى للهرم، بدءًا من القاعة الخارجية لمقبرة نب آمون، المشرف على مخازن الغلال في عهد الملك تحتمس الثالث."
+    },
+    "tags": ["tunnel", "نفق", "dig", "حفر", "حفرتوا", "entered", "دخلتوا", "دخول", "nebamun", "نب امون", "hall", "قاعة", "way in", "ازاي دخلتوا", "how did you get in"],
+    "topics": ["entry"],
+    "sourceIds": ["abbott", "winlock1947"],
+    "npcKnows": true
+  },
+  {
+    "id": "k_broke_rubble",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "In his confession, Amenpanefer said they broke through the rubble and found the king lying at the back of his burial place.",
+      "ar": "قال أمنبانفر في اعترافه إنهم شقّوا طريقهم عبر الردم، فوجدوا الملك راقدًا في عمق حجرة دفنه."
+    },
+    "tags": ["rubble", "ردم", "broke", "كسرنا", "king", "الملك", "burial", "دفن", "found", "لقيتوا"],
+    "topics": ["entry", "mummy"],
+    "sourceIds": ["leopold_amherst", "wiki_sobekemsaf"],
+    "npcKnows": true,
+    "caveat": {
+      "en": "Testimony recorded after the suspects were beaten.",
+      "ar": "شهادة سُجّلت بعد ضرب المتهمين."
+    }
+  },
+  {
+    "id": "k_torch",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "The robbers worked underground where torchlight was needed, and broke through the blocking of the burial chambers of the king and the queen.",
+      "ar": "عمل اللصوص تحت الأرض حيث احتاجوا إلى ضوء المشاعل، وكسروا السدّ الذي يغلق حجرتي دفن الملك والملكة."
+    },
+    "tags": ["torch", "مشعل", "light", "ضوء", "نور", "dark", "ضلمة", "blocking", "سد", "wall", "حيطة", "broke", "كسرتوا"],
+    "topics": ["entry", "tools"],
+    "sourceIds": ["winlock1947"],
+    "npcKnows": true
+  },
+  {
+    "id": "k_tools_masons",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "The men accused in the case included masons and carpenters, as well as a farmer and a water carrier.",
+      "ar": "كان بين المتهمين في القضية بنّاؤون ونجّارون، ومعهم فلاح وسقّا."
+    },
+    "tags": ["masons", "حجارين", "بنائين", "carpenters", "نجارين", "farmer", "فلاح", "water", "سقا", "professions", "شغلانة", "who", "مين"],
+    "topics": ["accomplices", "tools"],
+    "sourceIds": ["laphams"],
+    "npcKnows": true
+  },
+  {
+    "id": "k_amenpanefer",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "Amenpanefer (also written Amenpnufer), son of Anhernakhte, was a stonemason of the temple of Amun-Re.",
+      "ar": "أمنبانفر (ويُكتب أيضًا أمنبنوفر) ابن عنحر نخت، كان حجّارًا يعمل لمعبد آمون رع."
+    },
+    "tags": ["amenpanefer", "امنبانفر", "stonemason", "حجار", "amun", "امون", "who are you", "انت مين", "work", "شغلك"],
+    "topics": ["self"],
+    "sourceIds": ["wiki_sobekemsaf", "leopold_amherst"],
+    "npcKnows": true
+  },
+  {
+    "id": "k_hapiwer",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "Amenpanefer said he had fallen into the habit of robbing the tombs of nobles in West Thebes together with the stonemason Hapiwer.",
+      "ar": "قال أمنبانفر إنه اعتاد سرقة مقابر النبلاء في غرب طيبة مع الحجّار حابي ور."
+    },
+    "tags": ["hapiwer", "حابي", "partner", "شريك", "nobles", "نبلاء", "habit", "متعود", "before", "قبل كده"],
+    "topics": ["accomplices"],
+    "sourceIds": ["wiki_sobekemsaf", "leopold_amherst"],
+    "npcKnows": true,
+    "caveat": {
+      "en": "Testimony recorded after the suspects were beaten.",
+      "ar": "شهادة سُجّلت بعد ضرب المتهمين."
+    }
+  },
+  {
+    "id": "k_eight_men",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "Eight men confessed to breaking into the pyramid of Sobekemsaf II.",
+      "ar": "اعترف ثمانية رجال باقتحام هرم سوبك إم ساف الثاني."
+    },
+    "tags": ["eight", "تمانية", "ثمانية", "gang", "عصابة", "accomplices", "شركاء", "how many", "كام واحد", "who else", "مين معاك"],
+    "topics": ["accomplices"],
+    "sourceIds": ["wiki_leopold"],
+    "npcKnows": true
+  },
+  {
+    "id": "k_gold_mummy",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "The thieves described the king's mummy as covered with gold, with amulets and ornaments at its throat.",
+      "ar": "وصف اللصوص مومياء الملك بأنها مغطاة بالذهب، وعلى رقبتها تمائم وحُليّ."
+    },
+    "tags": ["gold", "دهب", "ذهب", "mummy", "مومياء", "amulets", "تمائم", "ornaments", "حلي", "مجوهرات", "throat", "رقبة"],
+    "topics": ["gold", "mummy"],
+    "sourceIds": ["wiki_sobekemsaf", "wiki_leopold"],
+    "npcKnows": true,
+    "caveat": {
+      "en": "Testimony recorded after the suspects were beaten.",
+      "ar": "شهادة سُجّلت بعد ضرب المتهمين."
+    }
+  },
+  {
+    "id": "k_fire",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "The thieves said they set fire to the coffins after taking the gold and the fittings of gold, silver and bronze.",
+      "ar": "قال اللصوص إنهم أشعلوا النار في التوابيت بعد أن أخذوا الذهب والقطع المصنوعة من الذهب والفضة والبرونز."
+    },
+    "tags": ["fire", "نار", "burn", "حرق", "ولعتوا", "coffins", "توابيت", "تابوت", "silver", "فضة", "bronze", "برونز"],
+    "topics": ["coffins", "gold"],
+    "sourceIds": ["wiki_sobekemsaf", "laphams"],
+    "npcKnows": true,
+    "caveat": {
+      "en": "Testimony recorded after the suspects were beaten.",
+      "ar": "شهادة سُجّلت بعد ضرب المتهمين."
+    }
+  },
+  {
+    "id": "k_queen",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "The burial of Queen Nubkhaes, the king's wife, lay beside his and was robbed too. The inspectors found both burial places empty of their owners.",
+      "ar": "كانت مقبرة الملكة نوب خعس، زوجة الملك، بجوار مقبرته، وسُرقت هي الأخرى. ووجد المفتشون مكاني الدفن خاليين من أصحابهما."
+    },
+    "tags": ["queen", "ملكة", "الملكة", "wife", "زوجة", "مراته", "nubkhaes", "نوب خعس", "beside", "جنب"],
+    "topics": ["queen"],
+    "sourceIds": ["wiki_sobekemsaf", "winlock1947", "morgan"],
+    "npcKnows": true
+  },
+  {
+    "id": "k_gold_total",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "The thieves said the gold came to 160 deben, about 14.5 kilograms, not counting the furniture.",
+      "ar": "قال اللصوص إن الذهب بلغ 160 دبن، أي نحو 14.5 كيلوجرام، من غير حساب الأثاث."
+    },
+    "tags": ["160", "deben", "دبن", "how much", "قد ايه", "كام", "weight", "وزن", "kilo", "كيلو", "amount", "كمية"],
+    "topics": ["gold", "division"],
+    "sourceIds": ["laphams", "winlock1947", "wiki_sobekemsaf"],
+    "npcKnows": true,
+    "caveat": {
+      "en": "Testimony recorded after the suspects were beaten.",
+      "ar": "شهادة سُجّلت بعد ضرب المتهمين."
+    }
+  },
+  {
+    "id": "k_division",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "The thieves said they divided the gold and the other objects among themselves.",
+      "ar": "قال اللصوص إنهم اقتسموا الذهب وبقية القطع فيما بينهم."
+    },
+    "tags": ["divide", "قسمتوا", "تقسيم", "share", "نصيب", "split", "اتقسم"],
+    "topics": ["division"],
+    "sourceIds": ["wiki_leopold"],
+    "npcKnows": true,
+    "caveat": {
+      "en": "Testimony recorded after the suspects were beaten.",
+      "ar": "شهادة سُجّلت بعد ضرب المتهمين."
+    }
+  },
+  {
+    "id": "k_bribe",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "Amenpanefer said he had been arrested and held in the office of the Mayor of Thebes, then gave his share of twenty deben of gold to Khaemope, scribe of the quarter at the landing place of Thebes, and was released.",
+      "ar": "قال أمنبانفر إنه قُبض عليه وحُبس في مكتب عمدة طيبة، ثم أعطى نصيبه، عشرين دبن من الذهب، لخع إم أوبي كاتب الحي عند مرسى طيبة، فأُطلق سراحه."
+    },
+    "tags": ["arrest", "اتقبض", "قبضوا", "اتمسكت", "bribe", "رشوة", "scribe", "كاتب", "khaemope", "خع ام اوبي", "twenty", "عشرين", "released", "سابوك", "before", "قبل كده", "prison", "سجن", "حبس"],
+    "topics": ["bribe", "officials"],
+    "sourceIds": ["wiki_sobekemsaf", "winlock1947", "leopold_amherst"],
+    "npcKnows": true,
+    "caveat": {
+      "en": "Testimony recorded after the suspects were beaten.",
+      "ar": "شهادة سُجّلت بعد ضرب المتهمين."
+    }
+  },
+  {
+    "id": "k_beating",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "Suspects were examined by beating with a stick on the feet and hands. The scribes wrote that a suspect \"was examined with the stick\".",
+      "ar": "كان المتهمون يُستجوبون بالضرب بالعصا على القدمين واليدين، وكتب الكتبة أن المتهم «استُجوب بالعصا»."
+    },
+    "tags": ["beating", "ضرب", "stick", "عصا", "عصاية", "torture", "تعذيب", "confession", "اعتراف", "forced", "غصب"],
+    "topics": ["punishment"],
+    "sourceIds": ["laphams", "wiki_leopold"],
+    "npcKnows": true
+  },
+  {
+    "id": "k_onsite",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "The thieves were taken to the west bank to point out the pyramid in which they had located the burial chambers.",
+      "ar": "أُخذ اللصوص إلى البر الغربي ليدلّوا على الهرم الذي وصلوا فيه إلى حجرات الدفن."
+    },
+    "tags": ["identify", "تدل", "point", "west", "الغرب", "taken", "جابوك", "site", "المكان"],
+    "topics": ["inspection"],
+    "sourceIds": ["winlock1947"],
+    "npcKnows": true
+  },
+  {
+    "id": "k_punishment",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "The penalty named for violating a royal tomb was impalement. Mutilation and forced labour in mines or quarries were also possible punishments.",
+      "ar": "كانت العقوبة المذكورة لانتهاك مقبرة ملكية هي الخازوق، وكان من العقوبات الممكنة أيضًا التشويه والعمل القسري في المناجم أو المحاجر."
+    },
+    "tags": ["punishment", "عقاب", "عقوبة", "impale", "خازوق", "death", "اعدام", "موت", "mines", "مناجم"],
+    "topics": ["punishment", "fate"],
+    "sourceIds": ["wiki_leopold", "laphams"],
+    "npcKnows": true
+  },
+  {
+    "id": "k_economy",
+    "classification": "INFERRED",
+    "text": {
+      "en": "The robberies took place against a background of economic trouble, which historians see as one cause of tomb robbing in this period.",
+      "ar": "جرت السرقات في ظل أزمة اقتصادية، ويرى المؤرخون أنها كانت من أسباب سرقة المقابر في تلك الفترة."
+    },
+    "tags": ["hunger", "جوع", "جعان", "grain", "قمح", "rations", "تعيين", "poor", "فقر", "economy", "ازمة", "why", "ليه"],
+    "topics": ["hunger"],
+    "sourceIds": ["wiki_leopold"],
+    "npcKnows": true
+  },
+  {
+    "id": "k_paser_paweraa",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "The Abbott Papyrus records a bitter rivalry between Paser, mayor of East Thebes, and Paweraa, mayor of West Thebes and chief of the necropolis police.",
+      "ar": "تسجّل بردية أبوت خصومة حادة بين باسر عمدة شرق طيبة، وباورعا عمدة غرب طيبة ورئيس شرطة الجبانة."
+    },
+    "tags": ["paweraa", "باورعا", "pawero", "paser", "باسر", "rivalry", "خصومة", "mayor", "عمدة", "west", "غرب", "police", "شرطة"],
+    "topics": ["officials"],
+    "sourceIds": ["wiki_abbott", "laphams"],
+    "npcKnows": false
+  },
+  {
+    "id": "k_abbott_perspective",
+    "classification": "INFERRED",
+    "text": {
+      "en": "The British Museum notes that the Abbott Papyrus seems to have been written from the point of view of Paweraa, Paser's rival.",
+      "ar": "يذكر المتحف البريطاني أن بردية أبوت تبدو مكتوبة من وجهة نظر باورعا، خصم باسر."
+    },
+    "tags": ["perspective", "وجهة نظر", "written", "مكتوبة", "who wrote", "مين كتب", "bias", "انحياز"],
+    "topics": ["officials"],
+    "sourceIds": ["bm_note"],
+    "npcKnows": false
+  },
+  {
+    "id": "k_paweraa_suspicion",
+    "classification": "DISPUTED",
+    "text": {
+      "en": "There was a suspicion that Paweraa might have been involved in the robberies and wanted to shift attention elsewhere. No record proves it.",
+      "ar": "كان هناك شك في أن باورعا ربما تورّط في السرقات وأراد صرف الأنظار عنه، لكن لا يوجد سجل يثبت ذلك."
+    },
+    "tags": ["paweraa", "باورعا", "involved", "متورط", "cover", "يتستر", "protect", "بيحمي", "behind", "ورا"],
+    "topics": ["officials"],
+    "sourceIds": ["bm_note"],
+    "npcKnows": false
+  },
+  {
+    "id": "k_fate_unknown",
+    "classification": "UNKNOWN",
+    "text": {
+      "en": "The sources consulted for this case do not record the sentence each thief finally received.",
+      "ar": "المصادر التي رجعنا إليها في هذه القضية لا تذكر الحكم النهائي الذي ناله كل لص."
+    },
+    "tags": ["fate", "مصير", "verdict", "حكم", "sentence", "what happened to him", "حصله ايه", "executed", "اتعدم"],
+    "topics": ["fate"],
+    "sourceIds": ["laphams"],
+    "npcKnows": false
+  },
+  {
+    "id": "k_coerced_reliability",
+    "classification": "UNKNOWN",
+    "text": {
+      "en": "Because the confessions were obtained under beating, historians cannot confirm that every detail in them is accurate.",
+      "ar": "لأن الاعترافات انتُزعت تحت الضرب، لا يستطيع المؤرخون التأكد من صحة كل تفاصيلها."
+    },
+    "tags": ["reliable", "صحيح", "true", "حقيقي", "accurate", "دقيق", "confession", "اعتراف"],
+    "topics": ["punishment"],
+    "sourceIds": ["laphams"],
+    "npcKnows": false
+  },
+  {
+    "id": "k_papyrus_split",
+    "classification": "DOCUMENTED",
+    "text": {
+      "en": "The court record survives torn in two. The lower half was bought by Lord Amherst and is now in New York; the upper half was found in 1935 by Jean Capart in Brussels, hidden inside a statuette that King Leopold II had brought back from Egypt.",
+      "ar": "وصلنا محضر المحكمة ممزقًا إلى نصفين. النصف السفلي اشتراه اللورد أمهرست وهو اليوم في نيويورك، والنصف العلوي عثر عليه جان كابار في بروكسل عام 1935، مخبأً داخل تمثال صغير أحضره الملك ليوبولد الثاني من مصر."
+    },
+    "tags": ["papyrus", "بردية", "torn", "متقطعة", "brussels", "بروكسل", "new york", "نيويورك", "statuette", "تمثال", "1935"],
+    "topics": ["inspection"],
+    "sourceIds": ["laphams", "gem", "wiki_leopold"],
+    "npcKnows": false
+  },
+  {
+    "id": "k_site_identification",
+    "classification": "DISPUTED",
+    "text": {
+      "en": "Early excavators linked a ruined pyramid at Dra Abu el-Naga, reached by a robbers' tunnel from a tomb of a man named Nebamun, to this king. Winlock warned that several men named Nebamun were buried nearby, so the identification is not certain.",
+      "ar": "ربط بعض المنقبين الأوائل هرمًا متهدمًا في ذراع أبو النجا، يصل إليه نفق لصوص من مقبرة رجل اسمه نب آمون، بهذا الملك. لكن وينلوك نبّه إلى أن أكثر من رجل باسم نب آمون دُفنوا هناك، فالتحديد غير مؤكد."
+    },
+    "tags": ["location", "مكان", "where", "فين", "dra abu el-naga", "ذراع ابو النجا", "found", "اتلاقى", "identified", "اتعرف"],
+    "topics": ["inspection"],
+    "sourceIds": ["winlock1947"],
+    "npcKnows": false
+  }
+]
