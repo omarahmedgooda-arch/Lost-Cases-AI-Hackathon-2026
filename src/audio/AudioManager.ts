@@ -248,4 +248,48 @@ export class AudioManager {
     }
     this.voiceSrc = null;
   }
+
+  private voiceCache = new Map<string, Promise<AudioBuffer | null>>();
+
+  /** Fetch and decode a pre-recorded voice line once; later plays start instantly. */
+  preloadVoice(id: string): Promise<AudioBuffer | null> {
+    if (!this.ctx) return Promise.resolve(null);
+    let p = this.voiceCache.get(id);
+    if (!p) {
+      const ctx = this.ctx;
+      p = fetch(`/media/voice/${id}.mp3`)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+        .then((b) => ctx.decodeAudioData(b))
+        .catch(() => null);
+      this.voiceCache.set(id, p);
+    }
+    return p;
+  }
+
+  /** Play a pre-recorded line (voices are recorded in advance, so there is no waiting on an AI service). */
+  async playVoice(id: string): Promise<void> {
+    if (!this.ctx) return;
+    const buf = await this.preloadVoice(id);
+    if (!buf || !this.ctx) return;
+    this.stopVoice();
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect(this.voiceBus);
+    this.voiceSrc = src;
+    this.duck(true);
+    await new Promise<void>((resolve) => {
+      src.onended = () => resolve();
+      src.start();
+    });
+    if (this.voiceSrc === src) this.voiceSrc = null;
+    this.duck(false);
+  }
+
+  /** Lower the music while someone speaks. */
+  private duck(on: boolean) {
+    if (!this.ctx || !this.musicBus) return;
+    const g = this.musicBus.gain;
+    g.cancelScheduledValues(this.ctx.currentTime);
+    g.setTargetAtTime(on ? 0.12 : 0.35, this.ctx.currentTime, on ? 0.08 : 0.6);
+  }
 }

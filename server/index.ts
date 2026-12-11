@@ -4,7 +4,7 @@ import path from "node:path";
 import { z } from "zod";
 import { config, liveAIEnabled } from "./config";
 import { content } from "./content";
-import { createSession, getSession, type Session } from "./sessions";
+import { createSession, encodeSession, getSession, type Session } from "./sessions";
 import { interrogationTurn, startInterrogation, TurnError, claimViews } from "./npc/InterrogationService";
 import { boardFor, evaluate } from "./report/ReportService";
 import { askThoth } from "./knowledge/ThothService";
@@ -55,7 +55,7 @@ app.post(
   wrap((req, res) => {
     const body = z.object({ lang, restore: z.object({ collected: z.array(z.string()).max(10) }).optional() }).parse(req.body ?? {});
     const s = createSession(body.lang, body.restore);
-    res.json({ sessionId: s.id, aiMode: liveAIEnabled() ? "live" : "offline", collected: [...s.collected] });
+    res.json({ sessionId: encodeSession(s), aiMode: liveAIEnabled() ? "live" : "offline", collected: [...s.collected] });
   }),
 );
 
@@ -67,6 +67,7 @@ app.post(
     if (!content.evidenceById.has(body.evidenceId)) throw new TurnError("Unknown evidence.", 400);
     s.collected.add(body.evidenceId);
     res.json({
+      sessionId: encodeSession(s),
       evidence: evidenceView(body.evidenceId, body.lang),
       collected: [...s.collected],
       canInterrogate: s.collected.size >= content.episode.minEvidenceForInterrogation,
@@ -74,12 +75,12 @@ app.post(
   }),
 );
 
-app.get(
+app.post(
   "/api/evidence",
   wrap((req, res) => {
-    const s = requireSession(req.query.sessionId);
-    const l = lang.parse(req.query.lang);
-    res.json({ evidence: [...s.collected].map((id) => evidenceView(id, l)) });
+    const body = z.object({ sessionId: z.string(), lang }).parse(req.body);
+    const s = requireSession(body.sessionId);
+    res.json({ evidence: [...s.collected].map((id) => evidenceView(id, body.lang)) });
   }),
 );
 
@@ -88,7 +89,8 @@ app.post(
   wrap((req, res) => {
     const body = z.object({ sessionId: z.string(), lang }).parse(req.body);
     const s = requireSession(body.sessionId);
-    res.json(startInterrogation(s, body.lang));
+    const r = startInterrogation(s, body.lang);
+    res.json({ ...r, sessionId: encodeSession(s) });
   }),
 );
 
@@ -106,14 +108,15 @@ app.post(
       })
       .parse(req.body);
     const s = requireSession(body.sessionId);
-    res.json(await interrogationTurn(s, body));
+    const r = await interrogationTurn(s, body);
+    res.json({ ...r, sessionId: encodeSession(s) });
   }),
 );
 
-app.get(
+app.post(
   "/api/board",
   wrap((req, res) => {
-    const s = requireSession(req.query.sessionId);
+    const s = requireSession(z.object({ sessionId: z.string() }).parse(req.body).sessionId);
     res.json({
       claims: boardFor(s),
       admissions: content.npc.secrets.filter((x) => s.npc.revealed.includes(x.id)).map((x) => ({ id: x.id, title: x.title, text: x.text })),
@@ -129,7 +132,8 @@ app.post(
   wrap((req, res) => {
     const body = z.object({ sessionId: z.string(), placements: z.record(z.string()), lang }).parse(req.body);
     const s = requireSession(body.sessionId);
-    res.json(evaluate(s, body.placements, body.lang));
+    const r = evaluate(s, body.placements, body.lang);
+    res.json({ ...r, sessionId: encodeSession(s) });
   }),
 );
 
@@ -171,7 +175,7 @@ app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
 
 export { app };
 
-if (process.env.LC_NO_LISTEN !== "1") {
+if (process.env.LC_NO_LISTEN !== "1" && !process.env.VERCEL) {
   app.listen(config.port, () => {
     console.log(`\n  LOST CASES server on http://localhost:${config.port}`);
     console.log(liveAIEnabled() ? `  AI: LIVE (${config.dialogueModels.join(" → ")})` : "  AI: OFFLINE fallback (add GEMINI_API_KEY to .env for live AI)");

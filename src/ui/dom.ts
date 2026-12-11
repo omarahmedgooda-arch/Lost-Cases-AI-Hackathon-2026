@@ -23,6 +23,10 @@ type Attrs = {
   "aria-label"?: string;
   "data-id"?: string;
   "data-test"?: string;
+  src?: string;
+  alt?: string;
+  loading?: string;
+  draggable?: string;
   on?: Partial<Record<keyof HTMLElementEventMap, (e: any) => void>>;
   style?: Partial<CSSStyleDeclaration>;
 };

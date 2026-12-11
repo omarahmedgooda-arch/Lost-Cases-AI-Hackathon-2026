@@ -5,15 +5,17 @@ import type { NpcMemory } from "../sessions";
 import type { Lang, Topic, TurnAnalysis } from "../../shared/types";
 
 /**
- * Deliberate offline fallback. Used when no API key is set or the live AI fails.
- * The strategy is still chosen by the same NPC brain; only the wording comes from written lines.
- * The client labels these replies "Offline fallback".
+ * The written lines. Used when no API key is set or the live AI fails, and in live mode for the
+ * moments that must sound exactly right (his cover story, every admission), which are voiced from
+ * recordings. The strategy is always chosen by the same NPC brain; only the wording comes from here.
+ * `voice` names the recorded file for the line (in /media/voice).
  */
 
 export interface OfflineReply {
   dialogue: string;
   knowledgeIds: string[];
   statementId?: string;
+  voice?: string;
 }
 
 const COOP_TOPICS: Topic[] = ["self", "hunger", "punishment", "fate", "officials"];
@@ -23,38 +25,50 @@ export function offlineReply(d: Decision, a: TurnAnalysis, m: NpcMemory, lang: L
   const idx = (n: number) => (turn + (seed % 7)) % n;
 
   switch (d.behavior) {
-    case "uncertain":
-      return { dialogue: pick(L.uncertain[idx(L.uncertain.length)], lang), knowledgeIds: [] };
+    case "uncertain": {
+      const i = idx(L.uncertain.length);
+      return { dialogue: pick(L.uncertain[i], lang), knowledgeIds: [], voice: `npc_uncertain_${i + 1}` };
+    }
     case "full_admission":
-      return { dialogue: pick(content.npc.fullAdmission.text, lang), knowledgeIds: content.npc.fullAdmission.knowledgeIds };
+      return { dialogue: pick(content.npc.fullAdmission.text, lang), knowledgeIds: content.npc.fullAdmission.knowledgeIds, voice: "npc_full_admission" };
     case "partial_confession":
-      if (d.secret) return { dialogue: pick(d.secret.text, lang), knowledgeIds: d.secret.knowledgeIds };
+      if (d.secret) return { dialogue: pick(d.secret.text, lang), knowledgeIds: d.secret.knowledgeIds, voice: `npc_${d.secret.id}` };
       break;
     case "partial_cooperation": {
       const admitted = revealedFor(a, m);
-      if (admitted) return { dialogue: pick(admitted.recall, lang), knowledgeIds: admitted.knowledgeIds };
-      const topic = COOP_TOPICS.find((t) => a.topics.includes(t));
-      const line = (topic && L.cooperation[topic]) || L.cooperation.general;
-      return { dialogue: pick(line, lang), knowledgeIds: line.knowledgeIds };
+      if (admitted) return { dialogue: pick(admitted.recall, lang), knowledgeIds: admitted.knowledgeIds, voice: `npc_${admitted.id}_recall` };
+      const topic = COOP_TOPICS.find((t) => a.topics.includes(t) && L.cooperation[t]);
+      const key = topic ?? "general";
+      const line = L.cooperation[key] ?? L.cooperation.general;
+      return { dialogue: pick(line, lang), knowledgeIds: line.knowledgeIds, voice: `npc_coop_${key}` };
     }
-    case "plea":
-      return { dialogue: pick(L.plea[idx(L.plea.length)], lang), knowledgeIds: [] };
+    case "plea": {
+      const i = idx(L.plea.length);
+      return { dialogue: pick(L.plea[i], lang), knowledgeIds: [], voice: `npc_plea_${i + 1}` };
+    }
     case "contradiction": {
-      const line = a.flags.irrelevantEvidence ? L.contradiction[2] : a.flags.unsupportedAccusation ? L.contradiction[1] : L.contradiction[0];
-      return { dialogue: pick(line ?? L.contradiction[0], lang), knowledgeIds: [] };
+      const i = a.flags.irrelevantEvidence ? 2 : a.flags.unsupportedAccusation ? 1 : 0;
+      const j = L.contradiction[i] ? i : 0;
+      return { dialogue: pick(L.contradiction[j], lang), knowledgeIds: [], voice: `npc_contradiction_${j + 1}` };
     }
-    case "deflection":
-      if (a.flags.repetition) return { dialogue: pick(L.repetition[0], lang), knowledgeIds: [] };
-      return { dialogue: pick(L.deflection[idx(L.deflection.length)], lang), knowledgeIds: [] };
+    case "deflection": {
+      if (a.flags.repetition) return { dialogue: pick(L.repetition[0], lang), knowledgeIds: [], voice: "npc_repetition_1" };
+      const i = idx(L.deflection.length);
+      return { dialogue: pick(L.deflection[i], lang), knowledgeIds: [], voice: `npc_deflection_${i + 1}` };
+    }
     case "denial":
     default:
       break;
   }
-  // Denial: use one of his cover statements when it fits the topic and has not been said yet.
-  if (a.flags.repetition) return { dialogue: pick(L.repetition[0], lang), knowledgeIds: [] };
-  const statement = content.npc.statements.find(
-    (s) => !m.statementsMade.includes(s.id) && s.topics.some((t) => a.topics.includes(t)),
-  );
-  if (statement) return { dialogue: pick(statement.text, lang), knowledgeIds: [], statementId: statement.id };
-  return { dialogue: pick(L.denial[idx(L.denial.length)], lang), knowledgeIds: [] };
+  // Denial: his cover story when it fits the topic and has not been told yet; a first answer to the
+  // break-in question; otherwise one of his stock denials.
+  if (a.flags.repetition) return { dialogue: pick(L.repetition[0], lang), knowledgeIds: [], voice: "npc_repetition_1" };
+  const statement = content.npc.statements.find((s) => !m.statementsMade.includes(s.id) && s.topics.some((t) => a.topics.includes(t)));
+  if (statement) return { dialogue: pick(statement.text, lang), knowledgeIds: [], statementId: statement.id, voice: `npc_${statement.id}` };
+  for (const [topic, line] of Object.entries(L.denialByTopic ?? {})) {
+    const used = m.history.some((h) => h.npc === line.ar || h.npc === line.en);
+    if (!used && a.topics.includes(topic as Topic)) return { dialogue: pick(line, lang), knowledgeIds: [], voice: `npc_denial_${topic}` };
+  }
+  const i = idx(L.denial.length);
+  return { dialogue: pick(L.denial[i], lang), knowledgeIds: [], voice: `npc_denial_${i + 1}` };
 }

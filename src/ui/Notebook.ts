@@ -1,5 +1,5 @@
 import { badge, clear, h, show, sourceList } from "./dom";
-import { evidenceDetail } from "./EvidenceCard";
+import { evidenceDetail, EVIDENCE_MEDIA } from "./EvidenceCard";
 import { CLASS_HELP, CLASS_LABEL, t, tx } from "../core/i18n";
 import { api } from "../core/api";
 import { CLASSIFICATIONS } from "../../shared/types";
@@ -97,8 +97,8 @@ export class Notebook {
         h(
           "button",
           { class: `nb-item${ev.id === this.selected ? " active" : ""}`, "data-id": ev.id, on: { click: () => ((this.selected = ev.id), this.render()) } },
-          h("span", { class: "nb-item-title", text: tx(ev.title) }),
-          h("span", { class: "nb-item-short", text: tx(ev.short) }),
+          EVIDENCE_MEDIA[ev.id] ? h("img", { class: "nb-thumb", src: EVIDENCE_MEDIA[ev.id].src, alt: "", loading: "lazy", draggable: "false" }) : null,
+          h("span", { class: "nb-item-text" }, h("span", { class: "nb-item-title", text: tx(ev.title) }), h("span", { class: "nb-item-short", text: tx(ev.short) })),
         ),
       );
     }

@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import zlib from "node:zlib";
 import { content } from "./content";
 import type { Behavior, Emotion, Lang, NpcState, ReportResult, TurnFlags } from "../shared/types";
 
@@ -41,15 +42,51 @@ export interface Session {
   report?: ReportResult;
 }
 
-const sessions = new Map<string, Session>();
-const MAX_IDLE_MS = 6 * 60 * 60 * 1000;
+/**
+ * Sessions are stateless: the whole session travels with the player as a signed, compressed token
+ * (the `sessionId` the client sends back). The server keeps nothing between requests, so it runs the
+ * same on one machine or on serverless functions (Vercel), and the HMAC stops anyone editing their
+ * own progress (for example marking a confession as already made).
+ */
+const MAX_AGE_MS = 24 * 60 * 60 * 1000;
+const HISTORY_KEPT = 10;
+
+const secret = crypto
+  .createHash("sha256")
+  .update(process.env.SESSION_SECRET || `lost-cases:${process.env.GEMINI_API_KEY || "dev"}`)
+  .digest();
 
 function seedFrom(id: string): number {
   return crypto.createHash("sha1").update(id).digest().readUInt32BE(0);
 }
 
+const b64 = (buf: Buffer) => buf.toString("base64url");
+
+/** Serialise a session into the token the client keeps. */
+export function encodeSession(s: Session): string {
+  const plain = { ...s, collected: [...s.collected], npc: { ...s.npc, history: s.npc.history.slice(-HISTORY_KEPT) } };
+  const body = zlib.deflateRawSync(Buffer.from(JSON.stringify(plain), "utf8"));
+  const mac = crypto.createHmac("sha256", secret).update(body).digest().subarray(0, 18);
+  return `${b64(body)}.${b64(mac)}`;
+}
+
+function decodeSession(token: string): Session | undefined {
+  const [bodyPart, macPart] = token.split(".");
+  if (!bodyPart || !macPart) return undefined;
+  const body = Buffer.from(bodyPart, "base64url");
+  const mac = crypto.createHmac("sha256", secret).update(body).digest().subarray(0, 18);
+  const given = Buffer.from(macPart, "base64url");
+  if (given.length !== mac.length || !crypto.timingSafeEqual(given, mac)) return undefined;
+  try {
+    const raw = JSON.parse(zlib.inflateRawSync(body).toString("utf8"));
+    if (Date.now() - raw.createdAt > MAX_AGE_MS) return undefined;
+    return { ...raw, collected: new Set<string>(raw.collected) } as Session;
+  } catch {
+    return undefined;
+  }
+}
+
 export function createSession(lang: Lang, restore?: { collected?: string[] }): Session {
-  cleanup();
   const id = crypto.randomUUID();
   const seed = seedFrom(id);
   // Small, deterministic per-session variation so two playthroughs are not identical.
@@ -85,18 +122,13 @@ export function createSession(lang: Lang, restore?: { collected?: string[] }): S
     turns: 0,
     lastTurnAt: 0,
   };
-  sessions.set(id, session);
   return session;
 }
 
-export function getSession(id: unknown): Session | undefined {
-  if (typeof id !== "string") return undefined;
-  const s = sessions.get(id);
+/** Read a session back from its token; undefined when the token is missing, forged or too old. */
+export function getSession(token: unknown): Session | undefined {
+  if (typeof token !== "string" || token.length > 60_000) return undefined;
+  const s = decodeSession(token);
   if (s) s.lastActive = Date.now();
   return s;
-}
-
-function cleanup() {
-  const now = Date.now();
-  for (const [id, s] of sessions) if (now - s.lastActive > MAX_IDLE_MS) sessions.delete(id);
 }

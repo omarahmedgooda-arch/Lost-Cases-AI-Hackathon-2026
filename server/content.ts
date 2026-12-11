@@ -1,8 +1,11 @@
-import fs from "node:fs";
-import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { CLASSIFICATIONS, TOPICS } from "../shared/types";
 import type { EvidenceDef, KnowledgeItem, Source, Text, Topic, Classification } from "../shared/types";
+import sourcesJson from "../data/episode1/sources.json" with { type: "json" };
+import knowledgeJson from "../data/episode1/knowledge.json" with { type: "json" };
+import episodeJson from "../data/episode1/episode.json" with { type: "json" };
+import npcJson from "../data/episode1/npc.amenpanefer.json" with { type: "json" };
+import boardJson from "../data/episode1/board.json" with { type: "json" };
 
 /** Loads and validates Episode 1 content at startup. A broken data file stops the server with a clear error. */
 
@@ -47,7 +50,7 @@ const evidenceSchema = z.object({
   contradicts: z.array(z.string()),
 });
 
-const scriptLine = z.object({ speaker: z.enum(["caption", "saleem", "thoth"]), text, knowledgeId: z.string().optional() });
+const scriptLine = z.object({ speaker: z.enum(["caption", "narrator", "saleem", "thoth"]), text, knowledgeId: z.string().optional(), image: z.string().optional(), voice: z.string().optional() });
 
 const episodeSchema = z.object({
   id: z.string(),
@@ -116,6 +119,8 @@ const npcSchema = z.object({
     uncertain: z.array(text).min(1),
     cooperation: z.record(lineWithKnowledge),
     recall: text,
+    /** A first denial for particular questions, used once. */
+    denialByTopic: z.record(text).optional(),
   }),
 });
 
@@ -137,17 +142,13 @@ export type Secret = z.infer<typeof secretSchema>;
 export type BoardClaim = z.infer<typeof boardSchema>[number];
 export type ScriptLine = z.infer<typeof scriptLine>;
 
-function readJson(name: string): unknown {
-  const file = fileURLToPath(new URL(`../data/episode1/${name}`, import.meta.url));
-  return JSON.parse(fs.readFileSync(file, "utf8"));
-}
-
 function load() {
-  const sources = z.array(sourceSchema).parse(readJson("sources.json")) as Source[];
-  const knowledge = z.array(knowledgeSchema).parse(readJson("knowledge.json")) as KnowledgeItem[];
-  const episode = episodeSchema.parse(readJson("episode.json"));
-  const npc = npcSchema.parse(readJson("npc.amenpanefer.json"));
-  const board = boardSchema.parse(readJson("board.json"));
+  // Imported statically so every bundler (and serverless deploys) ships the case files with the server.
+  const sources = z.array(sourceSchema).parse(sourcesJson) as Source[];
+  const knowledge = z.array(knowledgeSchema).parse(knowledgeJson) as KnowledgeItem[];
+  const episode = episodeSchema.parse(episodeJson);
+  const npc = npcSchema.parse(npcJson);
+  const board = boardSchema.parse(boardJson);
 
   // Cross-reference checks: every id used anywhere must exist.
   const sourceIds = new Set(sources.map((s) => s.id));

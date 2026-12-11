@@ -7,6 +7,7 @@ import type { ScriptLine } from "../core/api";
 const SPEAKER: Record<string, { ar: string; en: string }> = {
   saleem: { ar: "سليم", en: "Saleem" },
   thoth: { ar: "تحوت", en: "Thoth" },
+  narrator: { ar: "", en: "" },
 };
 
 export class Cinematic {
@@ -28,11 +29,16 @@ export class Cinematic {
   );
   private advance: (() => void) | null = null;
   private skipped = false;
+  /** Two picture layers that cross-fade, each slowly drifting (a Ken Burns move). */
+  private plates = [h("img", { class: "cine-plate", alt: "", draggable: "false" }), h("img", { class: "cine-plate", alt: "", draggable: "false" })];
+  private plateIdx = 0;
+  private plateSrc = "";
+  onSkip?: () => void;
 
   constructor(parent: HTMLElement) {
     this.skipBtn = h("button", { class: "cine-skip", "data-test": "skip", text: t("skip"), on: { click: () => this.skip() } });
     this.box.append(this.speaker, this.line, this.hint);
-    this.root = h("div", { class: "cinematic hidden" }, this.barTop, this.barBottom, this.book, this.caption, this.box, this.skipBtn);
+    this.root = h("div", { class: "cinematic hidden" }, h("div", { class: "cine-plates" }, ...this.plates), this.barTop, this.barBottom, this.book, this.caption, this.box, this.skipBtn);
     parent.append(this.root);
     this.root.addEventListener("click", (e) => {
       if (e.target === this.skipBtn) return;
@@ -50,7 +56,26 @@ export class Cinematic {
 
   private skip() {
     this.skipped = true;
+    this.onSkip?.();
     this.advance?.();
+  }
+
+  private setPlate(src: string | undefined) {
+    if (!src) {
+      for (const p of this.plates) p.classList.remove("on");
+      this.plateSrc = "";
+      return;
+    }
+    if (src === this.plateSrc) return;
+    this.plateSrc = src;
+    const next = this.plates[1 - this.plateIdx];
+    const prev = this.plates[this.plateIdx];
+    next.src = src;
+    next.classList.remove("on", "drift");
+    void next.offsetWidth;
+    next.classList.add("on", "drift");
+    prev.classList.remove("on");
+    this.plateIdx = 1 - this.plateIdx;
   }
 
   showBook(on: boolean, text = "") {
@@ -68,19 +93,21 @@ export class Cinematic {
     requestAnimationFrame(() => this.root.classList.add("on"));
     for (const l of lines) {
       if (this.skipped) break;
+      if (l.image || opts.dark) this.setPlate(l.image);
+      this.root.classList.toggle("has-plate", !!this.plateSrc);
       if (l.speaker === "caption") {
         show(this.box, false);
         this.caption.textContent = tx(l.text);
         this.caption.classList.remove("in");
         void this.caption.offsetWidth;
         this.caption.classList.add("in");
-        if (opts.book && /16|١٦/.test(tx(l.text))) this.showBook(true, tx(l.text));
+        if (opts.book && !l.image && /16|١٦/.test(tx(l.text))) this.showBook(true, tx(l.text));
         await this.wait(3200);
         this.caption.classList.remove("in");
         continue;
       }
       show(this.box, true);
-      this.speaker.textContent = tx(SPEAKER[l.speaker]);
+      this.speaker.textContent = tx(SPEAKER[l.speaker] ?? { ar: "", en: "" });
       this.box.dataset.speaker = l.speaker;
       const full = tx(l.text);
       const voice = opts.voice?.(l) ?? null;
@@ -91,29 +118,22 @@ export class Cinematic {
     }
     this.root.classList.remove("on");
     await new Promise((r) => setTimeout(r, 350));
+    this.setPlate(undefined);
+    this.root.classList.remove("has-plate");
     show(this.root, false);
     this.showBook(false);
     show(this.box, false);
     return this.skipped ? "skipped" : "done";
   }
 
+  /** Subtitles fade in whole, like a film, instead of typing out. */
   private type(full: string): Promise<void> {
-    return new Promise((resolve) => {
-      let i = 0;
-      this.line.textContent = "";
-      const timer = window.setInterval(() => {
-        i += 2;
-        this.line.textContent = full.slice(0, i);
-        if (i >= full.length) done();
-      }, 30);
-      const done = () => {
-        window.clearInterval(timer);
-        this.line.textContent = full;
-        this.advance = null;
-        resolve();
-      };
-      this.advance = done;
-    });
+    this.line.textContent = full;
+    this.line.classList.remove("in");
+    void this.line.offsetWidth;
+    this.line.classList.add("in");
+    this.advance = null;
+    return Promise.resolve();
   }
 
   /** Waits for a duration; a click or key press ends the wait early when `interruptible`. */

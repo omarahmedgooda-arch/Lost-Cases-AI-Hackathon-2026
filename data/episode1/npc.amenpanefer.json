@@ -228,7 +228,7 @@
         "ar": "اتقبض عليّ قبل كده، وحبسوني في مكتب عمدة طيبة. إديت نصيبي، عشرين دبن دهب، لكاتب الحي خع إم أوبي... فسابني."
       },
       "recall": {
-        "ar": "قلتلك: نصيبي، عشرين دبن دهب، رحت للكاتب خع إم أوبي عشان يسيبني.",
+        "ar": "قلتلك: نصيبي، عشرين دبن دهب، راح للكاتب خع إم أوبي عشان يسيبني.",
         "en": "I told you: my share, twenty deben of gold, went to the scribe Khaemope so he would let me go."
       }
     }
@@ -330,8 +330,8 @@
         ]
       },
       "punishment": {
-        "en": "Everyone knows the price for touching a king's tomb: the stake. Why would I risk that?",
-        "ar": "الكل عارف تمن اللي يلمس قبر ملك... الخازوق. هخاطر بده ليه؟",
+        "en": "Everyone knows the price for touching a king's tomb is death. Why would I risk that?",
+        "ar": "الكل عارف إن اللي يلمس قبر ملك عقابه الموت. هخاطر بده ليه؟",
         "knowledgeIds": [
           "k_punishment"
         ]
@@ -355,6 +355,12 @@
     "recall": {
       "en": "I already told you what happened there. I won't say it twice.",
       "ar": "قلتلك اللي حصل هناك... مش هعيده تاني."
+    },
+    "denialByTopic": {
+      "entry": {
+        "ar": "انت مش عارف بتدوّر على إيه يا حضرة الكاتب... ولا إيه اللي ممكن تلاقيه.",
+        "en": "You don't know what you are looking for, scribe... or what you might find."
+      }
     }
   }
 }

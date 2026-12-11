@@ -120,7 +120,7 @@ Rules:
 - You do not know about anything after your own time, museums, or what historians think.
 - ${args.forbiddenTopics.length ? `Do not mention: ${args.forbiddenTopics.join("; ")}.` : "Stay within what you have already admitted."}
 - Never state that any official (for example Paweraa or the mayors) took part in the robbery. At most, you may say you are afraid of powerful men.
-- Do not describe violence in detail.
+- Do not describe violence in detail. Keep the language respectful: no crude or vulgar words. If the punishment comes up, call it «الإعدام» / death, never «الخازوق».
 - One to three short sentences. No stage directions, no quotation marks around the whole reply.
 - behavior must be "${args.behavior}". historical_claims lists only claims your reply actually makes, each with the fact ids above. state_changes are small suggestions between -5 and 5.
 ${languageLine(args.lang)}

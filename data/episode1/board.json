@@ -1,119 +1,308 @@
 [
   {
     "id": "b_inspection",
-    "text": { "en": "The inspection commission found the pyramid of Sobekemsaf II broken into.", "ar": "وجدت لجنة التفتيش هرم سوبك إم ساف الثاني مقتحمًا." },
-    "requires": { "evidence": ["ev_inspection"] },
-    "hint": { "en": "Find the commission's notes.", "ar": "ابحث عن مذكرة لجنة التفتيش." },
+    "text": {
+      "en": "The inspection commission found the pyramid of Sobekemsaf II broken into.",
+      "ar": "وجدت لجنة التفتيش هرم سوبك إم ساف الثاني مقتحمًا."
+    },
+    "requires": {
+      "evidence": [
+        "ev_inspection"
+      ]
+    },
+    "hint": {
+      "en": "Find the commission's notes.",
+      "ar": "ابحث عن مذكرة لجنة التفتيش."
+    },
     "correct": "DOCUMENTED",
-    "explanation": { "en": "The Abbott Papyrus records the inspection and its result.", "ar": "تسجّل بردية أبوت التفتيش ونتيجته." },
-    "sourceIds": ["abbott", "bm_note"]
+    "explanation": {
+      "en": "The Abbott Papyrus records the inspection and its result.",
+      "ar": "تسجّل بردية أبوت التفتيش ونتيجته."
+    },
+    "sourceIds": [
+      "abbott",
+      "bm_note"
+    ]
   },
   {
     "id": "b_tunnel",
-    "text": { "en": "The thieves tunnelled in from the neighbouring tomb of Nebamun.", "ar": "حفر اللصوص نفقًا من مقبرة نب آمون المجاورة." },
-    "requires": { "evidence": ["ev_breach"] },
-    "hint": { "en": "Find how they reached the chamber.", "ar": "اكتشف كيف وصلوا إلى الحجرة." },
+    "text": {
+      "en": "The thieves tunnelled in from the neighbouring tomb of Nebamun.",
+      "ar": "حفر اللصوص نفقًا من مقبرة نب آمون المجاورة."
+    },
+    "requires": {
+      "evidence": [
+        "ev_breach"
+      ]
+    },
+    "hint": {
+      "en": "Find how they reached the chamber.",
+      "ar": "اكتشف كيف وصلوا إلى الحجرة."
+    },
     "correct": "DOCUMENTED",
-    "explanation": { "en": "The inspectors recorded the route: from the outer hall of Nebamun's tomb into the pyramid's lower chamber.", "ar": "سجّل المفتشون الطريق: من القاعة الخارجية لمقبرة نب آمون إلى الحجرة السفلى للهرم." },
-    "sourceIds": ["abbott", "winlock1947"]
+    "explanation": {
+      "en": "The inspectors recorded the route: from the outer hall of Nebamun's tomb into the pyramid's lower chamber.",
+      "ar": "سجّل المفتشون الطريق: من القاعة الخارجية لمقبرة نب آمون إلى الحجرة السفلى للهرم."
+    },
+    "sourceIds": [
+      "abbott",
+      "winlock1947"
+    ]
   },
   {
     "id": "b_fire",
-    "text": { "en": "The thieves set fire to the coffins.", "ar": "أشعل اللصوص النار في التوابيت." },
-    "requires": { "evidence": ["ev_coffins"] },
-    "hint": { "en": "Examine the burial chamber floor.", "ar": "افحص أرضية حجرة الدفن." },
+    "text": {
+      "en": "The thieves set fire to the coffins.",
+      "ar": "أشعل اللصوص النار في التوابيت."
+    },
+    "requires": {
+      "evidence": [
+        "ev_coffins"
+      ]
+    },
+    "hint": {
+      "en": "Examine the burial chamber floor.",
+      "ar": "افحص أرضية حجرة الدفن."
+    },
     "correct": "DOCUMENTED",
-    "explanation": { "en": "The thieves state it in their recorded confession. It is documented as testimony, given under beating.", "ar": "قالها اللصوص في اعترافهم المسجَّل؛ فهي موثقة كشهادة، أُخذت تحت الضرب." },
-    "sourceIds": ["wiki_sobekemsaf", "laphams"]
+    "explanation": {
+      "en": "The thieves state it in their recorded confession. It is documented as testimony, given under beating.",
+      "ar": "قالها اللصوص في اعترافهم المسجَّل؛ فهي موثقة كشهادة، أُخذت تحت الضرب."
+    },
+    "sourceIds": [
+      "wiki_sobekemsaf",
+      "laphams"
+    ]
   },
   {
     "id": "b_queen",
-    "text": { "en": "Queen Nubkhaes's burial was robbed as well.", "ar": "سُرق مدفن الملكة نوب خعس أيضًا." },
-    "requires": { "evidence": ["ev_queen"] },
-    "hint": { "en": "Look beyond the king's chamber.", "ar": "انظر إلى ما بعد حجرة الملك." },
+    "text": {
+      "en": "Queen Nubkhaes's burial was robbed as well.",
+      "ar": "سُرق مدفن الملكة نوب خعس أيضًا."
+    },
+    "requires": {
+      "evidence": [
+        "ev_queen"
+      ]
+    },
+    "hint": {
+      "en": "Look beyond the king's chamber.",
+      "ar": "انظر إلى ما بعد حجرة الملك."
+    },
     "correct": "DOCUMENTED",
-    "explanation": { "en": "Both the inspection and the confession mention the queen's burial.", "ar": "يذكر كلٌّ من التفتيش والاعتراف مدفن الملكة." },
-    "sourceIds": ["winlock1947", "wiki_sobekemsaf", "morgan"]
+    "explanation": {
+      "en": "Both the inspection and the confession mention the queen's burial.",
+      "ar": "يذكر كلٌّ من التفتيش والاعتراف مدفن الملكة."
+    },
+    "sourceIds": [
+      "winlock1947",
+      "wiki_sobekemsaf",
+      "morgan"
+    ]
   },
   {
     "id": "b_bribe",
-    "text": { "en": "After an earlier arrest, Amenpanefer bribed a scribe with his share of the gold.", "ar": "بعد قبضٍ سابق، رشا أمنبانفر كاتبًا بنصيبه من الذهب." },
-    "requires": { "secrets": ["s_bribe"] },
-    "hint": { "en": "Earn his trust, or his fear, and ask about his past.", "ar": "اكسب ثقته، أو خوفه، واسأله عن ماضيه." },
+    "text": {
+      "en": "After an earlier arrest, Amenpanefer bribed a scribe with his share of the gold.",
+      "ar": "بعد قبضٍ سابق، رشا أمنبانفر كاتبًا بنصيبه من الذهب."
+    },
+    "requires": {
+      "secrets": [
+        "s_bribe"
+      ]
+    },
+    "hint": {
+      "en": "Earn his trust, or his fear, and ask about his past.",
+      "ar": "اكسب ثقته، أو خوفه، واسأله عن ماضيه."
+    },
     "correct": "DOCUMENTED",
-    "explanation": { "en": "It is in his own recorded confession: twenty deben to the scribe Khaemope. Documented as his testimony.", "ar": "موجود في اعترافه المسجَّل: عشرون دبن لكاتب الحي خع إم أوبي. موثّق كشهادته هو." },
-    "sourceIds": ["wiki_sobekemsaf", "winlock1947"]
+    "explanation": {
+      "en": "It is in his own recorded confession: twenty deben to the scribe Khaemope. Documented as his testimony.",
+      "ar": "موجود في اعترافه المسجَّل: عشرون دبن لكاتب الحي خع إم أوبي. موثّق كشهادته هو."
+    },
+    "sourceIds": [
+      "wiki_sobekemsaf",
+      "winlock1947"
+    ]
   },
   {
     "id": "b_beating",
-    "text": { "en": "The confessions were taken while the suspects were being beaten.", "ar": "أُخذت الاعترافات بينما كان المتهمون يُضربون." },
+    "text": {
+      "en": "The confessions were taken while the suspects were being beaten.",
+      "ar": "أُخذت الاعترافات بينما كان المتهمون يُضربون."
+    },
     "requires": {},
-    "hint": { "en": "", "ar": "" },
+    "hint": {
+      "en": "",
+      "ar": ""
+    },
     "correct": "DOCUMENTED",
-    "explanation": { "en": "The scribes wrote it plainly: the suspect \"was examined with the stick\".", "ar": "كتبها الكتبة صراحة: المتهم «استُجوب بالعصا»." },
-    "sourceIds": ["laphams", "wiki_leopold"]
+    "explanation": {
+      "en": "The scribes wrote it plainly: the suspect \"was examined with the stick\".",
+      "ar": "كتبها الكتبة صراحة: المتهم «استُجوب بالعصا»."
+    },
+    "sourceIds": [
+      "laphams",
+      "wiki_leopold"
+    ]
   },
   {
     "id": "b_skill",
-    "text": { "en": "Skilled stoneworkers in the gang explain the clean cuts through the blocking.", "ar": "وجود عمال حجر مهرة في العصابة يفسّر القطوع النظيفة في السدّ." },
-    "requires": { "evidence": ["ev_toolmarks"] },
-    "hint": { "en": "Study the walls where the tunnel ends.", "ar": "تأمل الجدران حيث ينتهي النفق." },
+    "text": {
+      "en": "Skilled stoneworkers in the gang explain the clean cuts through the blocking.",
+      "ar": "وجود عمال حجر مهرة في العصابة يفسّر القطوع النظيفة في السدّ."
+    },
+    "requires": {
+      "evidence": [
+        "ev_toolmarks"
+      ]
+    },
+    "hint": {
+      "en": "Study the walls where the tunnel ends.",
+      "ar": "تأمل الجدران حيث ينتهي النفق."
+    },
     "correct": "INFERRED",
-    "explanation": { "en": "Masons were among the accused, but no papyrus describes these cuts. Linking the two is our reasoning.", "ar": "كان بين المتهمين حجّارون، لكن لا توجد بردية تصف هذه القطوع. الربط بينهما استنتاج منا." },
-    "sourceIds": ["laphams", "wiki_sobekemsaf"]
+    "explanation": {
+      "en": "Masons were among the accused, but no papyrus describes these cuts. Linking the two is our reasoning.",
+      "ar": "كان بين المتهمين حجّارون، لكن لا توجد بردية تصف هذه القطوع. الربط بينهما استنتاج منا."
+    },
+    "sourceIds": [
+      "laphams",
+      "wiki_sobekemsaf"
+    ]
   },
   {
     "id": "b_hunger",
-    "text": { "en": "Economic hardship pushed workers to rob tombs.", "ar": "دفعت الأزمة الاقتصادية العمال إلى سرقة المقابر." },
+    "text": {
+      "en": "Economic hardship pushed workers to rob tombs.",
+      "ar": "دفعت الأزمة الاقتصادية العمال إلى سرقة المقابر."
+    },
     "requires": {},
-    "hint": { "en": "", "ar": "" },
+    "hint": {
+      "en": "",
+      "ar": ""
+    },
     "correct": "INFERRED",
-    "explanation": { "en": "Historians link the robberies to hard times, but the papyri do not state each thief's motive.", "ar": "يربط المؤرخون السرقات بالأزمة، لكن البرديات لا تذكر دافع كل لص." },
-    "sourceIds": ["wiki_leopold"]
+    "explanation": {
+      "en": "Historians link the robberies to hard times, but the papyri do not state each thief's motive.",
+      "ar": "يربط المؤرخون السرقات بالأزمة، لكن البرديات لا تذكر دافع كل لص."
+    },
+    "sourceIds": [
+      "wiki_leopold"
+    ]
   },
   {
     "id": "b_perspective",
-    "text": { "en": "The Abbott Papyrus was written from Paweraa's point of view.", "ar": "كُتبت بردية أبوت من وجهة نظر باورعا." },
-    "requires": { "evidence": ["ev_inspection"] },
-    "hint": { "en": "Find the commission's notes.", "ar": "ابحث عن مذكرة لجنة التفتيش." },
+    "text": {
+      "en": "The Abbott Papyrus was written from Paweraa's point of view.",
+      "ar": "كُتبت بردية أبوت من وجهة نظر باورعا."
+    },
+    "requires": {
+      "evidence": [
+        "ev_inspection"
+      ]
+    },
+    "hint": {
+      "en": "Find the commission's notes.",
+      "ar": "ابحث عن مذكرة لجنة التفتيش."
+    },
     "correct": "INFERRED",
-    "explanation": { "en": "The British Museum says it \"seems\" to be written from his side. A reading of the text, not a fact stated in it.", "ar": "يقول المتحف البريطاني إنها «تبدو» مكتوبة من جهته؛ أي قراءة للنص، لا حقيقة مذكورة فيه." },
-    "sourceIds": ["bm_note"]
+    "explanation": {
+      "en": "The British Museum says it \"seems\" to be written from his side. A reading of the text, not a fact stated in it.",
+      "ar": "يقول المتحف البريطاني إنها «تبدو» مكتوبة من جهته؛ أي قراءة للنص، لا حقيقة مذكورة فيه."
+    },
+    "sourceIds": [
+      "bm_note"
+    ]
   },
   {
     "id": "b_paweraa",
-    "text": { "en": "Paweraa, mayor of West Thebes, protected the thieves.", "ar": "كان باورعا، عمدة غرب طيبة، يحمي اللصوص." },
-    "requires": { "evidence": ["ev_inspection"] },
-    "hint": { "en": "Find the commission's notes.", "ar": "ابحث عن مذكرة لجنة التفتيش." },
+    "text": {
+      "en": "Paweraa, mayor of West Thebes, protected the thieves.",
+      "ar": "كان باورعا، عمدة غرب طيبة، يحمي اللصوص."
+    },
+    "requires": {
+      "evidence": [
+        "ev_inspection"
+      ]
+    },
+    "hint": {
+      "en": "Find the commission's notes.",
+      "ar": "ابحث عن مذكرة لجنة التفتيش."
+    },
     "correct": "DISPUTED",
-    "explanation": { "en": "There was a suspicion, and his rival accused the West Bank officials, but no record proves Paweraa's involvement.", "ar": "كان هناك شك، واتهم خصمُه مسؤولي البر الغربي، لكن لا يوجد سجل يثبت تورط باورعا." },
-    "sourceIds": ["bm_note", "laphams"]
+    "explanation": {
+      "en": "There was a suspicion, and his rival accused the West Bank officials, but no record proves Paweraa's involvement.",
+      "ar": "كان هناك شك، واتهم خصمُه مسؤولي البر الغربي، لكن لا يوجد سجل يثبت تورط باورعا."
+    },
+    "sourceIds": [
+      "bm_note",
+      "laphams"
+    ]
   },
   {
     "id": "b_site",
-    "text": { "en": "The ruined pyramid found at Dra Abu el-Naga is certainly this king's.", "ar": "الهرم المتهدم الذي وُجد في ذراع أبو النجا هو هرم هذا الملك بالتأكيد." },
-    "requires": { "evidence": ["ev_breach"] },
-    "hint": { "en": "Find how they reached the chamber.", "ar": "اكتشف كيف وصلوا إلى الحجرة." },
+    "text": {
+      "en": "The ruined pyramid found at Dra Abu el-Naga is certainly this king's.",
+      "ar": "الهرم المتهدم الذي وُجد في ذراع أبو النجا هو هرم هذا الملك بالتأكيد."
+    },
+    "requires": {
+      "evidence": [
+        "ev_breach"
+      ]
+    },
+    "hint": {
+      "en": "Find how they reached the chamber.",
+      "ar": "اكتشف كيف وصلوا إلى الحجرة."
+    },
     "correct": "DISPUTED",
-    "explanation": { "en": "Early excavators made the link, but Winlock warned that several men named Nebamun were buried there.", "ar": "ربط المنقبون الأوائل بينهما، لكن وينلوك نبّه إلى أن أكثر من رجل باسم نب آمون دُفنوا هناك." },
-    "sourceIds": ["winlock1947"]
+    "explanation": {
+      "en": "Early excavators made the link, but Winlock warned that several men named Nebamun were buried there.",
+      "ar": "ربط المنقبون الأوائل بينهما، لكن وينلوك نبّه إلى أن أكثر من رجل باسم نب آمون دُفنوا هناك."
+    },
+    "sourceIds": [
+      "winlock1947"
+    ]
   },
   {
     "id": "b_fate",
-    "text": { "en": "Amenpanefer was executed on the stake.", "ar": "أُعدم أمنبانفر على الخازوق." },
+    "text": {
+      "en": "Amenpanefer was executed.",
+      "ar": "أُعدم أمنبانفر."
+    },
     "requires": {},
-    "hint": { "en": "", "ar": "" },
+    "hint": {
+      "en": "",
+      "ar": ""
+    },
     "correct": "UNKNOWN",
-    "explanation": { "en": "The stake was the named penalty, but the sources consulted do not record his sentence.", "ar": "كان الخازوق هو العقوبة المذكورة، لكن المصادر التي رجعنا إليها لا تذكر الحكم الذي ناله." },
-    "sourceIds": ["laphams", "wiki_leopold"]
+    "explanation": {
+      "en": "Death was the named penalty, but the sources consulted do not record his sentence.",
+      "ar": "كان الإعدام هو العقوبة المذكورة، لكن المصادر التي رجعنا إليها لا تذكر الحكم الذي ناله."
+    },
+    "sourceIds": [
+      "laphams",
+      "wiki_leopold"
+    ]
   },
   {
     "id": "b_reliable",
-    "text": { "en": "Every detail of the confession is accurate.", "ar": "كل تفاصيل الاعتراف صحيحة." },
+    "text": {
+      "en": "Every detail of the confession is accurate.",
+      "ar": "كل تفاصيل الاعتراف صحيحة."
+    },
     "requires": {},
-    "hint": { "en": "", "ar": "" },
+    "hint": {
+      "en": "",
+      "ar": ""
+    },
     "correct": "UNKNOWN",
-    "explanation": { "en": "A confession taken under the stick can contain errors. Nothing lets us check every detail.", "ar": "الاعتراف المأخوذ تحت العصا قد يحتوي أخطاء، ولا شيء يسمح لنا بالتحقق من كل تفصيلة." },
-    "sourceIds": ["laphams"]
+    "explanation": {
+      "en": "A confession taken under the stick can contain errors. Nothing lets us check every detail.",
+      "ar": "الاعتراف المأخوذ تحت العصا قد يحتوي أخطاء، ولا شيء يسمح لنا بالتحقق من كل تفصيلة."
+    },
+    "sourceIds": [
+      "laphams"
+    ]
   }
 ]

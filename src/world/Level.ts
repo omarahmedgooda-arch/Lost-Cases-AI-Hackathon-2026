@@ -71,12 +71,11 @@ export class Level {
     this.set(10, 11, 5, 5, "ext", 0, null);
     this.set(10, 11, 6, 6, "door", 0, 2.35);
     this.set(6, 15, 7, 12, "hall", 0, 3.0);
-    this.set(14, 15, 13, 14, "tunnel", tunnelFloor, (f) => f + 1.95);
-    this.set(13, 14, 15, 16, "tunnel", tunnelFloor, (f) => f + 1.9);
-    this.set(12, 13, 17, 19, "tunnel", tunnelFloor, (f) => f + 1.9);
-    this.set(12, 13, 20, 20, "breach", -1.6, 0.15);
+    // The robbers' tunnel: two metres wide, sloping down from the back of the hall to the burial chamber.
+    this.set(13, 14, 13, 19, "tunnel", tunnelFloor, (f) => f + 2.05);
+    this.set(13, 14, 20, 20, "breach", -1.6, 0.35);
     this.set(7, 14, 21, 26, "king", -1.6, 1.5);
-    this.set(6, 6, 23, 24, "breach", -1.6, 0.15);
+    this.set(6, 6, 23, 24, "breach", -1.6, 0.3);
     this.set(2, 5, 22, 25, "queen", -1.6, 1.1);
   }
 
@@ -363,13 +362,13 @@ export class Level {
       const r = new THREE.Mesh(rubbleGeo, rockMat);
       const a = i * 2.39;
       const rad = 0.2 + (i % 7) * 0.09;
-      r.position.set(13.6 + Math.cos(a) * rad * 0.8, 0.08 + (i % 3) * 0.05, 12.4 + Math.sin(a) * rad * 0.5);
+      r.position.set(12.35 + Math.cos(a) * rad * 0.8, 0.08 + (i % 3) * 0.05, 12.45 + Math.sin(a) * rad * 0.5);
       r.scale.setScalar(0.5 + (i % 5) * 0.18);
       r.rotation.set(i, i * 0.7, i * 1.3);
       add(r);
     }
-    this.addBox(13.6, 12.4, 0.9, 0.6);
-    this.anchors.set("ev_breach", new THREE.Vector3(15.0, 0.9, 13.35));
+    this.addBox(12.35, 12.45, 0.9, 0.6);
+    this.anchors.set("ev_breach", new THREE.Vector3(14.0, 1.0, 13.15));
 
     // Chisel marks where the tunnel breaks through the masonry blocking of the burial chamber.
     const marks = new THREE.Group();
@@ -380,17 +379,17 @@ export class Level {
       m.rotation.x = 0.35;
       marks.add(m);
     }
-    marks.position.set(13.985, -1.2, 20.25);
+    marks.position.set(14.985, -1.2, 20.25);
     add(marks, false);
     const blockingRubble = new THREE.Group();
     for (let i = 0; i < 10; i++) {
       const r = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.18, 0.22), stone);
-      r.position.set(12.3 + (i % 4) * 0.4, -1.5 + Math.floor(i / 4) * 0.12, 20.6 + (i % 3) * 0.18);
+      r.position.set(13.55 + (i % 4) * 0.33, -1.5 + Math.floor(i / 4) * 0.12, 21.2 + (i % 3) * 0.16);
       r.rotation.set(i * 0.5, i * 0.9, i * 0.3);
       blockingRubble.add(r);
     }
     add(blockingRubble);
-    this.anchors.set("ev_toolmarks", new THREE.Vector3(13.8, -0.95, 20.45));
+    this.anchors.set("ev_toolmarks", new THREE.Vector3(14.75, -0.95, 20.45));
 
     // The king's chamber: an opened stone sarcophagus with its lid pushed aside.
     const sarc = new THREE.Group();

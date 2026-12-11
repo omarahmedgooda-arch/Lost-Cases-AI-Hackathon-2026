@@ -48,6 +48,7 @@ export function startInterrogation(session: Session, lang: Lang) {
   if (!session.npc.statementsMade.includes(opening.id)) session.npc.statementsMade.push(opening.id);
   return {
     opening: pick(opening.text, lang),
+    openingVoice: `npc_${opening.id}`,
     statement: { id: opening.id, text: opening.text },
     state: session.npc.state,
     mode: liveAIEnabled() ? ("live" as const) : ("offline" as const),
@@ -109,7 +110,7 @@ export async function interrogationTurn(
   const lang: Lang = req.lang ?? session.lang;
   const m = session.npc;
   const live = liveAIEnabled();
-  let mode: "live" | "offline" = live ? "live" : "offline";
+  let mode: "live" | "offline" | "recorded" = live ? "live" : "offline";
   let notice: string | undefined;
   let heard = (req.text ?? "").trim().slice(0, 500);
 
@@ -193,7 +194,17 @@ export async function interrogationTurn(
   let confidence: "low" | "medium" | "high" = "medium";
   let aiDelta: StateDelta = {};
 
-  if (live) {
+  // The moments that must sound exactly right (his cover story, admissions, repeating an admission)
+  // use the recorded lines even when the live AI is on: they come from the historical record and
+  // play instantly. The live AI still heard and classified the question; it writes everything else.
+  const recordedMoment =
+    decision.behavior === "partial_confession" ||
+    decision.behavior === "full_admission" ||
+    (decision.behavior === "denial" && !!statement) ||
+    (decision.behavior === "partial_cooperation" && !decision.secret && !!revealedFor(analysis, m));
+  let voice: string | undefined;
+
+  if (live && !recordedMoment) {
     const evidence = analysis.presentedEvidence ? content.evidenceById.get(analysis.presentedEvidence) : undefined;
     const admission =
       decision.behavior === "full_admission" ? content.npc.fullAdmission.text.en : decision.secret ? decision.secret.text.en : undefined;
@@ -244,6 +255,8 @@ export async function interrogationTurn(
     const off = offlineReply(decision, analysis, m, lang, session.turns, session.seed);
     dialogue = off.dialogue;
     claimIds = off.knowledgeIds;
+    voice = off.voice;
+    if (live && recordedMoment) mode = "recorded";
     if (off.statementId) statement = content.npc.statements.find((s) => s.id === off.statementId);
     confidence = decision.behavior === "uncertain" ? "low" : "medium";
   }
@@ -294,7 +307,7 @@ export async function interrogationTurn(
     notice,
     heard,
     analysis,
-    npc: { dialogue, emotion, behavior: decision.behavior },
+    npc: { dialogue, emotion, behavior: decision.behavior, voice },
     state,
     utilities: decision.utilities,
     claims: claimViews(claimIds, lang, claimTexts),

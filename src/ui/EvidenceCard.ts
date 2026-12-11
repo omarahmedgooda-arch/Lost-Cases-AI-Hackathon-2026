@@ -1,17 +1,40 @@
 import { badge, h, show, sourceList } from "./dom";
 import { t, tx } from "../core/i18n";
-import type { EvidenceView } from "../../shared/types";
+import type { EvidenceView, Text } from "../../shared/types";
 
 /** Shown when the player inspects an evidence point: what we see, what the records say, and where that comes from. */
+
+/** Pictures for each piece of evidence: a real museum photograph where one exists, otherwise a labelled reconstruction. */
+export const EVIDENCE_MEDIA: Record<string, { src: string; real: boolean; caption: Text }> = {
+  ev_inspection: {
+    src: "/media/evidence/ev_inspection.jpg",
+    real: true,
+    caption: { ar: "بردية أبوت، المتحف البريطاني EA 10221", en: "Abbott Papyrus, British Museum EA 10221" },
+  },
+  ev_breach: { src: "/media/evidence/ev_breach.jpg", real: false, caption: { ar: "إعادة تصوّر بصري، ليست صورة حقيقية", en: "Visual reconstruction, not a photograph" } },
+  ev_toolmarks: { src: "/media/evidence/ev_toolmarks.jpg", real: false, caption: { ar: "إعادة تصوّر بصري، ليست صورة حقيقية", en: "Visual reconstruction, not a photograph" } },
+  ev_coffins: { src: "/media/evidence/ev_coffins.jpg", real: false, caption: { ar: "إعادة تصوّر بصري، ليست صورة حقيقية", en: "Visual reconstruction, not a photograph" } },
+  ev_queen: { src: "/media/evidence/ev_queen.jpg", real: false, caption: { ar: "إعادة تصوّر بصري، ليست صورة حقيقية", en: "Visual reconstruction, not a photograph" } },
+};
+
+export function evidenceFigure(id: string, cls = "cat-figure"): HTMLElement | null {
+  const m = EVIDENCE_MEDIA[id];
+  if (!m) return null;
+  const img = h("img", { src: m.src, alt: tx(m.caption), loading: "lazy", draggable: "false" });
+  img.addEventListener("error", () => fig.classList.add("missing"));
+  const fig = h("figure", { class: `${cls}${m.real ? " real" : ""}` }, img, h("figcaption", { text: tx(m.caption) }));
+  return fig;
+}
 
 export function evidenceDetail(ev: EvidenceView, titleById: (id: string) => string): HTMLElement {
   return h(
     "div",
     { class: "ev-detail" },
+    evidenceFigure(ev.id),
     h(
       "div",
       { class: "ev-head" },
-      h("span", { class: `ev-cat ev-cat-${ev.category}`, text: ev.category === "document" ? "📜" : "🔍" }),
+      h("span", { class: "ev-kicker", text: `${t(ev.category === "document" ? "kindDocument" : "kindTrace")}` }),
       h("h3", { text: tx(ev.title) }),
     ),
     h("div", { class: "ev-recon" }, h("b", { text: t("reconstruction") + ": " }), tx(ev.reconstruction)),

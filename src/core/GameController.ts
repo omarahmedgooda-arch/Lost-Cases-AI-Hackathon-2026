@@ -11,9 +11,10 @@ import { EvidenceCard } from "../ui/EvidenceCard";
 import { Notebook } from "../ui/Notebook";
 import { InterrogationUI } from "../ui/Interrogation";
 import { BoardUI } from "../ui/Board";
+import { Archive } from "../ui/Archive";
 import { Menu, loadSettings, type Settings } from "../ui/Menu";
 import { h, show } from "../ui/dom";
-import { api, ApiError, type EpisodeInfo, type ScriptLine } from "./api";
+import { api, ApiError, onToken, setToken, type EpisodeInfo, type ScriptLine } from "./api";
 import { lang, onLang, t, tx } from "./i18n";
 import { blankProgress, clearProgress, loadProgress, saveProgress, type Progress, type Stage } from "./Store";
 
@@ -45,6 +46,7 @@ export class GameController {
   private interrogation!: InterrogationUI;
   private board!: BoardUI;
   private menu!: Menu;
+  private archive!: Archive;
   private playOverlay!: HTMLElement;
   private episode!: EpisodeInfo;
   private settings: Settings = loadSettings();
@@ -63,6 +65,12 @@ export class GameController {
 
   async boot() {
     const ui = document.getElementById("ui")!;
+    // The server hands back an updated session token with every answer; keep it with the saved progress.
+    onToken((t) => {
+      if (!this.progress) return;
+      this.progress.sessionId = t;
+      saveProgress(this.progress);
+    });
     try {
       const [health, episode] = await Promise.all([api.health(), api.episode()]);
       this.aiMode = health.ai;
@@ -140,7 +148,20 @@ export class GameController {
     };
     this.board.onContinue = () => void this.toConclusion();
     this.menu = new Menu(ui, this.episode, this.settings);
-    this.menu.onNew = () => void this.newGame();
+    this.archive = new Archive(ui);
+    this.archive.onStart = () => {
+      this.archive.show(false);
+      void this.newGame();
+    };
+    this.archive.onContinue = () => {
+      this.archive.show(false);
+      void this.continueGame();
+    };
+    this.archive.onBack = () => {
+      this.archive.show(false);
+      this.toMenu();
+    };
+    this.menu.onNew = () => this.openArchive();
     this.menu.onContinue = () => void this.continueGame();
     this.menu.onResume = () => this.resumePlay();
     this.menu.onQuit = () => this.toMenu();
@@ -180,6 +201,14 @@ export class GameController {
     this.audio.music("menu");
   }
 
+  private openArchive() {
+    this.audio.init();
+    this.audio.sfx("ui");
+    const saved = loadProgress();
+    this.menu.showMain(false);
+    this.archive.show(true, !!saved && saved.stage !== "menu" && saved.stage !== "conclusion");
+  }
+
   private async newGame() {
     if (this.busy) return;
     this.busy = true;
@@ -187,6 +216,7 @@ export class GameController {
     this.audio.sfx("ui");
     clearProgress();
     this.progress = blankProgress();
+    setToken(null);
     try {
       const s = await api.session(lang());
       this.progress.sessionId = s.sessionId;
@@ -207,6 +237,7 @@ export class GameController {
     if (!saved) return this.newGame();
     this.audio.init();
     this.progress = saved;
+    setToken(saved.sessionId);
     let alive = false;
     if (saved.sessionId) {
       try {
@@ -217,6 +248,7 @@ export class GameController {
       }
     }
     if (!alive) {
+      setToken(null);
       const s = await api.session(lang(), saved.collected);
       this.progress.sessionId = s.sessionId;
       this.progress.interrogationStarted = false;
@@ -233,12 +265,10 @@ export class GameController {
     this.toExplore();
   }
 
+  /** Story lines are voiced from recorded files, so they start the moment the line appears. */
   private voiceFor(l: ScriptLine): Promise<void> | null {
-    if (!this.settings.voices || this.aiMode !== "live" || l.speaker === "caption") return null;
-    return api
-      .tts(l.speaker, tx(l.text))
-      .then((a) => (a.pcmBase64 && a.sampleRate ? this.audio.playPCM(a.pcmBase64, a.sampleRate) : undefined))
-      .catch(() => undefined);
+    if (!this.settings.voices || l.speaker === "caption" || !l.voice || lang() !== "ar") return null;
+    return this.audio.playVoice(l.voice);
   }
 
   private async intro() {
@@ -249,6 +279,8 @@ export class GameController {
     this.audio.ambience("night");
     const script = this.episode.script;
     // Cairo, 2026: the grandfather's book.
+    for (const l of [...script.intro, ...script.briefing]) if (l.voice && this.settings.voices) void this.audio.preloadVoice(l.voice);
+    this.cine.onSkip = () => this.audio.stopVoice();
     const r = await this.cine.play(script.intro, { voice: (l) => this.voiceFor(l), book: true, dark: true });
     // Thebes: the night forecourt of Nebamun's tomb. Thoth appears; the briefing.
     this.player.teleport(this.level.start.x, this.level.start.z, Math.PI, 0.12);
@@ -309,13 +341,20 @@ export class GameController {
       this.player.unlock();
       await this.card.open(r.evidence, (x) => tx(this.episode.evidence.find((e) => e.id === x)?.title));
       const hint = this.episode.script.evidenceHints[id];
-      if (hint) this.hud.remarkLine(tx({ ar: "تحوت", en: "Thoth" }), tx(hint));
+      if (hint) {
+        this.hud.remarkLine(tx({ ar: "تحوت", en: "Thoth" }), tx(hint));
+        if (this.settings.voices && lang() === "ar") void this.audio.playVoice(`hint_${id}`);
+      }
       if (r.canInterrogate && !this.progress.suspectArrived) {
         this.progress.suspectArrived = true;
         saveProgress(this.progress);
         this.placeSuspect(true);
         const line = this.episode.script.suspectArrives[0];
-        setTimeout(() => this.hud.remarkLine(tx({ ar: "تحوت", en: "Thoth" }), tx(line.text), 9000), 6800);
+        setTimeout(() => {
+          this.hud.remarkLine(tx({ ar: "تحوت", en: "Thoth" }), tx(line.text), 9000);
+          const v = this.voiceFor(line);
+          if (v) void v;
+        }, 6800);
         this.hud.toast(t("objectiveQuestion"), "good");
       }
     } catch (e) {
@@ -328,6 +367,7 @@ export class GameController {
   }
 
   private async recoverSession() {
+    setToken(null);
     const s = await api.session(lang(), this.progress.collected);
     this.progress.sessionId = s.sessionId;
     saveProgress(this.progress);
@@ -349,10 +389,12 @@ export class GameController {
     this.audio.music("interrogation");
     this.audio.ambience("tomb");
     let opening: string | null = null;
+    let openingVoice: string | undefined;
     let state = { fear: 30, trust: 20, resolve: 70, suspicion: 55, cooperation: 25 };
     try {
       const r = await api.startInterrogation(sid, lang());
       opening = r.opening;
+      openingVoice = r.openingVoice;
       state = r.state;
       this.aiMode = r.mode;
     } catch (e) {
@@ -365,6 +407,8 @@ export class GameController {
     this.interrogation.open(evidence, opening, state, restore);
     if (!this.progress.interrogationStarted) {
       this.interrogation.thoth(tx(this.episode.script.interrogationIntro[0].text));
+      const intro = this.voiceFor(this.episode.script.interrogationIntro[0]);
+      if (openingVoice && this.settings.voices && lang() === "ar") void Promise.resolve(intro).then(() => this.audio.playVoice(openingVoice!));
       this.progress.interrogationStarted = true;
       saveProgress(this.progress);
     }
@@ -573,6 +617,35 @@ export class GameController {
       },
       walk(x: number, z: number) {
         self.player.teleport(x, z, Math.PI);
+      },
+      // ── capture helpers for filming the trailer (only with ?debug or ?e2e)
+      /** Stand at [x, z] facing the given yaw/pitch (radians). */
+      place(x: number, z: number, yaw: number, pitch = 0) {
+        self.player.teleport(x, z, yaw, pitch);
+      },
+      /** Walk smoothly along floor points [x, z] in `seconds`, optionally looking at points [x, y, z]. */
+      path(points: [number, number][], seconds: number, look?: [number, number, number][]) {
+        return self.player.followPath(points, seconds, look);
+      },
+      get anchors() {
+        return Object.fromEntries([...self.level.anchors].map(([k, v]) => [k, v.toArray()]));
+      },
+      get npcSpot() {
+        return self.level.npcSpot.toArray();
+      },
+      /** Hide the on-screen HUD for clean shots. */
+      hud(on: boolean) {
+        document.body.classList.toggle("capture-clean", !on);
+      },
+      openArchive(page = 0) {
+        self.openArchive();
+        self.archive.go(page, true);
+      },
+      archivePage(page: number) {
+        self.archive.go(page);
+      },
+      archiveAutoplay(ms = 1600) {
+        self.archive.autoplay(ms);
       },
     };
     void FAST;

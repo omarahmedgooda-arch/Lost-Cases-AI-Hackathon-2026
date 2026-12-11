@@ -74,6 +74,17 @@ try {
   check("main menu shows", await page.isVisible("[data-test=menu-new]"));
 
   await page.click("[data-test=menu-new]");
+  await page.waitForSelector("[data-test=archive]:not(.hidden)", { timeout: 10000 });
+  await page.waitForTimeout(1200);
+  await shot("01b-archive");
+  check("the archive shows seven cases", (await page.locator(".ar-page").count()) === 7);
+  check("only the first case is open", (await page.locator(".ar-page.open").count()) === 1 && (await page.locator(".ar-page.sealed").count()) === 6);
+  await page.locator(".ar-dot").nth(6).click();
+  await page.waitForTimeout(1200);
+  await shot("01c-archive-sealed");
+  await page.locator(".ar-dot").nth(0).click();
+  await page.waitForTimeout(1000);
+  await page.click("[data-test=archive-open-c1]");
   await page.waitForSelector(".cinematic:not(.hidden)", { timeout: 20000 });
   await page.waitForTimeout(4500);
   await shot("02-intro");

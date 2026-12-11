@@ -25,7 +25,7 @@ const COMMENTS: Record<string, { wrongIf: Classification[]; text: Text }> = {
   },
   b_fate: {
     wrongIf: ["DOCUMENTED", "INFERRED"],
-    text: { en: "The stake was the law. Whether it was his fate, the records we have do not say.", ar: "كان الخازوق هو القانون. أما إن كان مصيره، فالسجلات التي بين أيدينا لا تقول." },
+    text: { en: "Death was the law. Whether it was his fate, the records we have do not say.", ar: "كان الإعدام هو القانون. أما إن كان مصيره، فالسجلات التي بين أيدينا لا تقول." },
   },
   b_skill: {
     wrongIf: ["DOCUMENTED"],

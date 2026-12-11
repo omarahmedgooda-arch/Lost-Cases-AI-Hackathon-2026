@@ -1,4 +1,5 @@
 import { badge, clear, h, show, sourceList } from "./dom";
+import { EVIDENCE_MEDIA } from "./EvidenceCard";
 import { BEHAVIOR_LABEL, EMOTION_LABEL, STATE_LABEL, t, tx } from "../core/i18n";
 import { api, ApiError, type EpisodeInfo } from "../core/api";
 import type { AudioManager } from "../audio/AudioManager";
@@ -38,6 +39,17 @@ export class InterrogationUI {
   private strategy = h("div", { class: "iv-strategy", "data-test": "iv-strategy" });
   private why = h("div", { class: "iv-why" });
   private modeBadge = h("div", { class: "iv-mode", "data-test": "iv-mode" });
+  /** The cinematic view: his portrait fills the screen; his last words play as subtitles. */
+  private portraits: Record<"guarded" | "afraid" | "broken", HTMLImageElement> = {
+    guarded: h("img", { class: "iv-portrait on", src: "/media/amenpanefer/guarded.jpg", alt: "", draggable: "false" }),
+    afraid: h("img", { class: "iv-portrait", src: "/media/amenpanefer/afraid.jpg", alt: "", draggable: "false" }),
+    broken: h("img", { class: "iv-portrait", src: "/media/amenpanefer/broken.jpg", alt: "", draggable: "false" }),
+  };
+  private subAsk = h("div", { class: "iv-sub-ask", dir: "auto" });
+  private subLine = h("div", { class: "iv-sub-line", dir: "auto", "data-test": "iv-subtitle" });
+  private subMeta = h("div", { class: "iv-sub-meta" });
+  private sideOpen = true;
+  private side!: HTMLElement;
   private nameEl = h("div", { class: "iv-name" });
   private roleEl = h("div", { class: "iv-role" });
   private noteEl = h("div", { class: "iv-note" });
@@ -66,29 +78,30 @@ export class InterrogationUI {
     this.evBtn = h("button", { class: "btn", "data-test": "iv-evidence", text: t("presentEvidence"), on: { click: () => this.toggleTray() } });
     this.endBtn = h("button", { class: "btn gold", "data-test": "iv-end", text: t("endExamination"), disabled: true, on: { click: () => this.deps.onEnd() } });
 
-    const side = h(
+    const dossierBtn = h("button", { class: "iv-dossier-btn", title: t("dossier"), text: "𓏞", on: { click: () => this.toggleSide() } });
+    this.side = h(
       "aside",
       { class: "iv-side" },
-      this.modeBadge,
-      this.nameEl,
-      this.roleEl,
-      this.noteEl,
+      h("div", { class: "iv-side-head" }, this.nameEl, this.roleEl, this.noteEl),
       this.mood,
       this.meters,
       this.strategy,
       h("details", { class: "iv-details" }, h("summary", { text: t("whyThisAnswer") }), this.why),
-      this.endBtn,
+      h("div", { class: "iv-log-title", text: t("record") }),
+      this.log,
     );
-    const main = h(
+    const stage = h("div", { class: "iv-stage" }, this.portraits.guarded, this.portraits.afraid, this.portraits.broken, h("div", { class: "iv-vignette" }));
+    const top = h("div", { class: "iv-top" }, this.modeBadge, h("div", { class: "iv-top-actions" }, dossierBtn, this.endBtn));
+    const subs = h("div", { class: "iv-subs" }, this.subAsk, this.subLine, this.subMeta);
+    const dock = h(
       "section",
       { class: "iv-main" },
-      this.log,
       this.chips,
       this.pending,
       this.tray,
       h("div", { class: "iv-input-row" }, this.micBtn, this.input, this.evBtn, this.sendBtn),
     );
-    this.root = h("div", { class: "interrogation hidden", "data-test": "interrogation" }, side, main);
+    this.root = h("div", { class: "interrogation hidden", "data-test": "interrogation" }, stage, top, subs, dock, this.side);
     parent.append(this.root);
   }
 
@@ -112,6 +125,9 @@ export class InterrogationUI {
     this.entries = [...restore];
     if (opening && !restore.length) this.push({ who: "npc", text: opening, meta: { behavior: "denial", emotion: "guarded" } });
     this.renderState(state, "guarded", null, {});
+    this.setPortrait(state, "guarded", null, 0);
+    const lastNpc = [...this.entries].reverse().find((e) => e.who === "npc");
+    if (lastNpc) this.subtitle(lastNpc);
     this.renderChips();
     this.renderTray();
     show(this.root, true);
@@ -136,7 +152,44 @@ export class InterrogationUI {
   private push(e: TranscriptEntry) {
     this.entries.push(e);
     this.render(e);
+    if (e.who === "npc" || e.who === "thoth") this.subtitle(e);
+    if (e.who === "player") {
+      this.subAsk.textContent = e.text ? `${t("you")}: ${e.text}` : `${t("showing")}: ${String((e.meta as any)?.evidence ?? "")}`;
+      this.subLine.textContent = "";
+      clear(this.subMeta);
+      this.subLine.classList.add("waiting");
+    }
     this.deps.onTranscript(this.entries.slice(-60));
+  }
+
+  /** Show a line as a film subtitle over his portrait. */
+  private subtitle(e: TranscriptEntry) {
+    const m = (e.meta ?? {}) as Record<string, any>;
+    this.subLine.classList.remove("waiting");
+    this.subLine.classList.toggle("thoth", e.who === "thoth");
+    this.subLine.textContent = e.text;
+    clear(this.subMeta);
+    if (e.who === "thoth") {
+      this.subMeta.append(h("span", { class: "iv-speaker", text: tx({ ar: "تحوت", en: "Thoth" }) }));
+      return;
+    }
+    this.subMeta.append(h("span", { class: "iv-speaker", text: tx(this.deps.episode.npc.name) }));
+    if (m.behavior) this.subMeta.append(h("span", { class: `iv-behavior b-${m.behavior}`, text: tx(BEHAVIOR_LABEL[m.behavior as keyof typeof BEHAVIOR_LABEL]) }));
+    if (m.revealed) this.subMeta.append(h("span", { class: "iv-sub-reveal", text: `★ ${t("newAdmission")}` }));
+    const claims = (m.claims ?? []) as TurnResponse["claims"];
+    if (claims.length) this.subMeta.append(h("span", { class: "iv-sub-claims" }, ...claims.map((c) => badge(c.classification))));
+  }
+
+  /** His face follows his state: guarded, then afraid, then broken once the truth is out. */
+  private setPortrait(s: NpcState, emotion: Emotion, behavior: string | null, revealed: number) {
+    const key: "guarded" | "afraid" | "broken" =
+      behavior === "full_admission" || emotion === "broken" || revealed >= 3 ? "broken" : s.fear >= 55 || emotion === "afraid" || emotion === "pleading" ? "afraid" : "guarded";
+    for (const [k, img] of Object.entries(this.portraits)) img.classList.toggle("on", k === key);
+  }
+
+  private toggleSide() {
+    this.sideOpen = !this.sideOpen;
+    this.root.classList.toggle("side-closed", !this.sideOpen);
   }
 
   private render(e: TranscriptEntry) {
@@ -243,7 +296,7 @@ export class InterrogationUI {
         h("button", {
           class: `tray-item${this.pendingEvidence === ev.id ? " active" : ""}`,
           "data-id": ev.id,
-          text: tx(ev.title),
+          title: tx(ev.title),
           on: {
             click: () => {
               this.pendingEvidence = this.pendingEvidence === ev.id ? null : ev.id;
@@ -253,7 +306,10 @@ export class InterrogationUI {
               this.input.focus();
             },
           },
-        }),
+        },
+          EVIDENCE_MEDIA[ev.id] ? h("img", { src: EVIDENCE_MEDIA[ev.id].src, alt: "", draggable: "false" }) : null,
+          h("span", { text: tx(ev.title) }),
+        ),
       );
     }
   }
@@ -288,6 +344,7 @@ export class InterrogationUI {
     this.renderPending();
     this.renderTray();
     const thinking = h("div", { class: "iv-entry thinking", text: "…" });
+    this.subLine.textContent = "…";
     this.log.append(thinking);
     this.log.scrollTop = this.log.scrollHeight;
     try {
@@ -306,12 +363,13 @@ export class InterrogationUI {
       });
       if (r.newlyRevealed) this.deps.audio.sfx("reveal");
       this.renderState(r.state, r.npc.emotion, r.npc.behavior, r.utilities);
+      this.setPortrait(r.state, r.npc.emotion, r.npc.behavior, r.revealed.length);
       this.renderChips();
       this.endBtn.disabled = !r.canEnd;
       this.endBtn.title = r.canEnd ? "" : t("needMoreTurns");
       this.deps.audio.tension(Math.min(1, r.state.fear / 100 + (r.npc.behavior === "full_admission" ? -0.5 : 0)));
       this.deps.onNpc(r.state, r.npc.emotion, r.npc.behavior === "full_admission" || r.revealed.length >= 4);
-      if (this.deps.voices()) void this.speak(r.npc.dialogue, r.npc.emotion);
+      if (this.deps.voices() && r.npc.voice && this.deps.getLang() === "ar") void this.deps.audio.playVoice(r.npc.voice);
     } catch (e) {
       thinking.remove();
       const msg = e instanceof ApiError ? e.message : String(e);
@@ -320,15 +378,6 @@ export class InterrogationUI {
       this.busy = false;
       this.sendBtn.disabled = false;
       this.input.focus();
-    }
-  }
-
-  private async speak(text: string, emotion: string) {
-    try {
-      const a = await api.tts("amenpanefer", text, emotion);
-      if (a.pcmBase64 && a.sampleRate) await this.deps.audio.playPCM(a.pcmBase64, a.sampleRate);
-    } catch {
-      /* voices are optional */
     }
   }
 

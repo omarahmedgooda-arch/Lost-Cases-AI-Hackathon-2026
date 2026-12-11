@@ -18,6 +18,14 @@ export class PlayerController {
   private smoothY = 0;
   onStep?: (surface: string) => void;
   onLockChange?: (locked: boolean) => void;
+  /** A scripted walk (used to film smooth gameplay for the trailer). */
+  private route?: {
+    path: THREE.CatmullRomCurve3;
+    look?: THREE.CatmullRomCurve3;
+    duration: number;
+    t: number;
+    done: () => void;
+  };
 
   constructor(
     private camera: THREE.PerspectiveCamera,
@@ -69,11 +77,85 @@ export class PlayerController {
     this.apply(0);
   }
 
+  /**
+   * Walks along a smooth path through the given floor points [x, z] in a fixed time, easing in and out.
+   * The head follows the path, or turns towards the look points [x, y, z] when they are given.
+   */
+  followPath(points: [number, number][], seconds: number, look?: [number, number, number][]) {
+    const v = points.map(([x, z]) => new THREE.Vector3(x, 0, z));
+    if (v.length === 1) v.push(v[0].clone());
+    const path = new THREE.CatmullRomCurve3(v, false, "centripetal");
+    let lookCurve: THREE.CatmullRomCurve3 | undefined;
+    if (look?.length) {
+      const lv = look.map(([x, y, z]) => new THREE.Vector3(x, y, z));
+      if (lv.length === 1) lv.push(lv[0].clone());
+      lookCurve = new THREE.CatmullRomCurve3(lv, false, "centripetal");
+    }
+    this.route?.done();
+    return new Promise<void>((done) => {
+      this.route = { path, look: lookCurve, duration: Math.max(0.1, seconds), t: 0, done };
+    });
+  }
+
+  get onRoute() {
+    return !!this.route;
+  }
+
+  private followRoute(dt: number) {
+    const r = this.route!;
+    r.t += dt;
+    const u = Math.min(1, r.t / r.duration);
+    const e = u * u * (3 - 2 * u);
+    const p = r.path.getPointAt(e);
+    const moved = Math.hypot(p.x - this.position.x, p.z - this.position.z);
+    this.position.x = p.x;
+    this.position.z = p.z;
+    const floor = this.level.floorAt(p.x, p.z);
+    this.smoothY += (floor - this.smoothY) * Math.min(1, 12 * dt);
+    this.position.y = this.smoothY;
+    const eyeY = this.position.y + this.eye;
+    let yaw = this.yaw;
+    let pitch = this.pitch;
+    if (r.look) {
+      const q = r.look.getPointAt(e);
+      yaw = Math.atan2(-(q.x - p.x), -(q.z - p.z));
+      pitch = Math.atan2(q.y - eyeY, Math.hypot(q.x - p.x, q.z - p.z));
+    } else {
+      const tan = r.path.getTangentAt(Math.min(0.999, e + 0.02));
+      if (Math.hypot(tan.x, tan.z) > 1e-3) yaw = Math.atan2(-tan.x, -tan.z);
+      pitch = 0;
+    }
+    // Turn the head gently instead of snapping.
+    const k = Math.min(1, dt * 4);
+    let dy = yaw - this.yaw;
+    while (dy > Math.PI) dy -= Math.PI * 2;
+    while (dy < -Math.PI) dy += Math.PI * 2;
+    this.yaw += dy * k;
+    this.pitch += (pitch - this.pitch) * k;
+    if (moved > 0.0005) {
+      this.bob += moved * 6.5;
+      this.stepDistance += moved;
+      if (this.stepDistance > 0.62) {
+        this.stepDistance = 0;
+        this.onStep?.(this.level.kindAt(this.position.x, this.position.z));
+      }
+    } else {
+      this.bob *= 0.9;
+    }
+    this.apply(moved / Math.max(dt, 1e-4));
+    if (u >= 1) {
+      const done = r.done;
+      this.route = undefined;
+      done();
+    }
+  }
+
   toggleLamp() {
     this.lamp.visible = !this.lamp.visible;
   }
 
   update(dt: number) {
+    if (this.route) return this.followRoute(dt);
     if (this.enabled) {
       const fwd = (this.keys.has("KeyW") || this.keys.has("ArrowUp") ? 1 : 0) - (this.keys.has("KeyS") || this.keys.has("ArrowDown") ? 1 : 0);
       const side = (this.keys.has("KeyD") || this.keys.has("ArrowRight") ? 1 : 0) - (this.keys.has("KeyA") || this.keys.has("ArrowLeft") ? 1 : 0);

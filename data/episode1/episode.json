@@ -1,14 +1,26 @@
 {
   "id": "ep1",
-  "title": { "en": "The Pyramid of Sobekemsaf II", "ar": "هرم سوبك إم ساف الثاني" },
-  "subtitle": { "en": "Thebes · West Bank · Year 16 of Ramesses IX (c. 1110 BC)", "ar": "طيبة · البر الغربي · السنة 16 من حكم رمسيس التاسع (نحو 1110 ق.م)" },
+  "title": {
+    "en": "The Pyramid of Sobekemsaf II",
+    "ar": "هرم سوبك إم ساف الثاني"
+  },
+  "subtitle": {
+    "en": "Thebes · West Bank · Year 16 of Ramesses IX (c. 1110 BC)",
+    "ar": "طيبة · البر الغربي · السنة 16 من حكم رمسيس التاسع (نحو 1110 ق.م)"
+  },
   "minEvidenceForInterrogation": 3,
   "minTurnsToEnd": 4,
   "evidence": [
     {
       "id": "ev_inspection",
-      "title": { "en": "The Commission's Notes", "ar": "مذكرة لجنة التفتيش" },
-      "short": { "en": "A scribe's writing board left by the inspectors.", "ar": "لوح كتابة تركه المفتشون." },
+      "title": {
+        "en": "The Commission's Notes",
+        "ar": "مذكرة لجنة التفتيش"
+      },
+      "short": {
+        "en": "A scribe's writing board left by the inspectors.",
+        "ar": "لوح كتابة تركه المفتشون."
+      },
       "description": {
         "en": "A plastered writing board with the inspectors' findings: ten royal tombs checked, one found broken into. The burial place of the king was found empty of its lord.",
         "ar": "لوح كتابة مطلي بالجص عليه نتائج المفتشين: عشر مقابر ملكية فُتّشت، وواحدة وُجدت مقتحمة. ووُجد مكان دفن الملك خاليًا من صاحبه."
@@ -26,15 +38,33 @@
         "en": "In-game prop that summarises a real document. The board itself is invented.",
         "ar": "قطعة داخل اللعبة تلخّص وثيقة حقيقية. اللوح نفسه متخيَّل."
       },
-      "knowledgeIds": ["k_ten_tombs", "k_record_year16", "k_paser_reports", "k_paser_paweraa", "k_paweraa_suspicion"],
-      "topics": ["inspection", "officials"],
-      "connections": ["ev_breach", "ev_queen"],
+      "knowledgeIds": [
+        "k_ten_tombs",
+        "k_record_year16",
+        "k_paser_reports",
+        "k_paser_paweraa",
+        "k_paweraa_suspicion"
+      ],
+      "topics": [
+        "inspection",
+        "officials"
+      ],
+      "connections": [
+        "ev_breach",
+        "ev_queen"
+      ],
       "contradicts": []
     },
     {
       "id": "ev_breach",
-      "title": { "en": "The Forced Passage", "ar": "النفق المحفور" },
-      "short": { "en": "A rough tunnel cut from this tomb towards the pyramid.", "ar": "نفق خشن محفور من هذه المقبرة نحو الهرم." },
+      "title": {
+        "en": "The Forced Passage",
+        "ar": "النفق المحفور"
+      },
+      "short": {
+        "en": "A rough tunnel cut from this tomb towards the pyramid.",
+        "ar": "نفق خشن محفور من هذه المقبرة نحو الهرم."
+      },
       "description": {
         "en": "In the back corner of Nebamun's outer hall, a narrow tunnel has been cut into the bedrock. It runs downwards, in the direction of the king's pyramid.",
         "ar": "في الركن الخلفي لقاعة نب آمون الخارجية، نفق ضيق محفور في الصخر الأم. ينحدر إلى أسفل، في اتجاه هرم الملك."
@@ -52,15 +82,31 @@
         "en": "Artistic reconstruction based on the written record. Not a photographed artifact.",
         "ar": "إعادة بناء فنية تعتمد على السجل المكتوب، وليست قطعة أثرية مصوّرة."
       },
-      "knowledgeIds": ["k_entry_route", "k_torch"],
-      "topics": ["entry"],
-      "connections": ["ev_toolmarks", "ev_inspection"],
-      "contradicts": ["st_cover"]
+      "knowledgeIds": [
+        "k_entry_route",
+        "k_torch"
+      ],
+      "topics": [
+        "entry"
+      ],
+      "connections": [
+        "ev_toolmarks",
+        "ev_inspection"
+      ],
+      "contradicts": [
+        "st_cover"
+      ]
     },
     {
       "id": "ev_toolmarks",
-      "title": { "en": "Chisel Marks in the Blocking", "ar": "آثار الأزاميل في السدّ" },
-      "short": { "en": "Neat cuts where the burial chamber's blocking was broken.", "ar": "قطوع منتظمة حيث كُسر السدّ المغلق لحجرة الدفن." },
+      "title": {
+        "en": "Chisel Marks in the Blocking",
+        "ar": "آثار الأزاميل في السدّ"
+      },
+      "short": {
+        "en": "Neat cuts where the burial chamber's blocking was broken.",
+        "ar": "قطوع منتظمة حيث كُسر السدّ المغلق لحجرة الدفن."
+      },
       "description": {
         "en": "Where the tunnel meets the masonry of the burial chamber, the stones carry rows of narrow, regular cuts. Whoever made them knew how to split stone.",
         "ar": "حيث يلتقي النفق ببناء حجرة الدفن، تحمل الأحجار صفوفًا من القطوع الضيقة المنتظمة. من صنعها كان يعرف كيف يشق الحجر."
@@ -78,15 +124,33 @@
         "en": "Artistic reconstruction. The papyri describe the break-in, not these exact marks.",
         "ar": "إعادة بناء فنية. البرديات تصف الاقتحام، لا هذه العلامات بعينها."
       },
-      "knowledgeIds": ["k_tools_masons", "k_amenpanefer", "k_torch"],
-      "topics": ["tools", "entry", "self"],
-      "connections": ["ev_breach"],
-      "contradicts": ["st_cover"]
+      "knowledgeIds": [
+        "k_tools_masons",
+        "k_amenpanefer",
+        "k_torch"
+      ],
+      "topics": [
+        "tools",
+        "entry",
+        "self"
+      ],
+      "connections": [
+        "ev_breach"
+      ],
+      "contradicts": [
+        "st_cover"
+      ]
     },
     {
       "id": "ev_coffins",
-      "title": { "en": "Charred Coffin Fragments", "ar": "بقايا توابيت محترقة" },
-      "short": { "en": "Burnt wood, with flecks of gilding still in the cracks.", "ar": "خشب محترق، وما زالت بقع من التذهيب في شقوقه." },
+      "title": {
+        "en": "Charred Coffin Fragments",
+        "ar": "بقايا توابيت محترقة"
+      },
+      "short": {
+        "en": "Burnt wood, with flecks of gilding still in the cracks.",
+        "ar": "خشب محترق، وما زالت بقع من التذهيب في شقوقه."
+      },
       "description": {
         "en": "Blackened planks lie around the open sarcophagus. In the cracks of the charcoal, tiny flecks of gold leaf still catch the lamp light.",
         "ar": "ألواح سوداء متناثرة حول التابوت الحجري المفتوح. وفي شقوق الفحم ما زالت ذرات صغيرة من ورق الذهب تلمع في ضوء المصباح."
@@ -104,15 +168,32 @@
         "en": "Artistic reconstruction based on the recorded confession.",
         "ar": "إعادة بناء فنية تعتمد على الاعتراف المسجَّل."
       },
-      "knowledgeIds": ["k_gold_mummy", "k_fire"],
-      "topics": ["coffins", "gold", "mummy"],
-      "connections": ["ev_queen"],
-      "contradicts": ["st_no_gold"]
+      "knowledgeIds": [
+        "k_gold_mummy",
+        "k_fire"
+      ],
+      "topics": [
+        "coffins",
+        "gold",
+        "mummy"
+      ],
+      "connections": [
+        "ev_queen"
+      ],
+      "contradicts": [
+        "st_no_gold"
+      ]
     },
     {
       "id": "ev_queen",
-      "title": { "en": "The Queen's Burial", "ar": "مدفن الملكة" },
-      "short": { "en": "A second chamber, broken through its outer wall. Empty.", "ar": "حجرة ثانية مكسور جدارها الخارجي. فارغة." },
+      "title": {
+        "en": "The Queen's Burial",
+        "ar": "مدفن الملكة"
+      },
+      "short": {
+        "en": "A second chamber, broken through its outer wall. Empty.",
+        "ar": "حجرة ثانية مكسور جدارها الخارجي. فارغة."
+      },
       "description": {
         "en": "Beside the king's chamber, a hole has been forced through the wall of a second burial. Nothing of its owner remains.",
         "ar": "بجوار حجرة الملك، فُتحت فجوة في جدار مدفن ثانٍ. لم يبقَ شيء من صاحبته."
@@ -130,60 +211,271 @@
         "en": "Artistic reconstruction based on the written record.",
         "ar": "إعادة بناء فنية تعتمد على السجل المكتوب."
       },
-      "knowledgeIds": ["k_queen"],
-      "topics": ["queen"],
-      "connections": ["ev_coffins", "ev_inspection"],
-      "contradicts": ["st_kings"]
+      "knowledgeIds": [
+        "k_queen"
+      ],
+      "topics": [
+        "queen"
+      ],
+      "connections": [
+        "ev_coffins",
+        "ev_inspection"
+      ],
+      "contradicts": [
+        "st_kings"
+      ]
     }
   ],
   "script": {
     "intro": [
-      { "speaker": "caption", "text": { "en": "Cairo, 2026", "ar": "القاهرة، 2026" } },
-      { "speaker": "saleem", "text": { "en": "My grandfather vanished a year ago. He left this book behind... and none of us could read it.", "ar": "جدي اختفى من سنة. ساب الكتاب ده... ومحدش فينا عرف يقراه." } },
-      { "speaker": "saleem", "text": { "en": "Tonight, the first page lit up.", "ar": "النهارده... أول صفحة نوّرت." } },
-      { "speaker": "caption", "text": { "en": "Year 16 of Ramesses IX", "ar": "السنة 16 من حكم رمسيس التاسع" } },
-      { "speaker": "thoth", "text": { "en": "I am Thoth, keeper of the word and of memory. I will not tell you what happened. I will show you what remains of it.", "ar": "أنا تحوت، حارس الكلمة والذاكرة. لن أخبرك بما حدث... سأريك ما بقي منه." } },
-      { "speaker": "thoth", "text": { "en": "Enter the memory. You will be a young scribe of the investigating commission: an invented role, in a real case.", "ar": "ادخل الذاكرة. ستكون كاتبًا شابًا في لجنة التحقيق: دور متخيَّل، في قضية حقيقية." } }
+      {
+        "speaker": "narrator",
+        "text": {
+          "ar": "في قلب القاهرة... راجل اختفى، وساب وراه كتاب... ماكانش المفروض يتفتح.",
+          "en": "In the heart of Cairo, a man vanished, and left behind a book that was never meant to be opened."
+        },
+        "image": "/media/intro/study.jpg",
+        "voice": "intro_narrator_1"
+      },
+      {
+        "speaker": "saleem",
+        "text": {
+          "ar": "جدي كان مخبي إيه في الكتاب ده؟",
+          "en": "What was my grandfather hiding in here?"
+        },
+        "image": "/media/intro/book.jpg",
+        "voice": "intro_saleem_1"
+      },
+      {
+        "speaker": "saleem",
+        "text": {
+          "ar": "النهارده... أول صفحة نوّرت.",
+          "en": "Tonight, the first page lit up."
+        },
+        "image": "/media/intro/book.jpg",
+        "voice": "intro_saleem_2"
+      },
+      {
+        "speaker": "thoth",
+        "text": {
+          "ar": "مش كل حاجة هتلاقيها مكتوبة يا سليم... فيه حاجات لازم تدور عليها بنفسك.",
+          "en": "I am Thoth, keeper of knowledge and writing. I will not give you the answers, Saleem. I will show you the evidence."
+        },
+        "image": "/media/intro/thoth.jpg",
+        "voice": "intro_thoth_1"
+      },
+      {
+        "speaker": "caption",
+        "text": {
+          "ar": "طيبة — السنة 16 من حكم رمسيس التاسع",
+          "en": "Thebes — Year 16 of Ramesses IX"
+        },
+        "image": "/media/key/menu.jpg"
+      },
+      {
+        "speaker": "thoth",
+        "text": {
+          "ar": "ادخل الذاكرة. هتبقى كاتب شاب في لجنة التحقيق... الدور متخيَّل، بس القضية حقيقية.",
+          "en": "Enter the memory. You will be a young scribe of the investigating commission: an invented role, in a real case."
+        },
+        "image": "/media/key/menu.jpg",
+        "voice": "intro_thoth_2"
+      }
     ],
     "briefing": [
-      { "speaker": "thoth", "text": { "en": "The commission inspected ten royal tombs. Only one had been broken into: the pyramid of King Sobekemsaf II.", "ar": "فتّشت اللجنة عشر مقابر ملكية. واحدة فقط وُجدت مقتحمة: هرم الملك سوبك إم ساف الثاني." }, "knowledgeId": "k_ten_tombs" },
-      { "speaker": "thoth", "text": { "en": "You stand in the tomb of Nebamun, beside the pyramid. Find out how the thieves reached the king.", "ar": "أنت الآن في مقبرة نب آمون، بجوار الهرم. اكتشف كيف وصل اللصوص إلى الملك." } },
-      { "speaker": "thoth", "text": { "en": "In the real records, suspects were beaten with the stick before they spoke. Here, you have only words and evidence.", "ar": "في السجلات الحقيقية، ضُرب المتهمون بالعصا قبل أن يتكلموا. أما أنت فلا تملك إلا الكلمة والدليل." }, "knowledgeId": "k_beating" }
+      {
+        "speaker": "thoth",
+        "text": {
+          "en": "The commission inspected ten royal tombs. Only one had been broken into: the pyramid of King Sobekemsaf II.",
+          "ar": "اللجنة فتّشت عشر مقابر ملكية... واحدة بس لقوها متكسرة: هرم الملك سوبك إم ساف التاني."
+        },
+        "knowledgeId": "k_ten_tombs",
+        "voice": "briefing_thoth_1"
+      },
+      {
+        "speaker": "thoth",
+        "text": {
+          "en": "You stand in the tomb of Nebamun, beside the pyramid. Find out how the thieves reached the king.",
+          "ar": "إنت دلوقتي في مقبرة نب آمون، جنب الهرم. اعرف الحرامية وصلوا للملك إزاي."
+        },
+        "voice": "briefing_thoth_2"
+      },
+      {
+        "speaker": "thoth",
+        "text": {
+          "en": "In the real records, suspects were beaten with the stick before they spoke. Here, you have only words and evidence.",
+          "ar": "في السجلات الحقيقية، المتهمين اتضربوا بالعصاية قبل ما يتكلموا. إنت بقى معاكش غير الكلمة... والدليل."
+        },
+        "knowledgeId": "k_beating",
+        "voice": "briefing_thoth_3"
+      }
     ],
     "evidenceHints": {
-      "ev_inspection": { "en": "The record says what they found. But every record was written by someone, for a reason.", "ar": "السجل يقول ماذا وجدوا. لكن كل سجل كتبه أحدٌ ما، لسببٍ ما." },
-      "ev_breach": { "en": "No amateur dug this. Who knows rock this well?", "ar": "لم يحفر هذا هاوٍ. من يعرف الصخر بهذه الدقة؟" },
-      "ev_toolmarks": { "en": "Cut after cut. The hand that did this was used to splitting stone.", "ar": "قطعٌ بعد قطع. اليد التي فعلت هذا اعتادت شقّ الحجر." },
-      "ev_coffins": { "en": "Fire does not eat gold. It eats what was guarding it.", "ar": "النار لا تأكل الذهب. إنها تأكل ما كان يحرسه." },
-      "ev_queen": { "en": "The king was not alone here.", "ar": "لم يكن الملك وحده هنا." }
+      "ev_inspection": {
+        "en": "The record says what they found. But every record was written by someone, for a reason.",
+        "ar": "السجل بيقول هما لقوا إيه... بس كل سجل، في حد كتبه، ولسبب."
+      },
+      "ev_breach": {
+        "en": "No amateur dug this. Who knows rock this well?",
+        "ar": "ده مش حفر واحد هاوي. مين يعرف الصخر بالدقة دي؟"
+      },
+      "ev_toolmarks": {
+        "en": "Cut after cut. The hand that did this was used to splitting stone.",
+        "ar": "ضربة ورا ضربة... الإيد اللي عملت كده متعودة تشق الحجر."
+      },
+      "ev_coffins": {
+        "en": "Fire does not eat gold. It eats what was guarding it.",
+        "ar": "النار مابتاكلش الدهب... بتاكل اللي كان بيحرسه."
+      },
+      "ev_queen": {
+        "en": "The king was not alone here.",
+        "ar": "الملك ماكانش لوحده هنا."
+      }
     },
     "suspectArrives": [
-      { "speaker": "thoth", "text": { "en": "The Medjay have brought the stonemason Amenpanefer to the site, as the real commission did with the thieves. Question him at the entrance of the hall.", "ar": "أحضر رجال المدجاي الحجّار أمنبانفر إلى الموقع، كما فعلت اللجنة الحقيقية مع اللصوص. استجوبه عند مدخل القاعة." }, "knowledgeId": "k_onsite" }
+      {
+        "speaker": "thoth",
+        "text": {
+          "en": "The Medjay have brought the stonemason Amenpanefer to the site, as the real commission did with the thieves. Question him at the entrance of the hall.",
+          "ar": "رجالة المدجاي جابوا الحجّار أمنبانفر لحد هنا، زي ما اللجنة الحقيقية عملت مع الحرامية. استجوبه عند مدخل القاعة."
+        },
+        "knowledgeId": "k_onsite",
+        "voice": "suspectArrives_thoth_1"
+      }
     ],
     "interrogationIntro": [
-      { "speaker": "thoth", "text": { "en": "His words here are a dramatised reconstruction. What he may admit comes only from his recorded confession.", "ar": "كلامه هنا إعادة تمثيل درامية. أما ما يُسمح له أن يعترف به فمأخوذ فقط من اعترافه المسجَّل." } }
+      {
+        "speaker": "thoth",
+        "text": {
+          "en": "His words here are a dramatised reconstruction. What he may admit comes only from his recorded confession.",
+          "ar": "كلامه هنا تمثيل درامي... بس اللي مسموح له يعترف بيه، جاي بس من اعترافه المتسجّل."
+        },
+        "voice": "interrogationIntro_thoth_1"
+      }
     ],
     "boardIntro": [
-      { "speaker": "thoth", "text": { "en": "Now write your report. Not everything you heard is proven. Sort each statement by what the record can carry.", "ar": "اكتب تقريرك الآن. ليس كل ما سمعته مُثبتًا. صنّف كل عبارة بحسب ما يستطيع السجل أن يحمله." } }
+      {
+        "speaker": "thoth",
+        "text": {
+          "en": "Now write your report. Not everything you heard is proven. Sort each statement by what the record can carry.",
+          "ar": "اكتب تقريرك دلوقتي. مش كل اللي سمعته متأكد منه. صنّف كل جملة على قد اللي السجل يقدر يثبته."
+        },
+        "voice": "boardIntro_thoth_1"
+      }
     ],
     "conclusion": [
-      { "speaker": "thoth", "text": { "en": "Not everything written is truth... and not everything lost can be recovered.", "ar": "ليس كل ما كُتب حقيقة... وليس كل ما فُقد يمكن استعادته." } },
-      { "speaker": "thoth", "text": { "en": "The record of this case reached us torn in two: one half in New York, the other found in 1935 in Brussels, hidden inside a statuette.", "ar": "وصلنا محضر هذه القضية ممزقًا نصفين: نصف في نيويورك، ونصف وُجد عام 1935 في بروكسل مخبأً داخل تمثال صغير." }, "knowledgeId": "k_papyrus_split" },
-      { "speaker": "thoth", "text": { "en": "One question stays open: who had the right to write what happened?", "ar": "يبقى سؤال مفتوح: من كان يملك حق كتابة ما حدث؟" } },
-      { "speaker": "saleem", "text": { "en": "The next page... is still blank.", "ar": "الصفحة اللي بعدها... لسه فاضية." } }
+      {
+        "speaker": "thoth",
+        "text": {
+          "en": "Not everything written is truth... and not everything lost can be recovered.",
+          "ar": "مش كل اللي اتكتب حقيقة... ومش كل اللي ضاع ممكن يرجع."
+        },
+        "voice": "conclusion_thoth_1"
+      },
+      {
+        "speaker": "thoth",
+        "text": {
+          "en": "The record of this case reached us torn in two: one half in New York, the other found in 1935 in Brussels, hidden inside a statuette.",
+          "ar": "محضر القضية دي وصلنا متقطع نصين: نص في نيويورك، ونص اتلقى سنة 1935 في بروكسل... متخبّي جوه تمثال صغير."
+        },
+        "knowledgeId": "k_papyrus_split",
+        "voice": "conclusion_thoth_2"
+      },
+      {
+        "speaker": "thoth",
+        "text": {
+          "en": "One question stays open: who had the right to write what happened?",
+          "ar": "التاريخ سايب وراه آثار... بس مش كل الناس عايزة الحقيقة تظهر."
+        },
+        "voice": "conclusion_thoth_3"
+      },
+      {
+        "speaker": "saleem",
+        "text": {
+          "en": "The next page... is still blank.",
+          "ar": "الصفحة اللي بعدها... لسه فاضية."
+        },
+        "voice": "conclusion_saleem_4"
+      }
     ]
   },
   "suggestedQuestions": [
-    { "topic": "self", "text": { "en": "Who are you, and what is your work?", "ar": "انت مين وبتشتغل إيه؟" } },
-    { "topic": "entry", "text": { "en": "How did you get into the tomb?", "ar": "إزاي قدرتوا تدخلوا المقبرة؟" } },
-    { "topic": "tools", "text": { "en": "Who cut through this stone?", "ar": "مين اللي قطع الحجر ده؟" } },
-    { "topic": "gold", "text": { "en": "Where did the king's gold go?", "ar": "الدهب اللي كان على الملك راح فين؟" } },
-    { "topic": "coffins", "text": { "en": "Who set fire to the coffins?", "ar": "مين ولّع النار في التوابيت؟" } },
-    { "topic": "queen", "text": { "en": "And the queen's burial? Who opened it?", "ar": "ومدفن الملكة؟ مين فتحه؟" } },
-    { "topic": "accomplices", "text": { "en": "Who was with you?", "ar": "مين كان معاك؟" } },
-    { "topic": "bribe", "text": { "en": "Have you been arrested before?", "ar": "اتقبض عليك قبل كده؟" } },
-    { "topic": "hunger", "text": { "en": "Why would anyone do this?", "ar": "ليه حد يعمل كده؟" } },
-    { "topic": "officials", "text": { "en": "Where were the guards of the necropolis?", "ar": "حراس الجبانة كانوا فين؟" } },
-    { "topic": "fate", "text": { "en": "What do you think will happen to you?", "ar": "تفتكر هيحصل لك إيه؟" } }
+    {
+      "topic": "self",
+      "text": {
+        "en": "Who are you, and what is your work?",
+        "ar": "انت مين وبتشتغل إيه؟"
+      }
+    },
+    {
+      "topic": "entry",
+      "text": {
+        "en": "How did you get into the tomb?",
+        "ar": "إزاي قدرتوا تدخلوا المقبرة؟"
+      }
+    },
+    {
+      "topic": "tools",
+      "text": {
+        "en": "Who cut through this stone?",
+        "ar": "مين اللي قطع الحجر ده؟"
+      }
+    },
+    {
+      "topic": "gold",
+      "text": {
+        "en": "Where did the king's gold go?",
+        "ar": "الدهب اللي كان على الملك راح فين؟"
+      }
+    },
+    {
+      "topic": "coffins",
+      "text": {
+        "en": "Who set fire to the coffins?",
+        "ar": "مين ولّع النار في التوابيت؟"
+      }
+    },
+    {
+      "topic": "queen",
+      "text": {
+        "en": "And the queen's burial? Who opened it?",
+        "ar": "ومدفن الملكة؟ مين فتحه؟"
+      }
+    },
+    {
+      "topic": "accomplices",
+      "text": {
+        "en": "Who was with you?",
+        "ar": "مين كان معاك؟"
+      }
+    },
+    {
+      "topic": "bribe",
+      "text": {
+        "en": "Have you been arrested before?",
+        "ar": "اتقبض عليك قبل كده؟"
+      }
+    },
+    {
+      "topic": "hunger",
+      "text": {
+        "en": "Why would anyone do this?",
+        "ar": "ليه حد يعمل كده؟"
+      }
+    },
+    {
+      "topic": "officials",
+      "text": {
+        "en": "Where were the guards of the necropolis?",
+        "ar": "حراس الجبانة كانوا فين؟"
+      }
+    },
+    {
+      "topic": "fate",
+      "text": {
+        "en": "What do you think will happen to you?",
+        "ar": "تفتكر هيحصل لك إيه؟"
+      }
+    }
   ]
 }

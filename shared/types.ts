@@ -162,11 +162,12 @@ export interface ClaimView extends Claim {
 
 export interface TurnResponse {
   turn: number;
-  mode: "live" | "offline";
+  /** live: written by the AI this turn; recorded: a recorded line from the record; offline: written fallback. */
+  mode: "live" | "offline" | "recorded";
   notice?: string;
   heard: string;
   analysis: TurnAnalysis;
-  npc: { dialogue: string; emotion: Emotion; behavior: Behavior };
+  npc: { dialogue: string; emotion: Emotion; behavior: Behavior; voice?: string };
   state: NpcState;
   utilities: Record<string, number>;
   claims: ClaimView[];

@@ -90,16 +90,29 @@ describe("live AI path (mock Gemini)", () => {
     mode = "good";
     calls = [];
     const s = fresh();
-    const r = await turn(s, { text: "والنفق ده؟", presentEvidenceId: "ev_breach" });
+    const r = await turn(s, { text: "انت مين وبتشتغل إيه؟" });
     expect(r.mode).toBe("live");
     expect(r.notice).toBeUndefined();
-    expect(r.npc.behavior).toBe("partial_confession");
-    expect(r.claims.map((c) => c.id)).toContain("k_entry_route");
+    expect(r.npc.behavior).toBe("partial_cooperation");
     expect(calls.some((c) => c.model === "missing-model")).toBe(true);
     // The decision reached the prompt: the model was told the strategy and the allowed facts.
     const dialogueCall = calls.find((c) => c.system.includes("FOR THIS REPLY"))!;
-    expect(dialogueCall.system).toContain("PARTIAL_CONFESSION");
-    expect(dialogueCall.system).toContain("[k_entry_route]");
+    expect(dialogueCall.system).toContain("PARTIAL_COOPERATION");
+    expect(dialogueCall.system).toContain("[k_amenpanefer]");
+  });
+
+  it("uses the recorded line, with its sources and voice, when he confesses", async () => {
+    mode = "good";
+    calls = [];
+    const s = fresh();
+    const r = await turn(s, { text: "والنفق ده؟", presentEvidenceId: "ev_breach" });
+    expect(r.npc.behavior).toBe("partial_confession");
+    expect(r.mode).toBe("recorded");
+    expect(r.npc.voice).toBe("npc_s_entry");
+    expect(r.claims.map((c) => c.id)).toContain("k_entry_route");
+    // The live AI still classified the question; it did not write the admission.
+    expect(calls.some((c) => c.system.startsWith("You classify"))).toBe(true);
+    expect(calls.some((c) => c.system.includes("FOR THIS REPLY"))).toBe(false);
   });
 
   it("retries once when the model ignores the decided strategy", async () => {
