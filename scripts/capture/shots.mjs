@@ -24,6 +24,11 @@ async function replaySession(context, file) {
     if (p === "/api/health") return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(rec.health) });
     if (p === "/api/episode") return route.continue();
     const q = queues[p];
+    if (p === "/api/evidence" && (!q || !q.length)) {
+      // The notebook's list is exactly the evidence collected so far, as the collect calls returned it.
+      const views = rec.calls.filter((c) => c.path === "/api/evidence/collect" && c.status === 200).map((c) => (typeof c.res === "string" ? JSON.parse(c.res) : c.res).evidence);
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ evidence: views }) });
+    }
     if (!q || !q.length) {
       console.log(`[replay] no recorded response for ${p}`);
       return route.fulfill({ status: 500, contentType: "application/json", body: JSON.stringify({ error: "not recorded" }) });
@@ -200,11 +205,26 @@ const SHOTS = {
         await page.click("[data-test=card-close]");
         await step(page, 10);
       }
-      // 1. He appears in the tomb (the game's own "echo" effect), seen from inside the hall.
       await lc(page, "render", true);
+      // 0a. The investigation notebook with the three pieces of evidence (for the cuts under the narrator).
+      await page.keyboard.press("Tab");
+      await step(page, 14);
+      let f = film(page, cdp, "s05_journal");
+      await f.rec(3.0);
+      await f.close();
+      await page.keyboard.press("Tab");
+      await step(page, 14);
+      // 0b. The tomb, looking back from the mouth of the robbers' tunnel into the torch-lit hall.
+      await lc(page, "aim", 13.6, 12.6, 10.0, 1.2, 9.0);
+      await step(page, 6);
+      f = film(page, cdp, "s05_tomb");
+      // A still frame of the hall; the reel adds a slow push-in.
+      await f.rec(3.8);
+      await f.close();
+      // 1. He appears in the tomb (the game's own "echo" effect), seen from inside the hall.
       await lc(page, "aim", 11.0, 11.4, 11.0, 1.15, 8.4);
       await step(page, 4);
-      let f = film(page, cdp, "s05_arrive");
+      f = film(page, cdp, "s05_arrive");
       await lc(page, "materialize");
       await f.recWhile(lc(page, "path", [[11.0, 11.4], [11.0, 10.6]], 3.2, [[11.0, 1.15, 8.4]]), 0.2);
       await f.close();
@@ -216,6 +236,8 @@ const SHOTS = {
       await page.keyboard.press("KeyE");
       await f.rec(3.2);
       await f.close();
+      // The interrogation room is opaque: the 3D tomb behind it does not need rendering any more.
+      await lc(page, "render", false);
       // 3. First question, by voice (Saleem's recorded question was the audio of the live turn).
       f = film(page, cdp, "s05_q1");
       await f.rec(0.4);
@@ -229,8 +251,36 @@ const SHOTS = {
       await replay.release();
       await f.rec(4.2);
       await f.close();
+      // 3b. Close-ups for the cuts under the narrator: the record of this first exchange, and his face.
+      const lb = await page.evaluate(() => {
+        const es = [...document.querySelectorAll(".iv-side .iv-entry")];
+        const a = es[es.length - 2].getBoundingClientRect();
+        const b = es[es.length - 1].getBoundingClientRect();
+        const side = document.querySelector(".iv-side").getBoundingClientRect();
+        return { top: a.top, bottom: b.bottom, left: side.left, right: side.right };
+      });
+      const kl = [5, 4, 3.75, 3, 2.5, 2].find((x) => 1080 / x >= lb.bottom - lb.top + 40) ?? 2;
+      const logClip = { x: Math.max(0, Math.round((lb.left + lb.right) / 2 - 960 / kl)), y: Math.max(0, Math.round((lb.top + lb.bottom) / 2 - 540 / kl)), width: 1920 / kl, height: 1080 / kl, scale: kl };
+      console.log("log close-up", JSON.stringify(lb), JSON.stringify(logClip));
+      f = film(page, cdp, "s05_hold");
+      f.addClip(path.join(OUT, "s05_log.mp4"), logClip);
+      f.addClip(path.join(OUT, "s05_face.mp4"), { x: 1004, y: 40, width: 512, height: 288, scale: 3.75 });
+      await f.rec(3.5);
+      await f.close();
       // 4. Show the tunnel evidence and ask again.
       f = film(page, cdp, "s05_q2");
+      // A sharp close-up of his name and state meters, filmed alongside. It stops above his "strategy" line,
+      // which would name the admission that follows (the teaser stops before any confession).
+      const m = await page.evaluate(() => {
+        const r = (sel) => document.querySelector(sel).getBoundingClientRect();
+        const side = r(".iv-side");
+        return { left: side.left, right: side.right, headTop: r(".iv-side-head").top, stratTop: r(".iv-strategy").top };
+      });
+      const bottom = Math.floor(m.stratTop - 4);
+      const k = [6, 5, 4, 3.75, 3].find((x) => bottom - 1080 / x <= m.headTop - 10) ?? 3;
+      const clip = { x: Math.max(0, Math.round((m.left + m.right) / 2 - 960 / k)), y: bottom - 1080 / k, width: 1920 / k, height: 1080 / k, scale: k };
+      console.log("meters close-up", JSON.stringify(m), JSON.stringify(clip));
+      f.addClip(path.join(OUT, "s05_meters.mp4"), clip);
       await f.rec(0.4);
       await page.click("[data-test=iv-evidence]");
       await f.rec(0.8);
@@ -257,8 +307,8 @@ const SHOTS = {
     await step(page, 6);
     const f = film(page, cdp, "s07_thoth");
     await f.rec(0.2);
-    void lc(page, "ending");
-    await f.rec(6.0);
+    lc(page, "ending").catch(() => {});
+    await f.rec(8.0);
     await f.close();
   },
 

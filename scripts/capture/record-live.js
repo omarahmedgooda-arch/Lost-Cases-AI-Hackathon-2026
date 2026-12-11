@@ -28,10 +28,14 @@
     const r = await post("/api/evidence/collect", { sessionId: sid, evidenceId: id, lang: "ar" });
     sid = r.sessionId || sid;
   }
+  await post("/api/evidence", { sessionId: sid, lang: "ar" }); // the notebook's list, for the replay
   const start = await post("/api/interrogation/start", { sessionId: sid, lang: "ar" });
   sid = start.sessionId || sid;
+  const pause = () => new Promise((r) => setTimeout(r, 2000)); // the server refuses turns closer than 0.5 s
+  await pause();
   const t1 = await post("/api/interrogation/turn", { sessionId: sid, audioBase64: await wav64("/media/trailer/saleem_q1.wav"), audioMime: "audio/wav", lang: "ar" });
   sid = t1.sessionId || sid;
+  await pause();
   const t2 = await post("/api/interrogation/turn", {
     sessionId: sid,
     audioBase64: await wav64("/media/trailer/saleem_q2.wav"),

@@ -87,10 +87,23 @@ export class Film {
     this.done = new Promise((res, rej) => this.ff.on("exit", (code) => (code === 0 ? res() : rej(new Error(`ffmpeg exited ${code}`)))));
   }
 
+  /** Also film a region of the page, re-rendered at `clip.scale` (so small UI text stays sharp in a close-up). */
+  addClip(out, clip) {
+    const tmp = out.replace(/\.mp4$/, ".part.mp4");
+    const ff = spawn("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-framerate", String(this.fps), "-c:v", "mjpeg", "-i", "-",
+      "-c:v", "libx264", "-preset", "veryfast", "-crf", String(this.crf), "-pix_fmt", "yuv420p", "-r", String(this.fps), tmp], { stdio: ["pipe", "inherit", "inherit"] });
+    const done = new Promise((res, rej) => ff.on("exit", (code) => (code === 0 ? res() : rej(new Error(`ffmpeg exited ${code}`)))));
+    (this.clips ??= []).push({ out, tmp, clip, ff, done });
+  }
+
   async frame() {
     await this.page.evaluate((ms) => window.__vt.advance(ms), (1000 / this.fps) * this.timeScale);
     const { data } = await this.cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 92 });
     if (!this.ff.stdin.write(Buffer.from(data, "base64"))) await new Promise((r) => this.ff.stdin.once("drain", r));
+    for (const c of this.clips ?? []) {
+      const shot = await this.cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 92, clip: c.clip });
+      if (!c.ff.stdin.write(Buffer.from(shot.data, "base64"))) await new Promise((r) => c.ff.stdin.once("drain", r));
+    }
     this.count++;
   }
 
@@ -102,10 +115,14 @@ export class Film {
   }
 
   /** Record while a promise (e.g. a scripted walk) is pending, plus `tail` seconds after. */
-  async recWhile(promise, tail = 0) {
+  /** Records until `promise` settles (at most `maxSeconds` of film), then `tail` seconds more. */
+  async recWhile(promise, tail = 0, maxSeconds = 20) {
     let settled = false;
     promise.then(() => (settled = true), () => (settled = true));
-    while (!settled) await this.frame();
+    const limit = Math.round(maxSeconds * this.fps);
+    let n = 0;
+    while (!settled && n++ < limit) await this.frame();
+    if (!settled) console.log(`[film] gave up waiting after ${maxSeconds} s`);
     if (tail) await this.rec(tail);
   }
 
@@ -117,6 +134,12 @@ export class Film {
     this.ff.stdin.end();
     await this.done;
     fs.renameSync(this.tmp, this.out);
+    for (const c of this.clips ?? []) {
+      c.ff.stdin.end();
+      await c.done;
+      fs.renameSync(c.tmp, c.out);
+      console.log(`saved ${path.relative(ROOT, c.out)} (close-up ${c.clip.width}×${c.clip.height} at ${c.clip.scale}×)`);
+    }
     console.log(`saved ${path.relative(ROOT, this.out)} — ${this.count} frames (${(this.count / this.fps).toFixed(2)} s)`);
   }
 }
