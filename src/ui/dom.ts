@@ -21,6 +21,7 @@ type Attrs = {
   tabindex?: number;
   role?: string;
   "aria-label"?: string;
+  "aria-hidden"?: string;
   "data-id"?: string;
   "data-test"?: string;
   src?: string;

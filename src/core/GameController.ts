@@ -171,6 +171,21 @@ export class GameController {
     this.menu.onResume = () => this.resumePlay();
     this.menu.onQuit = () => this.toMenu();
     this.menu.onSettings = (s) => this.applySettings(s);
+    this.menu.onMusic = (on) => {
+      this.audio.init();
+      this.audio.setMusicEnabled(on);
+      if (on && this.stage === "menu") this.audio.music("menu");
+    };
+    // Browsers only allow sound after the player's first click or key: start the title theme then.
+    const unlockAudio = () => {
+      removeEventListener("pointerdown", unlockAudio);
+      removeEventListener("keydown", unlockAudio);
+      this.audio.init();
+      this.audio.setMusicEnabled(this.settings.music);
+      if (this.stage === "menu") this.audio.music("menu");
+    };
+    addEventListener("pointerdown", unlockAudio);
+    addEventListener("keydown", unlockAudio);
     this.menu.onLang = () => this.refreshLang();
     this.playOverlay = h("div", { class: "play-overlay hidden", "data-test": "play-overlay" }, h("div", { class: "play-inner", text: t("clickToPlay") }));
     this.playOverlay.addEventListener("click", () => this.player.lock());
@@ -539,6 +554,7 @@ export class GameController {
 
   private applySettings(s: Settings) {
     this.audio.setVolume(s.volume);
+    this.audio.setMusicEnabled(s.music);
     this.player.sensitivity = s.sensitivity;
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, s.quality === "high" ? 1.5 : 1));
     this.resize();

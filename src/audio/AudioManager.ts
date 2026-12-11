@@ -18,6 +18,12 @@ export class AudioManager {
   private tensionLevel = 0;
   private volume = 0.8;
   private mood: Mood = "none";
+  private musicOn = true;
+  /** The title-screen theme (Lyria), looped; the procedural score covers the rest of the game. */
+  private themeBuf: AudioBuffer | null = null;
+  private themeLoading: Promise<void> | null = null;
+  private themeSrc: AudioBufferSourceNode | null = null;
+  private themeGain: GainNode | null = null;
 
   init() {
     if (this.ctx) {
@@ -120,12 +126,73 @@ export class AudioManager {
     o.stop(start + dur + 0.05);
   }
 
+  /** Music on or off (the speaker button on the title screen); voices and sounds are not affected. */
+  setMusicEnabled(on: boolean) {
+    this.musicOn = on;
+    if (!this.ctx) return;
+    this.musicBus.gain.setTargetAtTime(on ? 0.35 : 0, this.ctx.currentTime, 0.2);
+    if (this.mood === "menu") {
+      if (on) void this.startTheme();
+      else this.stopTheme();
+    }
+  }
+
+  private async loadTheme() {
+    if (this.themeBuf || !this.ctx) return;
+    if (!this.themeLoading) {
+      this.themeLoading = (async () => {
+        try {
+          const r = await fetch("/media/music/menu_theme.mp3");
+          this.themeBuf = await this.ctx!.decodeAudioData(await r.arrayBuffer());
+        } catch {
+          /* no theme: the title screen stays quiet */
+        }
+      })();
+    }
+    await this.themeLoading;
+  }
+
+  private async startTheme() {
+    await this.loadTheme();
+    if (!this.ctx || !this.themeBuf || this.mood !== "menu" || this.themeSrc || !this.musicOn) return;
+    const c = this.ctx;
+    const g = c.createGain();
+    g.gain.value = 0;
+    g.connect(this.master);
+    const src = c.createBufferSource();
+    src.buffer = this.themeBuf;
+    // The file is already cross-faded into itself; skip the encoder's few milliseconds at each end.
+    src.loop = true;
+    src.loopStart = 0.03;
+    src.loopEnd = this.themeBuf.duration - 0.03;
+    src.connect(g);
+    src.start(c.currentTime + 0.05, 0.03);
+    g.gain.setTargetAtTime(0.5, c.currentTime, 0.9);
+    this.themeSrc = src;
+    this.themeGain = g;
+  }
+
+  private stopTheme() {
+    if (!this.ctx || !this.themeSrc || !this.themeGain) return;
+    const c = this.ctx;
+    this.themeGain.gain.cancelScheduledValues(c.currentTime);
+    this.themeGain.gain.setTargetAtTime(0, c.currentTime, 0.35);
+    this.themeSrc.stop(c.currentTime + 1.8);
+    this.themeSrc = null;
+    this.themeGain = null;
+  }
+
   music(mood: Mood) {
     if (!this.ctx || mood === this.mood) return;
     this.mood = mood;
     if (this.musicTimer) window.clearInterval(this.musicTimer);
     this.musicTimer = null;
+    if (mood !== "menu") this.stopTheme();
     if (mood === "none") return;
+    if (mood === "menu") {
+      void this.startTheme();
+      return;
+    }
     // D, F, A, C, E: a low, unresolved colour; a sparse pluck from a Phrygian-flavoured scale.
     const chords: Record<Exclude<Mood, "none">, number[][]> = {
       menu: [[73.4, 110, 146.8, 174.6], [65.4, 98, 130.8, 164.8]],
@@ -290,6 +357,6 @@ export class AudioManager {
     if (!this.ctx || !this.musicBus) return;
     const g = this.musicBus.gain;
     g.cancelScheduledValues(this.ctx.currentTime);
-    g.setTargetAtTime(on ? 0.12 : 0.35, this.ctx.currentTime, on ? 0.08 : 0.6);
+    g.setTargetAtTime(!this.musicOn ? 0 : on ? 0.12 : 0.35, this.ctx.currentTime, on ? 0.08 : 0.6);
   }
 }

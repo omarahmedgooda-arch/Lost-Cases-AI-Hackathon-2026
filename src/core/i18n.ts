@@ -40,7 +40,8 @@ export function tx(t: Text | undefined): string {
 }
 
 const S = {
-  newInvestigation: { ar: "ابدأ التحقيق", en: "Start the investigation" },
+  newInvestigation: { ar: "تحقيق جديد", en: "New investigation" },
+  music: { ar: "الموسيقى", en: "Music" },
   archive: { ar: "الأرشيف", en: "The archive" },
   archiveKicker: { ar: "كتاب الجد", en: "The grandfather's book" },
   archiveTitle: { ar: "الأرشيف المصري", en: "The Egyptian Archive" },
