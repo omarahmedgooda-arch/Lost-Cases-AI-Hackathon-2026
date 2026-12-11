@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { CLASSIFICATIONS, TOPICS } from "../shared/types";
-import type { EvidenceDef, KnowledgeItem, Source, Text, Topic, Classification } from "../shared/types";
+import { CLASSIFICATIONS, TOPICS } from "../shared/types.js";
+import type { EvidenceDef, KnowledgeItem, Source, Text, Topic, Classification } from "../shared/types.js";
 import sourcesJson from "../data/episode1/sources.json" with { type: "json" };
 import knowledgeJson from "../data/episode1/knowledge.json" with { type: "json" };
 import episodeJson from "../data/episode1/episode.json" with { type: "json" };

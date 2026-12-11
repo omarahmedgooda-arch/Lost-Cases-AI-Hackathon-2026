@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import zlib from "node:zlib";
-import { content } from "./content";
-import type { Behavior, Emotion, Lang, NpcState, ReportResult, TurnFlags } from "../shared/types";
+import { content } from "./content.js";
+import type { Behavior, Emotion, Lang, NpcState, ReportResult, TurnFlags } from "../shared/types.js";
 
 export interface DialogueTurn {
   turn: number;

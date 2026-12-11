@@ -1,4 +1,4 @@
-import { config } from "../config";
+import { config } from "../config.js";
 
 /**
  * Minimal Gemini REST client (generateContent). Server-side only: the API key never reaches the browser.

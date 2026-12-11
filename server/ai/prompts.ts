@@ -1,6 +1,6 @@
-import { BEHAVIORS, CLASSIFICATIONS, EMOTIONS, INTENTS, TOPICS } from "../../shared/types";
-import type { Behavior, KnowledgeItem, Lang, NpcState } from "../../shared/types";
-import { content } from "../content";
+import { BEHAVIORS, CLASSIFICATIONS, EMOTIONS, INTENTS, TOPICS } from "../../shared/types.js";
+import type { Behavior, KnowledgeItem, Lang, NpcState } from "../../shared/types.js";
+import { content } from "../content.js";
 
 /** Prompts and response schemas for Gemini. The game logic decides; the model only phrases. */
 

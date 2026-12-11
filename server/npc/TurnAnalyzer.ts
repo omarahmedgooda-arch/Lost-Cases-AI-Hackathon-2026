@@ -1,7 +1,7 @@
-import { content } from "../content";
-import { mentionsOutOfScope, normalize, tokens, variants } from "../knowledge/HistoricalRetrievalService";
-import type { NpcMemory } from "../sessions";
-import type { Intent, Topic, TurnAnalysis, TurnFlags } from "../../shared/types";
+import { content } from "../content.js";
+import { mentionsOutOfScope, normalize, tokens, variants } from "../knowledge/HistoricalRetrievalService.js";
+import type { NpcMemory } from "../sessions.js";
+import type { Intent, Topic, TurnAnalysis, TurnFlags } from "../../shared/types.js";
 
 /**
  * Turns the player's words (and any evidence shown) into structured facts the NPC brain can use.

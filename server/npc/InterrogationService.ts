@@ -1,15 +1,15 @@
-import { content, pick } from "../content";
-import { liveAIEnabled, config } from "../config";
-import { retrieve } from "../knowledge/HistoricalRetrievalService";
-import { analyzeTurn, type AIAnalysis } from "./TurnAnalyzer";
-import { applyDelta, computeDelta, decide, revealedFor, type StateDelta } from "./NPCStateManager";
-import { generateJSON, type Content } from "../ai/GeminiClient";
-import { ANALYSIS_SCHEMA, ANALYSIS_SYSTEM, DIALOGUE_SCHEMA, dialogueSystem } from "../ai/prompts";
-import { validateAnalysis, validateDialogue, type ValidDialogue } from "../ai/AIResponseValidator";
-import { offlineReply } from "../ai/OfflineResponder";
-import type { Session } from "../sessions";
-import { INTENTS, TOPICS } from "../../shared/types";
-import type { ClaimView, Intent, KnowledgeItem, Lang, NpcState, Topic, TurnResponse } from "../../shared/types";
+import { content, pick } from "../content.js";
+import { liveAIEnabled, config } from "../config.js";
+import { retrieve } from "../knowledge/HistoricalRetrievalService.js";
+import { analyzeTurn, type AIAnalysis } from "./TurnAnalyzer.js";
+import { applyDelta, computeDelta, decide, revealedFor, type StateDelta } from "./NPCStateManager.js";
+import { generateJSON, type Content } from "../ai/GeminiClient.js";
+import { ANALYSIS_SCHEMA, ANALYSIS_SYSTEM, DIALOGUE_SCHEMA, dialogueSystem } from "../ai/prompts.js";
+import { validateAnalysis, validateDialogue, type ValidDialogue } from "../ai/AIResponseValidator.js";
+import { offlineReply } from "../ai/OfflineResponder.js";
+import type { Session } from "../sessions.js";
+import { INTENTS, TOPICS } from "../../shared/types.js";
+import type { ClaimView, Intent, KnowledgeItem, Lang, NpcState, Topic, TurnResponse } from "../../shared/types.js";
 
 export class TurnError extends Error {
   constructor(message: string, readonly status = 400) {

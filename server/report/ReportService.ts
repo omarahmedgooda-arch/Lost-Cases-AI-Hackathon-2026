@@ -1,6 +1,6 @@
-import { content, pick } from "../content";
-import type { Session } from "../sessions";
-import type { BoardClaimView, Classification, Lang, ReportResult, Text } from "../../shared/types";
+import { content, pick } from "../content.js";
+import type { Session } from "../sessions.js";
+import type { BoardClaimView, Classification, Lang, ReportResult, Text } from "../../shared/types.js";
 
 /** The final investigation board: the player sorts statements by how well the record supports them. */
 

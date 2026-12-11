@@ -1,5 +1,5 @@
-import { content } from "../content";
-import type { KnowledgeItem, Topic } from "../../shared/types";
+import { content } from "../content.js";
+import type { KnowledgeItem, Topic } from "../../shared/types.js";
 
 /**
  * Retrieves the knowledge items relevant to a question.

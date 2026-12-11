@@ -1,8 +1,8 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { synthesizeSpeech } from "../ai/GeminiClient";
-import { liveAIEnabled } from "../config";
+import { synthesizeSpeech } from "../ai/GeminiClient.js";
+import { liveAIEnabled } from "../config.js";
 
 /**
  * Character voices with Gemini TTS. Each line is generated once and cached on disk,

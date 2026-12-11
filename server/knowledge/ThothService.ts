@@ -1,12 +1,12 @@
-import { content, pick } from "../content";
-import { config, liveAIEnabled } from "../config";
-import { retrieve, mentionsOutOfScope } from "./HistoricalRetrievalService";
-import { generateJSON } from "../ai/GeminiClient";
-import { THOTH_SCHEMA, thothSystem } from "../ai/prompts";
-import { validateThoth } from "../ai/AIResponseValidator";
-import { claimViews } from "../npc/InterrogationService";
-import type { Session } from "../sessions";
-import type { Classification, ClaimView, Lang } from "../../shared/types";
+import { content, pick } from "../content.js";
+import { config, liveAIEnabled } from "../config.js";
+import { retrieve, mentionsOutOfScope } from "./HistoricalRetrievalService.js";
+import { generateJSON } from "../ai/GeminiClient.js";
+import { THOTH_SCHEMA, thothSystem } from "../ai/prompts.js";
+import { validateThoth } from "../ai/AIResponseValidator.js";
+import { claimViews } from "../npc/InterrogationService.js";
+import type { Session } from "../sessions.js";
+import type { Classification, ClaimView, Lang } from "../../shared/types.js";
 
 /** "Ask Thoth": context questions answered only from the knowledge base, with honest uncertainty. */
 

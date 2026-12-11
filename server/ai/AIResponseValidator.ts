@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { BEHAVIORS, CLASSIFICATIONS, EMOTIONS } from "../../shared/types";
-import type { Behavior, Classification, Emotion, KnowledgeItem, Lang, NpcState } from "../../shared/types";
-import { normalize } from "../knowledge/HistoricalRetrievalService";
+import { BEHAVIORS, CLASSIFICATIONS, EMOTIONS } from "../../shared/types.js";
+import type { Behavior, Classification, Emotion, KnowledgeItem, Lang, NpcState } from "../../shared/types.js";
+import { normalize } from "../knowledge/HistoricalRetrievalService.js";
 
 /**
  * Every AI reply passes through here before it can touch the game.

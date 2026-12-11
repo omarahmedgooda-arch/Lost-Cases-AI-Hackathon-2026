@@ -1,8 +1,8 @@
-import { revealedFor } from "../npc/NPCStateManager";
-import { content, pick } from "../content";
-import type { Decision } from "../npc/NPCStateManager";
-import type { NpcMemory } from "../sessions";
-import type { Lang, Topic, TurnAnalysis } from "../../shared/types";
+import { revealedFor } from "../npc/NPCStateManager.js";
+import { content, pick } from "../content.js";
+import type { Decision } from "../npc/NPCStateManager.js";
+import type { NpcMemory } from "../sessions.js";
+import type { Lang, Topic, TurnAnalysis } from "../../shared/types.js";
 
 /**
  * The written lines. Used when no API key is set or the live AI fails, and in live mode for the

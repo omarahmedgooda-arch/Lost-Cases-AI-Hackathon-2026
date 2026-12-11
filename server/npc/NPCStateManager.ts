@@ -1,6 +1,6 @@
-import { content, type Secret } from "../content";
-import type { NpcMemory } from "../sessions";
-import type { Behavior, Emotion, NpcState, Topic, TurnAnalysis } from "../../shared/types";
+import { content, type Secret } from "../content.js";
+import type { NpcMemory } from "../sessions.js";
+import type { Behavior, Emotion, NpcState, Topic, TurnAnalysis } from "../../shared/types.js";
 
 /**
  * The NPC's mind. Server-authoritative and deterministic:

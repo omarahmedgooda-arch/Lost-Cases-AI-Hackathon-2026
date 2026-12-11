@@ -2,14 +2,14 @@ import express, { type NextFunction, type Request, type Response } from "express
 import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
-import { config, liveAIEnabled } from "./config";
-import { content } from "./content";
-import { createSession, encodeSession, getSession, type Session } from "./sessions";
-import { interrogationTurn, startInterrogation, TurnError, claimViews } from "./npc/InterrogationService";
-import { boardFor, evaluate } from "./report/ReportService";
-import { askThoth } from "./knowledge/ThothService";
-import { speak } from "./voice/SpeechService";
-import type { EvidenceView, Lang } from "../shared/types";
+import { config, liveAIEnabled } from "./config.js";
+import { content } from "./content.js";
+import { createSession, encodeSession, getSession, type Session } from "./sessions.js";
+import { interrogationTurn, startInterrogation, TurnError, claimViews } from "./npc/InterrogationService.js";
+import { boardFor, evaluate } from "./report/ReportService.js";
+import { askThoth } from "./knowledge/ThothService.js";
+import { speak } from "./voice/SpeechService.js";
+import type { EvidenceView, Lang } from "../shared/types.js";
 
 const app = express();
 app.disable("x-powered-by");
