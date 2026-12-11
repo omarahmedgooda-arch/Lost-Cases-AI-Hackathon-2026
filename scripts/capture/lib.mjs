@@ -29,13 +29,13 @@ export async function startServer({ port = 8810, env = {} } = {}) {
   throw new Error("server did not start");
 }
 
-export async function openGame(base, { width = 1920, height = 1080, lang = "ar", query = "e2e=1", setup } = {}) {
+export async function openGame(base, { width = 1920, height = 1080, lang = "ar", query = "e2e=1", setup, args = [], permissions = [] } = {}) {
   const browser = await chromium.launch({
     channel: "chrome",
     headless: true,
-    args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--autoplay-policy=no-user-gesture-required", "--hide-scrollbars", "--force-color-profile=srgb"],
+    args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--autoplay-policy=no-user-gesture-required", "--hide-scrollbars", "--force-color-profile=srgb", ...args],
   });
-  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, permissions });
   await context.addInitScript((l) => {
     localStorage.setItem("lc.settings", JSON.stringify({ quality: "high", voices: false, volume: 0, sensitivity: 1 }));
     localStorage.setItem("lc.lang", l);

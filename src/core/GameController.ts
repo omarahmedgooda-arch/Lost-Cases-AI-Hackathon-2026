@@ -665,6 +665,10 @@ export class GameController {
       render(on: boolean) {
         self.renderOff = !on;
       },
+      /** Replay the suspect's "materialise" effect (for filming his arrival). */
+      materialize() {
+        self.suspect.materialize();
+      },
       /** Play the ending (Thoth appears in front of the camera). */
       ending() {
         return self.toConclusion();

@@ -1,11 +1,49 @@
 // Films the gameplay shots for the trailer. Usage: node scripts/capture/shots.mjs <shot> [<shot> ...]
 // Needs a fresh `npm run build`. Output: capture/<shot>.mp4 (1920x1080, 30 fps).
+import fs from "node:fs";
 import path from "node:path";
 import { Film, ROOT, enterCase, openGame, startServer, step, until } from "./lib.mjs";
 
 const OUT = path.join(ROOT, "capture");
 const film = (page, cdp, name, opts) => new Film(page, cdp, path.join(OUT, `${name}.mp4`), opts);
 const lc = (page, fn, ...args) => page.evaluate(([f, a]) => window.__LC[f](...a), [fn, args]);
+
+/**
+ * Serves a recorded live AI session (capture/live_session.json) in place of the server's API, call by call.
+ * Interrogation turns are held until the shot releases them, so the "thinking" moment can be filmed.
+ */
+async function replaySession(context, file) {
+  const rec = JSON.parse(fs.readFileSync(file, "utf8"));
+  const queues = {};
+  for (const c of rec.calls) (queues[c.path] ||= []).push(c);
+  const held = [];
+  const used = [];
+  await context.route("**/api/**", async (route) => {
+    const url = new URL(route.request().url());
+    const p = url.pathname;
+    if (p === "/api/health") return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(rec.health) });
+    if (p === "/api/episode") return route.continue();
+    const q = queues[p];
+    if (!q || !q.length) {
+      console.log(`[replay] no recorded response for ${p}`);
+      return route.fulfill({ status: 500, contentType: "application/json", body: JSON.stringify({ error: "not recorded" }) });
+    }
+    const c = q.shift();
+    used.push(p);
+    const fulfill = () => route.fulfill({ status: c.status, contentType: "application/json", body: c.res });
+    if (p === "/api/interrogation/turn") held.push(fulfill);
+    else await fulfill();
+  });
+  return {
+    async release() {
+      for (let i = 0; i < 50 && !held.length; i++) await new Promise((r) => setTimeout(r, 100));
+      const f = held.shift();
+      if (f) await f();
+      else console.log("[replay] nothing to release");
+    },
+    used,
+  };
+}
 
 const SHOTS = {
   /** SCENE 03 — the crime scene: hall, tunnel + evidence card, coffins, queen, notebook. */
@@ -139,6 +177,91 @@ const SHOTS = {
     await f.close();
   },
 
+  /** SCENE 05 — the live AI interrogation, replayed exactly from a recorded session on the deployed game. */
+  interrogation: {
+    options: {
+      args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"],
+      permissions: ["microphone"],
+    },
+    async before(context) {
+      this.replay = await replaySession(context, path.join(OUT, "live_session.json"));
+    },
+    async run({ page, cdp }) {
+      const replay = this.replay;
+      await enterCase(page);
+      await lc(page, "hud", false);
+      await lc(page, "render", false);
+      for (const id of ["ev_inspection", "ev_breach", "ev_toolmarks"]) {
+        await lc(page, "lookAt", id);
+        await step(page, 4);
+        await page.keyboard.press("KeyE");
+        await until(page, () => !!document.querySelector("[data-test=evidence-card]:not(.hidden)"), null);
+        await step(page, 10);
+        await page.click("[data-test=card-close]");
+        await step(page, 10);
+      }
+      // 1. He appears in the tomb (the game's own "echo" effect), seen from inside the hall.
+      await lc(page, "render", true);
+      await lc(page, "aim", 11.0, 11.4, 11.0, 1.15, 8.4);
+      await step(page, 4);
+      let f = film(page, cdp, "s05_arrive");
+      await lc(page, "materialize");
+      await f.recWhile(lc(page, "path", [[11.0, 11.4], [11.0, 10.6]], 3.2, [[11.0, 1.15, 8.4]]), 0.2);
+      await f.close();
+      // 2. The interrogation opens.
+      await lc(page, "lookAt", "npc");
+      await step(page, 4);
+      f = film(page, cdp, "s05_open");
+      await f.rec(0.3);
+      await page.keyboard.press("KeyE");
+      await f.rec(3.2);
+      await f.close();
+      // 3. First question, by voice (Saleem's recorded question was the audio of the live turn).
+      f = film(page, cdp, "s05_q1");
+      await f.rec(0.4);
+      const mic = await page.$("[data-test=iv-mic]");
+      const box = await mic.boundingBox();
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await f.rec(2.1);
+      await page.mouse.up();
+      await f.rec(1.3);
+      await replay.release();
+      await f.rec(4.2);
+      await f.close();
+      // 4. Show the tunnel evidence and ask again.
+      f = film(page, cdp, "s05_q2");
+      await f.rec(0.4);
+      await page.click("[data-test=iv-evidence]");
+      await f.rec(0.8);
+      await page.click("[data-test=iv-tray] [data-id=ev_breach]");
+      await f.rec(0.7);
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await f.rec(3.3);
+      await page.mouse.up();
+      await f.rec(1.3);
+      await replay.release();
+      await f.rec(5.0);
+      await f.close();
+      console.log("replayed:", replay.used.join(", "));
+    },
+  },
+
+  /** SCENE 07 — Thoth at the end of the case, alone in the dark. */
+  async ending2({ page, cdp }) {
+    await enterCase(page);
+    await lc(page, "hud", false);
+    await lc(page, "subs", false);
+    await lc(page, "aim", 11.0, 12.2, 11.0, 1.6, 6.0);
+    await step(page, 6);
+    const f = film(page, cdp, "s07_thoth");
+    await f.rec(0.2);
+    void lc(page, "ending");
+    await f.rec(6.0);
+    await f.close();
+  },
+
   /** SCENE 06 — the archive: pages of the seven cases turning. */
   async archive({ page, cdp }) {
     await until(page, () => !!document.querySelector("[data-test=menu-new]") && !!window.__LC, null, { maxSeconds: 60 });
@@ -165,9 +288,11 @@ try {
   for (const name of names) {
     const t0 = Date.now();
     console.log(`── ${name}`);
-    const g = await openGame(base);
+    const shot = SHOTS[name];
+    const run = typeof shot === "function" ? shot : shot.run.bind(shot);
+    const g = await openGame(base, { ...(shot.options || {}), setup: shot.before ? (ctx) => shot.before(ctx) : undefined });
     try {
-      await SHOTS[name](g);
+      await run(g);
     } finally {
       await g.browser.close();
     }
