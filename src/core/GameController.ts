@@ -427,9 +427,14 @@ export class GameController {
     const restore = this.progress.interrogationStarted ? this.progress.transcript : [];
     this.interrogation.open(evidence, opening, state, restore);
     if (!this.progress.interrogationStarted) {
-      this.interrogation.thoth(tx(this.episode.script.interrogationIntro[0].text));
+      // Thoth's note goes in the record. It takes the caption only while his voice reads it; then the caption goes
+      // back to the suspect's first words, as his own voice says them.
       const intro = this.voiceFor(this.episode.script.interrogationIntro[0]);
-      if (openingVoice && this.settings.voices && lang() === "ar") void Promise.resolve(intro).then(() => this.audio.playVoice(openingVoice!));
+      this.interrogation.thoth(tx(this.episode.script.interrogationIntro[0].text), !!intro);
+      void Promise.resolve(intro).then(() => {
+        if (intro) this.interrogation.showLastLine();
+        if (openingVoice && this.settings.voices && lang() === "ar") return this.audio.playVoice(openingVoice);
+      });
       this.progress.interrogationStarted = true;
       saveProgress(this.progress);
     }

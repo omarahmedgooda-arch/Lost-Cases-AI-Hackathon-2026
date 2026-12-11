@@ -248,20 +248,19 @@ const SHOTS = {
       await f.close();
       await page.keyboard.press("Tab");
       await step(page, 14);
-      // 0b. The tomb, looking back from the mouth of the robbers' tunnel into the torch-lit hall.
-      await lc(page, "aim", 13.6, 12.6, 10.0, 1.2, 9.0);
-      await step(page, 6);
-      f = film(page, cdp, "s05_tomb");
-      // A still frame of the hall; the reel adds a slow push-in.
-      await f.rec(3.8);
-      await f.close();
-      // 1. He appears in the tomb (the game's own "echo" effect), seen from inside the hall.
+      // 1. He appears in the tomb and walks up (filmed cleanly, without captions, by the s05_extra shot; here the
+      // same moves only bring the game to the same point, unrendered).
+      await lc(page, "render", false);
       await lc(page, "aim", 11.0, 11.4, 11.0, 1.15, 8.4);
       await step(page, 4);
-      f = film(page, cdp, "s05_arrive");
       await lc(page, "materialize");
-      await f.recWhile(lc(page, "path", [[11.0, 11.4], [11.0, 10.6]], 3.2, [[11.0, 1.15, 8.4]]), 0.2);
-      await f.close();
+      {
+        let done = false;
+        lc(page, "path", [[11.0, 11.4], [11.0, 10.6]], 3.2, [[11.0, 1.15, 8.4]]).then(() => (done = true), () => (done = true));
+        for (let i = 0; i < 30 * 10 && !done; i++) await step(page, 1);
+      }
+      await step(page, 6);
+      await lc(page, "render", true);
       // 2. The interrogation opens.
       await lc(page, "lookAt", "npc");
       await step(page, 4);
@@ -279,7 +278,8 @@ const SHOTS = {
       const box = await mic.boundingBox();
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
       await page.mouse.down();
-      await f.rec(2.1);
+      // held while Saleem asks (his recorded question is 2.9 s long)
+      await f.rec(3.1);
       await page.mouse.up();
       await f.rec(1.3);
       await replay.release();
@@ -322,7 +322,8 @@ const SHOTS = {
       await f.rec(0.7);
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
       await page.mouse.down();
-      await f.rec(3.3);
+      // held while Saleem asks (1.3 s)
+      await f.rec(1.7);
       await page.mouse.up();
       await f.rec(1.3);
       await replay.release();

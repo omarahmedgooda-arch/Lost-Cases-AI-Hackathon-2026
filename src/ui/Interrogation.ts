@@ -60,6 +60,8 @@ export class InterrogationUI {
   private entries: TranscriptEntry[] = [];
   private mic = new Mic();
   private recording = false;
+  /** The small line above the caption before a voice question, put back if the question is cancelled. */
+  private askBefore = "";
   private recognition: SR | null = null;
 
   constructor(parent: HTMLElement, private deps: Deps) {
@@ -140,8 +142,15 @@ export class InterrogationUI {
     this.deps.audio.tension(0);
   }
 
-  thoth(text: string) {
-    this.push({ who: "thoth", text });
+  /** A note from Thoth. It takes the caption only while his voice reads it (`caption`); otherwise it stays in the log. */
+  thoth(text: string, caption = true) {
+    this.push({ who: "thoth", text }, caption);
+  }
+
+  /** The caption goes back to his last line (after Thoth's note), unless a question is under way. */
+  showLastLine() {
+    if (this.recording || this.busy) return;
+    this.captionRestore();
   }
 
   setMode(mode: "live" | "offline") {
@@ -149,10 +158,10 @@ export class InterrogationUI {
     this.modeBadge.textContent = `● ${t("interrogationActive")} · ${mode === "live" ? t("live") : t("offlineFallback")}`;
   }
 
-  private push(e: TranscriptEntry) {
+  private push(e: TranscriptEntry, caption = true) {
     this.entries.push(e);
     this.render(e);
-    if (e.who === "npc" || e.who === "thoth") this.subtitle(e);
+    if (e.who === "npc" || (e.who === "thoth" && caption)) this.subtitle(e);
     if (e.who === "player") {
       this.subAsk.textContent = e.text ? `${t("you")}: ${e.text}` : `${t("showing")}: ${String((e.meta as any)?.evidence ?? "")}`;
       this.subLine.textContent = "";
@@ -178,6 +187,38 @@ export class InterrogationUI {
     if (m.revealed) this.subMeta.append(h("span", { class: "iv-sub-reveal", text: `★ ${t("newAdmission")}` }));
     const claims = (m.claims ?? []) as TurnResponse["claims"];
     if (claims.length) this.subMeta.append(h("span", { class: "iv-sub-claims" }, ...claims.map((c) => badge(c.classification))));
+  }
+
+  /** While he is asked by voice: no one's words in the caption yet, only a cue that the scribe is speaking. */
+  private captionListening() {
+    this.askBefore = this.subAsk.textContent ?? "";
+    this.subAsk.textContent = `● ${t("listening")}`;
+    this.subLine.classList.remove("thoth");
+    this.subLine.classList.add("waiting");
+    this.subLine.textContent = "";
+    clear(this.subMeta);
+  }
+
+  /** He is thinking: "…" under his own name (never under the name of whoever spoke last). */
+  private captionThinking() {
+    this.subLine.classList.remove("thoth");
+    this.subLine.classList.add("waiting");
+    this.subLine.textContent = "…";
+    clear(this.subMeta);
+    this.subMeta.append(h("span", { class: "iv-speaker", text: tx(this.deps.episode.npc.name) }));
+  }
+
+  /** Back to his last line, as it was before a question that did not go through. */
+  private captionRestore() {
+    const last = [...this.entries].reverse().find((e) => e.who === "npc");
+    this.subAsk.textContent = this.askBefore;
+    this.askBefore = "";
+    if (last) this.subtitle(last);
+    else {
+      this.subLine.textContent = "";
+      this.subLine.classList.remove("waiting", "thoth");
+      clear(this.subMeta);
+    }
   }
 
   /** His face follows his state: guarded, then afraid, then broken once the truth is out. */
@@ -344,7 +385,10 @@ export class InterrogationUI {
     this.renderPending();
     this.renderTray();
     const thinking = h("div", { class: "iv-entry thinking", text: "…" });
-    this.subLine.textContent = "…";
+    // A spoken question is only known once the server has heard it; meanwhile show what is being shown, if anything.
+    if (audio) this.subAsk.textContent = evTitle ? `${t("showing")}: ${evTitle}` : "";
+    this.askBefore = "";
+    this.captionThinking();
     this.log.append(thinking);
     this.log.scrollTop = this.log.scrollHeight;
     try {
@@ -374,6 +418,7 @@ export class InterrogationUI {
       thinking.remove();
       const msg = e instanceof ApiError ? e.message : String(e);
       this.push({ who: "system", text: msg });
+      this.captionRestore();
     } finally {
       this.busy = false;
       this.sendBtn.disabled = false;
@@ -389,6 +434,7 @@ export class InterrogationUI {
     if (this.deps.aiMode() === "live") {
       try {
         await this.mic.start();
+        this.captionListening();
         return;
       } catch {
         this.recording = false;
@@ -417,10 +463,12 @@ export class InterrogationUI {
     rec.onend = () => {
       this.recognition = null;
       if (this.input.value.trim()) void this.send();
+      else this.captionRestore();
     };
     this.recognition = rec;
     try {
       rec.start();
+      this.captionListening();
     } catch {
       this.push({ who: "system", text: t("micUnavailable") });
     }
@@ -437,5 +485,6 @@ export class InterrogationUI {
     }
     const wav = this.mic.stop();
     if (wav) await this.send(wav);
+    else this.captionRestore();
   }
 }
