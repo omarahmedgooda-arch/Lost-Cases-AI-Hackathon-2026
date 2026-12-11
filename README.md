@@ -16,7 +16,7 @@ Track 1: AI-Driven Game Development & Immersive Experiences
   &nbsp;·&nbsp;
   <b><a href="https://drive.google.com/file/d/1k8sJSLAbbPfBOO-XxlY801W3Abs65JyF/view">🎬 Watch the teaser (4 min)</a></b>
   &nbsp;·&nbsp;
-  <a href="https://drive.google.com/file/d/1RFOs2yBDhOyGnpUgLL-szYoGDSHBwyGB/view">📄 Proposal (PDF)</a>
+  <a href="docs/proposal/AIH26_T1_SUTech_LostCases.pdf">📄 Proposal (PDF)</a>
   &nbsp;·&nbsp;
   <a href="https://drive.google.com/drive/folders/1SipP1JCi5lE7zGuZ_UHdcT7v4iGyTgRF">📁 Project folder</a>
 </p>
