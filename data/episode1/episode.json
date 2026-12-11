@@ -240,8 +240,8 @@
       {
         "speaker": "saleem",
         "text": {
-          "ar": "جدي كان مخبي إيه في الكتاب ده؟",
-          "en": "What was my grandfather hiding in here?"
+          "ar": "قضايا... وأسامي... وتواريخ من آلاف السنين. هو جدي كان بيعمل إيه بالظبط؟",
+          "en": "Cases... names... dates from thousands of years ago. What was my grandfather really doing?"
         },
         "image": "/media/intro/book.jpg",
         "voice": "intro_saleem_1"
@@ -256,10 +256,19 @@
         "voice": "intro_saleem_2"
       },
       {
+        "speaker": "narrator",
+        "text": {
+          "ar": "وفجأة... ظهر له تحوت، إله الحكمة والكتابة عند المصريين القدماء.",
+          "en": "And suddenly, Thoth appeared to him: the ancient Egyptians' god of wisdom and writing."
+        },
+        "image": "/media/intro/thoth.jpg",
+        "voice": "intro_narrator_2"
+      },
+      {
         "speaker": "thoth",
         "text": {
-          "ar": "مش كل حاجة هتلاقيها مكتوبة يا سليم... فيه حاجات لازم تدور عليها بنفسك.",
-          "en": "I am Thoth, keeper of knowledge and writing. I will not give you the answers, Saleem. I will show you the evidence."
+          "ar": "جدك قضّى عمره يجمع القضايا اللي التاريخ نسيها يا سليم... ودلوقتي الأمانة بقت عليك. كل قضية تحلها، هتفتح لك اللي بعدها.",
+          "en": "Your grandfather spent his life gathering the cases history forgot, Saleem. Now they are yours to carry. Every case you solve opens the next."
         },
         "image": "/media/intro/thoth.jpg",
         "voice": "intro_thoth_1"

@@ -182,6 +182,40 @@ const SHOTS = {
     await f.close();
   },
 
+  /** SCENE 05, two shots again (the tomb still, then his arrival with a slower push-in), without any subtitle
+   *  on screen: the evidence is found first, exactly as in the full run, because he only enters after that. */
+  async s05_extra({ page, cdp }) {
+    await enterCase(page);
+    await lc(page, "hud", false);
+    await lc(page, "render", false);
+    for (const id of ["ev_inspection", "ev_breach", "ev_toolmarks"]) {
+      await lc(page, "lookAt", id);
+      await step(page, 4);
+      await page.keyboard.press("KeyE");
+      await until(page, () => !!document.querySelector("[data-test=evidence-card]:not(.hidden)"), null);
+      await step(page, 10);
+      await page.click("[data-test=card-close]");
+      await step(page, 10);
+    }
+    await lc(page, "subs", false);
+    // Thoth's remark about the tool marks, the "interrogate" prompt and the objective toast would sit over
+    // these two cinematic shots (the teaser adds its own titles), so hide them.
+    await page.addStyleTag({ content: ".hud-remark, .hud-prompt, .hud-toasts { visibility: hidden !important; }" });
+    await step(page, 30);
+    await lc(page, "render", true);
+    await lc(page, "aim", 13.6, 12.6, 10.0, 1.2, 9.0);
+    await step(page, 6);
+    let f = film(page, cdp, "s05_tomb");
+    await f.rec(3.8);
+    await f.close();
+    await lc(page, "aim", 11.0, 11.6, 11.0, 1.15, 8.4);
+    await step(page, 4);
+    f = film(page, cdp, "s05_arrive");
+    await lc(page, "materialize");
+    await f.recWhile(lc(page, "path", [[11.0, 11.6], [11.0, 10.5]], 6.0, [[11.0, 1.15, 8.4]]), 0.3);
+    await f.close();
+  },
+
   /** SCENE 05 — the live AI interrogation, replayed exactly from a recorded session on the deployed game. */
   interrogation: {
     options: {
