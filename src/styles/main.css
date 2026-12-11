@@ -478,3 +478,4 @@ html[lang="en"] .ar-num { text-align: start; }
 
 /* Clean frames for filming: no crosshair, objective or key hints. */
 body.capture-clean .hud-crosshair, body.capture-clean .hud-top, body.capture-clean .hud-keys, body.capture-clean .hud-ai { display: none !important; }
+body.capture-nosubs .cine-box, body.capture-nosubs .cine-caption, body.capture-nosubs .cine-skip, body.capture-nosubs .cine-hint { visibility: hidden !important; }

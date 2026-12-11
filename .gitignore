@@ -5,3 +5,4 @@ cache/
 *.log
 test-results/
 .DS_Store
+/capture/

@@ -47,6 +47,8 @@ export class GameController {
   private board!: BoardUI;
   private menu!: Menu;
   private archive!: Archive;
+  /** Set by the capture hooks only. */
+  private renderOff = false;
   private playOverlay!: HTMLElement;
   private episode!: EpisodeInfo;
   private settings: Settings = loadSettings();
@@ -552,7 +554,7 @@ export class GameController {
     this.suspect.update(dt);
     this.thoth.update(dt, this.camera);
     this.atmo.update(dt, this.elapsed);
-    this.atmo.render();
+    if (!this.renderOff) this.atmo.render();
   }
 
   // ───────────────────────────────── test hooks (only with ?debug or ?e2e)
@@ -623,6 +625,14 @@ export class GameController {
       place(x: number, z: number, yaw: number, pitch = 0) {
         self.player.teleport(x, z, yaw, pitch);
       },
+      /** Stand at [x, z] and look straight at the point [tx, ty, tz]. */
+      aim(x: number, z: number, tx: number, ty: number, tz: number) {
+        self.player.teleport(x, z, 0);
+        const eye = self.camera.position.clone();
+        const yaw = Math.atan2(-(tx - eye.x), -(tz - eye.z));
+        const pitch = Math.atan2(ty - eye.y, Math.hypot(tx - eye.x, tz - eye.z));
+        self.player.teleport(x, z, yaw, pitch);
+      },
       /** Walk smoothly along floor points [x, z] in `seconds`, optionally looking at points [x, y, z]. */
       path(points: [number, number][], seconds: number, look?: [number, number, number][]) {
         return self.player.followPath(points, seconds, look);
@@ -637,6 +647,10 @@ export class GameController {
       hud(on: boolean) {
         document.body.classList.toggle("capture-clean", !on);
       },
+      /** Hide cinematic subtitles and the skip button (the trailer adds its own titles). */
+      subs(on: boolean) {
+        document.body.classList.toggle("capture-nosubs", !on);
+      },
       openArchive(page = 0) {
         self.openArchive();
         self.archive.go(page, true);
@@ -646,6 +660,14 @@ export class GameController {
       },
       archiveAutoplay(ms = 1600) {
         self.archive.autoplay(ms);
+      },
+      /** Skip the 3D render while a full-screen page covers it (makes filming the UI much faster). */
+      render(on: boolean) {
+        self.renderOff = !on;
+      },
+      /** Play the ending (Thoth appears in front of the camera). */
+      ending() {
+        return self.toConclusion();
       },
     };
     void FAST;
