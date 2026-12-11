@@ -64,10 +64,10 @@ export class Menu {
       h(
         "div",
         { class: "menu-inner" },
-        h("div", { class: "menu-kicker", text: "AI HACKATHON · AI SUMMIT 2026" }),
         h("h1", { class: "menu-title", dir: "ltr", text: "LOST CASES" }),
-        h("div", { class: "menu-sub", dir: "ltr", text: "THE EGYPTIAN ARCHIVE" }),
-        h("div", { class: "menu-sub-ar", text: "القضايا المنسية · الأرشيف المصري" }),
+        lang() === "ar"
+          ? h("div", { class: "menu-sub-ar", text: "الأرشيف المصري" })
+          : h("div", { class: "menu-sub", dir: "ltr", text: "THE EGYPTIAN ARCHIVE" }),
         h("p", { class: "menu-tagline", text: t("tagline") }),
         h(
           "div",
@@ -96,7 +96,6 @@ export class Menu {
           }),
         ),
         this.aiLine,
-        h("p", { class: "menu-fiction", text: t("fictionNote") }),
       ),
     );
   }
@@ -171,7 +170,9 @@ export class Menu {
         "div",
         { class: "end-inner" },
         h("h1", { class: "menu-title", dir: "ltr", text: "LOST CASES" }),
-        h("div", { class: "menu-sub", dir: "ltr", text: "THE EGYPTIAN ARCHIVE" }),
+        lang() === "ar"
+          ? h("div", { class: "menu-sub-ar", text: "الأرشيف المصري" })
+          : h("div", { class: "menu-sub", dir: "ltr", text: "THE EGYPTIAN ARCHIVE" }),
         h("p", { class: "menu-tagline", text: t("tagline") }),
         h("div", { class: "sealed", text: t("nextCaseSealed") }),
         h("button", { class: "btn gold", "data-test": "end-menu", text: t("backToMenu"), on: { click: () => this.onQuit?.() } }),

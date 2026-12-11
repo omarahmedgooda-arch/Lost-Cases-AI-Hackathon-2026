@@ -40,7 +40,7 @@ export function tx(t: Text | undefined): string {
 }
 
 const S = {
-  newInvestigation: { ar: "تحقيق جديد", en: "New investigation" },
+  newInvestigation: { ar: "ابدأ التحقيق", en: "Start the investigation" },
   archive: { ar: "الأرشيف", en: "The archive" },
   archiveKicker: { ar: "كتاب الجد", en: "The grandfather's book" },
   archiveTitle: { ar: "الأرشيف المصري", en: "The Egyptian Archive" },
@@ -54,10 +54,10 @@ const S = {
   continue: { ar: "متابعة", en: "Continue" },
   settings: { ar: "الإعدادات", en: "Settings" },
   language: { ar: "English", en: "العربية" },
-  caseLabel: { ar: "القضية 01", en: "Case 01" },
-  tagline: { ar: "التاريخ يترك أثرًا... والذكاء الاصطناعي يتتبّعه.", en: "History leaves traces. AI follows them." },
+  caseLabel: { ar: "القضية الأولى", en: "Case 01" },
+  tagline: { ar: "التاريخ سايب وراه آثار... والذكاء الاصطناعي بيتتبّعها.", en: "History leaves traces. AI follows them." },
   aiLive: { ar: "الذكاء الاصطناعي: مباشر", en: "AI: live" },
-  aiOffline: { ar: "الذكاء الاصطناعي: وضع احتياطي دون اتصال (أضف GEMINI_API_KEY)", en: "AI: offline fallback (add GEMINI_API_KEY)" },
+  aiOffline: { ar: "الذكاء الاصطناعي مش متصل دلوقتي، واللعبة شغالة بالردود المسجلة.", en: "AI is offline: the game is using its recorded lines." },
   serverDown: { ar: "الخادم لا يعمل. شغّل npm start", en: "Server not running. Run npm start" },
   clickToPlay: { ar: "اضغط للعب", en: "Click to play" },
   skip: { ar: "تخطي", en: "Skip" },

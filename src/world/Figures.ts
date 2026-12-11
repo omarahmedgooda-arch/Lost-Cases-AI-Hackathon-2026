@@ -6,7 +6,7 @@ import { MeshSurfaceSampler } from "three/examples/jsm/math/MeshSurfaceSampler.j
  * People of 1110 BC appear as "echoes": the memory the book reconstructs from the written record,
  * made of warm light and drifting sand rather than flesh. It is a deliberate style. The player is
  * inside a reconstruction, and the people in it are only as solid as the record that describes them.
- * Thoth appears as lines of gold drawn in the air.
+ * Thoth appears as a painted temple relief on a sandstone stela.
  */
 
 const UP = new THREE.Vector3(0, 1, 0);
@@ -437,48 +437,174 @@ export function guardFigure(): THREE.Group {
   return g;
 }
 
-/** Thoth as an emblem drawn in gold light: an ibis head beneath the moon's disc. */
+/** A warm sandstone grain for the stela, drawn once on a canvas. */
+function sandstoneTexture(): THREE.CanvasTexture {
+  const size = 256;
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const g = c.getContext("2d")!;
+  const img = g.createImageData(size, size);
+  let seed = 23;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < size * size; i++) {
+    const n = 0.86 + rnd() * 0.14 - (rnd() < 0.015 ? 0.18 : 0);
+    img.data[i * 4] = 214 * n;
+    img.data[i * 4 + 1] = 192 * n;
+    img.data[i * 4 + 2] = 158 * n;
+    img.data[i * 4 + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(2, 2);
+  return t;
+}
+
+/** An outline with straight sides and a shallow arched top (sagitta `sag`), standing on y = y0. */
+function archedShape(w: number, h: number, sag: number, y0 = 0): THREE.Shape {
+  const s = new THREE.Shape();
+  const hr = h - sag;
+  const r = (sag * sag + (w / 2) * (w / 2)) / (2 * sag);
+  const cy = y0 + hr + sag - r;
+  const a0 = Math.atan2(y0 + hr - cy, w / 2);
+  s.moveTo(-w / 2, y0);
+  s.lineTo(w / 2, y0);
+  s.lineTo(w / 2, y0 + hr);
+  s.absarc(0, cy, r, a0, Math.PI - a0, false);
+  s.lineTo(-w / 2, y0);
+  return s;
+}
+
+/**
+ * Thoth appears as he does on temple walls: a painted relief of the ibis-headed god
+ * (Temple of Seti I, Abydos) carved on a sandstone stela, found in the dark by a small lamp.
+ * The stela stands on the floor and keeps still; only the light moves.
+ */
 export class ThothApparition {
   readonly group = new THREE.Group();
-  private strokes: THREE.Mesh[] = [];
+  private stela = new THREE.Group();
+  private mats: THREE.MeshStandardMaterial[] = [];
+  private face: THREE.MeshStandardMaterial;
+  private light: THREE.PointLight;
+  private flame: THREE.Sprite;
+  private dust: THREE.Points;
   private progress = 0;
   private target = 0;
   private t = 0;
-  private halo: THREE.Sprite;
+  private faced = false;
+  private opaque = false;
 
   constructor(glowTex: THREE.Texture) {
-    const gold = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.15, 0.45), transparent: true, opacity: 0.95, toneMapped: false, depthWrite: false, blending: THREE.AdditiveBlending });
-    const P = (x: number, y: number) => new THREE.Vector3(x, y, 0);
-    const outline = [
-      P(-0.12, 0.0), P(-0.14, 0.25), P(-0.13, 0.45), P(-0.1, 0.62), P(0.0, 0.72), P(0.12, 0.7), P(0.2, 0.64),
-      P(0.35, 0.58), P(0.5, 0.47), P(0.62, 0.33), P(0.7, 0.18), P(0.66, 0.2), P(0.57, 0.33), P(0.45, 0.45),
-      P(0.28, 0.54), P(0.17, 0.56), P(0.1, 0.5), P(0.06, 0.35), P(0.05, 0.15), P(0.06, 0.0),
-    ];
-    const curve = new THREE.CatmullRomCurve3(outline, false, "catmullrom", 0.3);
-    this.strokes.push(new THREE.Mesh(new THREE.TubeGeometry(curve, 160, 0.008, 6, false), gold));
-    const eye = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.006, 6, 24), gold);
-    eye.position.set(0.06, 0.62, 0);
-    this.strokes.push(eye);
-    const disc = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.008, 6, 64), gold);
-    disc.position.set(0.02, 1.0, 0);
-    this.strokes.push(disc);
-    const crescent = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.008, 6, 64, Math.PI * 0.8), gold);
-    crescent.position.set(0.02, 1.0, 0);
-    crescent.rotation.z = Math.PI * 1.1;
-    this.strokes.push(crescent);
-    for (const s of this.strokes) {
-      s.geometry.setDrawRange(0, 0);
-      this.group.add(s);
+    const loader = new THREE.TextureLoader();
+    const map = loader.load("/media/thoth/relief.jpg");
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.anisotropy = 8;
+    const normalMap = loader.load("/media/thoth/relief_n.jpg");
+
+    const stoneMap = sandstoneTexture();
+    const stone = new THREE.MeshStandardMaterial({ map: stoneMap, color: 0x9d8a6e, roughness: 1, metalness: 0 });
+    this.face = new THREE.MeshStandardMaterial({
+      map,
+      normalMap,
+      normalScale: new THREE.Vector2(2.2, 2.2),
+      color: 0xe6dccb,
+      roughness: 0.9,
+      metalness: 0,
+      emissive: new THREE.Color(0xffffff),
+      emissiveMap: map,
+      emissiveIntensity: 0,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -2,
+    });
+    this.mats = [stone, this.face];
+
+    // Plinth, then the stela: 1.21 m wide, 1.84 m tall, 22 cm thick, with an arched top.
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.46, 0.16, 0.52), stone);
+    plinth.position.y = 0.08;
+    this.stela.add(plinth);
+    const bodyGeo = new THREE.ExtrudeGeometry(archedShape(1.21, 1.835, 0.2), {
+      depth: 0.22,
+      bevelEnabled: true,
+      bevelThickness: 0.012,
+      bevelSize: 0.012,
+      bevelSegments: 2,
+      curveSegments: 32,
+    });
+    bodyGeo.translate(0, 0.16, -0.11);
+    this.stela.add(new THREE.Mesh(bodyGeo, stone));
+
+    // A raised border 3.5 cm proud of the panel, so the carving sits in a recess and catches a shadow.
+    const ring = archedShape(1.21, 1.835, 0.2);
+    ring.holes.push(archedShape(1.04, 1.65, 0.17, 0.1) as unknown as THREE.Path);
+    const ringGeo = new THREE.ExtrudeGeometry(ring, { depth: 0.035, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 2, curveSegments: 32 });
+    ringGeo.translate(0, 0.16, 0.11 + 0.012);
+    this.stela.add(new THREE.Mesh(ringGeo, stone));
+
+    // The carved and painted panel inside the border: 1.04 x 1.65 m, the photograph's own proportions.
+    const faceGeo = new THREE.ShapeGeometry(archedShape(1.04, 1.65, 0.17, 0.1), 32);
+    const pos = faceGeo.getAttribute("position") as THREE.BufferAttribute;
+    const uv = faceGeo.getAttribute("uv") as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + 0.52) / 1.04, (pos.getY(i) - 0.1) / 1.65);
+    uv.needsUpdate = true;
+    faceGeo.translate(0, 0.16, 0.11 + 0.012 + 0.001);
+    this.stela.add(new THREE.Mesh(faceGeo, this.face));
+    for (const m of this.stela.children as THREE.Mesh[]) {
+      m.castShadow = true;
+      m.receiveShadow = true;
     }
-    this.halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffc46b, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
-    this.halo.scale.setScalar(2.4);
-    this.halo.position.set(0.15, 0.55, -0.05);
-    this.group.add(this.halo);
+    this.group.add(this.stela);
+
+    // A small oil lamp on a bronze stand beside the stela, low and to one side, so its light rakes across the carving.
+    const bronze = new THREE.MeshStandardMaterial({ color: 0x4a3a28, roughness: 0.55, metalness: 0.6 });
+    this.mats.push(bronze);
+    const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.02, 0.44, 8), bronze);
+    stand.position.set(-0.68, 0.22, 0.58);
+    const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.02, 12), bronze);
+    foot.position.set(-0.68, 0.01, 0.58);
+    const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.035, 0.04, 12), bronze);
+    bowl.position.set(-0.68, 0.455, 0.58);
+    this.group.add(stand, foot, bowl);
+    this.flame = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffc27a, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+    this.flame.scale.set(0.09, 0.15, 1);
+    this.flame.position.set(-0.68, 0.54, 0.58);
+    this.group.add(this.flame);
+    this.light = new THREE.PointLight(0xffb870, 0, 4.2, 1.5);
+    this.light.position.set(-0.68, 0.72, 0.58);
+    this.group.add(this.light);
+
+    // A little dust drifting up through the lamplight.
+    const n = 120;
+    const p = new Float32Array(n * 3);
+    let seed = 11;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < n; i++) p.set([(rnd() - 0.5) * 1.6, rnd() * 2.1, 0.18 + rnd() * 0.6], i * 3);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(p, 3));
+    this.dust = new THREE.Points(
+      geo,
+      new THREE.PointsMaterial({ map: glowTex, color: 0xffcf8f, size: 0.018, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }),
+    );
+    this.group.add(this.dust);
+    this.setOpaque(false);
     this.group.visible = false;
+  }
+
+  private setOpaque(on: boolean) {
+    if (this.opaque === on) return;
+    this.opaque = on;
+    for (const m of this.mats) {
+      m.transparent = !on;
+      m.depthWrite = on;
+      m.opacity = on ? 1 : m.opacity;
+      m.needsUpdate = true;
+    }
   }
 
   show() {
     this.group.visible = true;
+    this.faced = false;
     this.target = 1;
   }
 
@@ -490,19 +616,40 @@ export class ThothApparition {
     this.t += dt;
     this.progress += (this.target - this.progress) * Math.min(1, dt * (this.target ? 0.7 : 2));
     if (this.target === 0 && this.progress < 0.01) this.group.visible = false;
-    for (const s of this.strokes) {
-      const count = s.geometry.index ? s.geometry.index.count : s.geometry.getAttribute("position").count;
-      s.geometry.setDrawRange(0, Math.floor(count * Math.min(1, this.progress * 1.2)));
+    if (!this.group.visible) return;
+    if (!this.faced) {
+      const cam = camera.getWorldPosition(new THREE.Vector3());
+      this.group.rotation.y = Math.atan2(cam.x - this.group.position.x, cam.z - this.group.position.z);
+      this.faced = true;
     }
-    (this.halo.material as THREE.SpriteMaterial).opacity = 0.28 * this.progress + Math.sin(this.t * 1.3) * 0.03 * this.progress;
-    this.group.position.y = this.baseY + Math.sin(this.t * 0.8) * 0.05;
-    const p = camera.getWorldPosition(new THREE.Vector3());
-    this.group.rotation.y = Math.atan2(p.x - this.group.position.x, p.z - this.group.position.z);
+    const p = this.progress;
+    const e = p * p * (3 - 2 * p);
+    this.setOpaque(e > 0.995);
+    if (!this.opaque) for (const m of this.mats) m.opacity = e;
+    // Paint reads a touch brighter than bare stone, as if the lamp catches the pigment.
+    this.face.emissiveIntensity = 0.06 * e;
+    const flicker = 0.9 + Math.sin(this.t * 9.1) * 0.05 + Math.sin(this.t * 3.7) * 0.05;
+    this.light.intensity = 3.4 * e * flicker;
+    // As the stela appears the lamplight slides in from the side.
+    this.light.position.x = -0.68 - (1 - e) * 0.5;
+    const fm = this.flame.material as THREE.SpriteMaterial;
+    fm.opacity = 0.9 * e * flicker;
+    this.flame.scale.set(0.09, 0.15 * (0.94 + Math.sin(this.t * 11.3) * 0.06), 1);
+    (this.dust.material as THREE.PointsMaterial).opacity = 0.5 * e;
+    const a = this.dust.geometry.getAttribute("position") as THREE.BufferAttribute;
+    for (let i = 0; i < a.count; i++) {
+      let y = a.getY(i) + dt * 0.04;
+      if (y > 2.1) y = 0;
+      a.setY(i, y);
+    }
+    a.needsUpdate = true;
   }
 
-  baseY = 0;
-  placeAt(v: THREE.Vector3) {
+  /** Stand the stela at a floor position. `maxHeight` shrinks it under a low ceiling. */
+  placeAt(v: THREE.Vector3, maxHeight = Infinity) {
     this.group.position.copy(v);
-    this.baseY = v.y;
+    const s = Math.min(1, maxHeight / 2.0);
+    this.group.scale.setScalar(s);
   }
 }
+

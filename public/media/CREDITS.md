@@ -14,6 +14,7 @@ Cropped and colour-graded for the game. Each image keeps its original licence.
 | cases/c6.jpg | Mouth of the Royal Cache shaft, Deir el-Bahari, 1881 | Edward L. Wilson | Public domain |
 | cases/c7.jpg | Vincent van Gogh, Poppy Flowers | Vincent van Gogh | Public domain |
 | intro/thoth.jpg | Thoth, painted relief, Temple of Seti I, Abydos | Bernard Dupont, Wikimedia Commons | CC BY-SA 2.0 |
+| thoth/relief.jpg, thoth/relief_n.jpg (the stela Thoth appears on; the normal map is derived from the photograph) | Thoth, painted relief, Temple of Seti I, Abydos | Bernard Dupont, Wikimedia Commons | CC BY-SA 2.0 |
 
 Licences: [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 

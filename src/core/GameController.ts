@@ -49,6 +49,9 @@ export class GameController {
   private archive!: Archive;
   /** Set by the capture hooks only. */
   private renderOff = false;
+  /** While Thoth's stela stands, the player's own lamp is turned down so the stela's lamp lights the scene. */
+  private lampScale = 1;
+  private lampTarget = 1;
   private playOverlay!: HTMLElement;
   private episode!: EpisodeInfo;
   private settings: Settings = loadSettings();
@@ -196,6 +199,7 @@ export class GameController {
     this.menu.showEnd(false);
     show(this.playOverlay, false);
     this.thoth.hide();
+    this.lampTarget = 1;
     const saved = loadProgress();
     this.menu.showMain(true, !!saved && saved.stage !== "menu" && saved.stage !== "conclusion");
     this.menu.setAI(this.aiMode === "live" ? `${t("aiLive")} · ${this.model ?? ""}` : t("aiOffline"), this.aiMode === "live" ? "live" : "offline");
@@ -426,18 +430,53 @@ export class GameController {
     await this.board.open(this.progress.placements);
   }
 
+  /** Stand Thoth's stela on the floor a couple of metres in front of the player, clear of the walls. */
+  private placeThothAhead() {
+    const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.quaternion);
+    fwd.y = 0;
+    if (fwd.lengthSq() < 1e-6) fwd.set(0, 0, -1);
+    fwd.normalize();
+    const at = (d: number) => new THREE.Vector3(this.camera.position.x + fwd.x * d, 0, this.camera.position.z + fwd.z * d);
+    let spot = at(2.2);
+    for (const d of [2.5, 2.2, 1.9, 2.8, 1.6]) {
+      const c = at(d);
+      if (!this.level.blocked(c.x, c.z, 0.62)) {
+        spot = c;
+        break;
+      }
+    }
+    spot.y = this.level.floorAt(spot.x, spot.z);
+    const ceil = this.level.ceilingAt(spot.x, spot.z);
+    this.thoth.placeAt(spot, ceil == null ? Infinity : ceil - spot.y - 0.08);
+  }
+
+  /** Step back a little and look at the middle of the stela, so all of it is in frame. */
+  private frameThoth() {
+    const st = this.thoth.group.position;
+    const target: [number, number, number] = [st.x, st.y + 0.95 * this.thoth.group.scale.y, st.z];
+    const p = this.player.position;
+    const away = new THREE.Vector3(p.x - st.x, 0, p.z - st.z);
+    if (away.lengthSq() < 1e-6) away.set(0, 0, 1);
+    away.normalize();
+    const back = { x: p.x + away.x * 0.6, z: p.z + away.z * 0.6 };
+    const pts: [number, number][] = this.level.blocked(back.x, back.z, 0.32) ? [[p.x, p.z]] : [[p.x, p.z], [back.x, back.z]];
+    void this.player.followPath(pts, 4.5, [target]);
+  }
+
   private async toConclusion() {
     this.stage = "conclusion";
     this.progress.stage = "conclusion";
     saveProgress(this.progress);
     this.board.close();
     this.audio.music("end");
-    const ahead = new THREE.Vector3(0, -0.2, -2.2).applyQuaternion(this.camera.quaternion).add(this.camera.position);
-    this.thoth.placeAt(ahead);
+    this.placeThothAhead();
     this.thoth.show();
+    this.lampTarget = 0.3;
+    this.frameThoth();
     this.audio.sfx("thoth");
     await this.cine.play(this.episode.script.conclusion, { voice: (l) => this.voiceFor(l) });
     this.thoth.hide();
+    this.lampTarget = 1;
     this.audio.sfx("page");
     this.menu.showEnd(true);
     clearProgress();
@@ -553,6 +592,12 @@ export class GameController {
     this.suspect.lookAt(this.camera.position);
     this.suspect.update(dt);
     this.thoth.update(dt, this.camera);
+    if (this.lampScale !== this.lampTarget) {
+      const was = this.lampScale;
+      this.lampScale += (this.lampTarget - this.lampScale) * Math.min(1, dt * 1.2);
+      if (Math.abs(this.lampTarget - this.lampScale) < 0.01) this.lampScale = this.lampTarget;
+      this.player.lamp.intensity *= this.lampScale / was;
+    }
     this.atmo.update(dt, this.elapsed);
     if (!this.renderOff) this.atmo.render();
   }

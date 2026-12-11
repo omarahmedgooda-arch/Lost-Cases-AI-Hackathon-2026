@@ -5,8 +5,8 @@
     "ar": "هرم سوبك إم ساف الثاني"
   },
   "subtitle": {
-    "en": "Thebes · West Bank · Year 16 of Ramesses IX (c. 1110 BC)",
-    "ar": "طيبة · البر الغربي · السنة 16 من حكم رمسيس التاسع (نحو 1110 ق.م)"
+    "en": "Thebes · in the reign of Ramesses IX",
+    "ar": "طيبة · أيام الملك رمسيس التاسع"
   },
   "minEvidenceForInterrogation": 3,
   "minTurnsToEnd": 4,
@@ -337,7 +337,7 @@
         "speaker": "thoth",
         "text": {
           "en": "The Medjay have brought the stonemason Amenpanefer to the site, as the real commission did with the thieves. Question him at the entrance of the hall.",
-          "ar": "رجالة المدجاي جابوا الحجّار أمنبانفر لحد هنا، زي ما اللجنة الحقيقية عملت مع الحرامية. استجوبه عند مدخل القاعة."
+          "ar": "رجالة الحرس جابوا الحجّار أمنبانفر لحد هنا، زي ما اللجنة الحقيقية عملت مع الحرامية. استجوبه عند مدخل القاعة."
         },
         "knowledgeId": "k_onsite",
         "voice": "suspectArrives_thoth_1"

@@ -40,7 +40,7 @@ export class Level {
   readonly npcSpot = new THREE.Vector3(11, 0, 8.4);
   readonly guardSpots = [new THREE.Vector3(9.95, 0, 7.9), new THREE.Vector3(12.05, 0, 7.9)];
   readonly start = new THREE.Vector3(11, 0, 1.6);
-  readonly thothSpot = new THREE.Vector3(11, 2.3, 4.6);
+  readonly thothSpot = new THREE.Vector3(11, 0, 4.7);
   private quality: "high" | "low";
 
   constructor(quality: "high" | "low" = "high") {
