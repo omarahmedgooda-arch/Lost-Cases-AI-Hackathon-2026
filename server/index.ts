@@ -9,11 +9,13 @@ import { interrogationTurn, startInterrogation, TurnError, claimViews } from "./
 import { boardFor, evaluate } from "./report/ReportService.js";
 import { askThoth } from "./knowledge/ThothService.js";
 import { speak } from "./voice/SpeechService.js";
+import { aiRateLimit } from "./rateLimit.js";
 import type { EvidenceView, Lang } from "../shared/types.js";
 
 const app = express();
 app.disable("x-powered-by");
 app.use(express.json({ limit: "8mb" }));
+app.use(["/api/interrogation/turn", "/api/thoth", "/api/tts"], aiRateLimit());
 
 const lang = z.enum(["ar", "en"]).default("ar");
 
