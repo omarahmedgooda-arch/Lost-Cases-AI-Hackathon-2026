@@ -9,7 +9,7 @@ export const EVIDENCE_MEDIA: Record<string, { src: string; real: boolean; captio
   ev_inspection: {
     src: "/media/evidence/ev_inspection.jpg",
     real: true,
-    caption: { ar: "بردية أبوت، المتحف البريطاني EA 10221", en: "Abbott Papyrus, British Museum EA 10221" },
+    caption: { ar: "بردية أبوت، المتحف البريطاني EA 10221 · photo Captmondo, CC BY-SA 2.5", en: "Abbott Papyrus, British Museum EA 10221 · photo Captmondo, CC BY-SA 2.5" },
   },
   ev_breach: { src: "/media/evidence/ev_breach.jpg", real: false, caption: { ar: "إعادة تصوّر بصري، ليست صورة حقيقية", en: "Visual reconstruction, not a photograph" } },
   ev_toolmarks: { src: "/media/evidence/ev_toolmarks.jpg", real: false, caption: { ar: "إعادة تصوّر بصري، ليست صورة حقيقية", en: "Visual reconstruction, not a photograph" } },
