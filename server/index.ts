@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import { config, liveAIEnabled } from "./config.js";
+import { probeModels } from "./ai/GeminiClient.js";
 import { content } from "./content.js";
 import { createSession, encodeSession, getSession, type Session } from "./sessions.js";
 import { interrogationTurn, startInterrogation, TurnError, claimViews } from "./npc/InterrogationService.js";
@@ -16,6 +17,7 @@ const app = express();
 app.disable("x-powered-by");
 app.use(express.json({ limit: "8mb" }));
 app.use(["/api/interrogation/turn", "/api/thoth", "/api/tts"], aiRateLimit());
+app.use("/api/diag", aiRateLimit(6, 10 * 60_000));
 
 const lang = z.enum(["ar", "en"]).default("ar");
 
@@ -36,6 +38,16 @@ const wrap = (fn: (req: Request, res: Response) => unknown) => (req: Request, re
 app.get("/api/health", (_req, res) => {
   res.json({ ok: true, ai: liveAIEnabled() ? "live" : "offline", model: liveAIEnabled() ? config.dialogueModels[0] : null });
 });
+
+// Which Gemini models answer from here, and how fast (rate-limited; returns no secrets).
+app.get(
+  "/api/diag",
+  wrap(async (req, res) => {
+    if (!liveAIEnabled()) return res.json({ ai: "offline" });
+    const list = String(req.query.models || "").split(",").map((x) => x.trim()).filter((x) => /^gemini-[\w.-]+$/.test(x)).slice(0, 4);
+    res.json({ results: await probeModels(list.length ? list : ["gemini-3.5-flash-lite", "gemini-3.5-flash"]) });
+  }),
+);
 
 app.get("/api/episode", (_req, res) => {
   const ep = content.episode;

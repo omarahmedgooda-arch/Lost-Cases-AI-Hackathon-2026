@@ -109,3 +109,40 @@ export async function synthesizeSpeech(args: { text: string; voice: string; styl
   const rate = Number((String(part.inlineData.mimeType).match(/rate=(\d+)/) ?? [])[1] ?? 24000);
   return { pcmBase64: part.inlineData.data, sampleRate: rate, model };
 }
+
+/**
+ * Times a tiny JSON request against each candidate model, with each way of limiting "thinking", from wherever the
+ * server runs. Used to choose the fastest working model for live dialogue (model names and defaults change often).
+ */
+export async function probeModels(models: string[], timeoutMs = 9000) {
+  const variants: [string, Record<string, unknown> | undefined][] = [
+    ["default", undefined],
+    ["level:minimal", { thinkingLevel: "minimal" }],
+    ["level:low", { thinkingLevel: "low" }],
+    ["budget:0", { thinkingBudget: 0 }],
+  ];
+  const jobs = models.flatMap((model) =>
+    variants.map(async ([name, thinkingConfig]) => {
+      const t = Date.now();
+      try {
+        const json = await post(
+          model,
+          {
+            systemInstruction: { parts: [{ text: "You are a stonemason in ancient Thebes being questioned. Reply in Egyptian Arabic, one or two sentences, as JSON." }] },
+            contents: [{ role: "user", parts: [{ text: "انت مين وبتشتغل ايه؟" }] }],
+            generationConfig: {
+              responseMimeType: "application/json",
+              responseSchema: { type: "OBJECT", properties: { dialogue: { type: "STRING" } }, required: ["dialogue"] },
+              ...(thinkingConfig ? { thinkingConfig } : {}),
+            },
+          },
+          timeoutMs,
+        );
+        return { model, variant: name, ms: Date.now() - t, ok: true, thoughts: json?.usageMetadata?.thoughtsTokenCount ?? 0, text: textOf(json).slice(0, 80) };
+      } catch (e) {
+        return { model, variant: name, ms: Date.now() - t, ok: false, error: (e as Error).message.slice(0, 160) };
+      }
+    }),
+  );
+  return Promise.all(jobs);
+}
