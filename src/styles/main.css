@@ -367,10 +367,10 @@ ul.plain { list-style: none; padding: 0; margin: 0; }
 .board-conclusion { color: var(--paper-ink); background: rgba(255, 250, 236, 0.7); border-color: rgba(92, 66, 38, 0.45); }
 .thoth-line { color: #5a3a12; }
 
-/* Interrogation: his portrait fills the screen; his words are subtitles. */
+/* Interrogation: the live 3D scene with him in front of the camera; his words are subtitles. */
 .interrogation { display: block; grid-template-columns: none; }
 [dir="rtl"] .interrogation { grid-template-columns: none; }
-.iv-stage { position: absolute; inset: 0; background: #050403; overflow: hidden; }
+.iv-stage { position: absolute; inset: 0; background: transparent; overflow: hidden; pointer-events: none; }
 .iv-portrait { position: absolute; inset: -2%; width: 104%; height: 104%; object-fit: cover; opacity: 0; transition: opacity 1.6s ease; animation: kenburns 26s ease-in-out infinite alternate; }
 .iv-portrait.on { opacity: 1; }
 @keyframes kenburns { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.1) translate(-1.2%, -1.6%); } }
@@ -539,3 +539,5 @@ body.capture-nosubs .cine-box, body.capture-nosubs .cine-caption, body.capture-n
 .menu-ai { position: relative; z-index: 1; }
 @media (max-height: 760px) { .menu-title { font-size: clamp(2.8rem, 9vh, 6.2rem); } .menu-sub-ar { margin-bottom: 0.9rem; } .menu-buttons { gap: 0.6rem; } .menu-btn { padding: 0.58rem 1.2rem 0.62rem; } }
 @media (prefers-reduced-motion: reduce) { .menu-slide { animation: none; transition: opacity 1s linear; } }
+/* With the dossier open, the caption and the question bar keep clear of it instead of running under it. */
+.interrogation:not(.side-closed) .iv-subs, .interrogation:not(.side-closed) .iv-main { width: min(980px, calc(100vw - 400px)); max-width: calc(100vw - 400px); }

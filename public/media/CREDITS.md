@@ -20,7 +20,6 @@ Licences: [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), [CC B
 
 ## Made for the game
 
-- `amenpanefer/*.jpg` — AI-generated reconstruction paintings (Gemini image model) of a stonemason of the period, in three moods. An imagined likeness: the real Amenpanefer's face is unknown, and the interrogation screen labels him a dramatised reconstruction.
 - `intro/study.jpg`, `intro/book.jpg`, `key/menu.jpg`, `key/menu_westbank.jpg`, `key/menu_corridor.jpg` — AI-generated scenes (no people).
 - `music/menu_theme.mp3` — the title-screen theme, generated with Lyria (Google AI Studio) and looped for the game.
 - `evidence/ev_breach.jpg`, `ev_toolmarks.jpg`, `ev_coffins.jpg`, `ev_queen.jpg` — AI-generated reconstructions, labelled in the game as "Visual reconstruction, not a photograph".

@@ -43,24 +43,89 @@ async function post(model: string, body: unknown, timeoutMs: number): Promise<an
   }
 }
 
-/** Tries each model name in turn. Moves on only when the model itself is unavailable (404/400 "not found"). */
-async function withModels(models: string[], body: unknown, timeoutMs: number): Promise<{ json: any; model: string }> {
-  const key = models.join("|");
-  const ordered = workingModel.has(key) ? [workingModel.get(key)!, ...models.filter((m) => m !== workingModel.get(key))] : models;
-  let last: unknown;
-  for (const model of ordered) {
+/** Per model: the lowest "thinking" setting it accepts (learned on first use). Thinking adds seconds a game line doesn't need. */
+const thinkingFor = new Map<string, "minimal" | "low" | "none">();
+
+async function postFast(model: string, body: any, timeoutMs: number): Promise<any> {
+  const levels = ["minimal", "low", "none"] as const;
+  let i = levels.indexOf(thinkingFor.get(model) ?? "minimal");
+  for (;;) {
+    const level = levels[i];
+    const b = level === "none" ? body : { ...body, generationConfig: { ...body.generationConfig, thinkingConfig: { thinkingLevel: level } } };
     try {
-      const json = await post(model, body, timeoutMs);
-      workingModel.set(key, model);
-      return { json, model };
+      const json = await post(model, b, timeoutMs);
+      thinkingFor.set(model, level);
+      return json;
     } catch (e) {
-      last = e;
       const err = e as GeminiError;
-      const modelMissing = err.status === 404 || (err.status === 400 && /not found|not supported|invalid model|unknown model/i.test(err.message));
-      if (!modelMissing) throw e;
+      if (err.status === 400 && /thinking/i.test(err.message) && i < levels.length - 1) i++;
+      else throw e;
     }
   }
-  throw last instanceof Error ? last : new GeminiError("No Gemini model available");
+}
+
+const isMissing = (e: unknown) => {
+  const err = e as GeminiError;
+  return err.status === 404 || (err.status === 400 && /not found|not supported|invalid model|unknown model/i.test(err.message));
+};
+/** Models that failed recently (overloaded, timed out, missing) are skipped for a while, per server instance. */
+const benched = new Map<string, number>();
+const BENCH_MS = 3 * 60_000;
+
+/**
+ * Asks the first model; if it has not answered within `hedgeMs` (or fails), the next one is asked as well, and the
+ * first good answer wins. Busy or slow models therefore cost a couple of seconds, not a timeout.
+ */
+async function withModels(models: string[], body: unknown, timeoutMs: number, hedgeMs = 2500): Promise<{ json: any; model: string }> {
+  const key = models.join("|");
+  const now = Date.now();
+  const first = workingModel.get(key);
+  let ordered = first ? [first, ...models.filter((m) => m !== first)] : [...models];
+  const fresh = ordered.filter((m) => (benched.get(m) ?? 0) <= now);
+  if (fresh.length) ordered = [...fresh, ...ordered.filter((m) => !fresh.includes(m))];
+  return new Promise((resolve, reject) => {
+    let next = 0;
+    let running = 0;
+    let done = false;
+    let last: unknown;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const launch = () => {
+      if (done || next >= ordered.length) return;
+      const model = ordered[next++];
+      running++;
+      clearTimeout(timer);
+      if (next < ordered.length) timer = setTimeout(launch, hedgeMs);
+      postFast(model, body, timeoutMs).then(
+        (json) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          workingModel.set(key, model);
+          benched.delete(model);
+          resolve({ json, model });
+        },
+        (e) => {
+          running--;
+          last = e;
+          const err = e as GeminiError;
+          // A bad request is our fault, not the model's: don't try it on every other model.
+          if (!done && err.status === 400 && !isMissing(e)) {
+            done = true;
+            clearTimeout(timer);
+            return reject(e);
+          }
+          benched.set(model, Date.now() + (isMissing(e) ? 60 * 60_000 : BENCH_MS));
+          if (done) return;
+          if (next < ordered.length) launch();
+          else if (running === 0) {
+            done = true;
+            reject(last instanceof Error ? last : new GeminiError("No Gemini model available"));
+          }
+        },
+      );
+    };
+    launch();
+  });
 }
 
 function textOf(json: any): string {

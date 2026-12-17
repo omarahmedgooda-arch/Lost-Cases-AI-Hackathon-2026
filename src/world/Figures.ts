@@ -293,6 +293,12 @@ export class SuspectFigure {
   private revealTarget = 1;
   fear = 30;
   broken = false;
+  /** Seconds he keeps "talking" (head and shoulders move with his words). */
+  private speakLeft = 0;
+  private speakAmt = 0;
+  private glance = 0;
+  private glanceGoal = 0;
+  private nextGlance = 3;
   private lookTarget = new THREE.Vector3();
 
   constructor() {
@@ -367,6 +373,11 @@ export class SuspectFigure {
     this.lookTarget.copy(p);
   }
 
+  /** He speaks for about this long. */
+  speak(seconds: number) {
+    this.speakLeft = Math.max(this.speakLeft, seconds);
+  }
+
   update(dt: number) {
     this.t += dt;
     echo.time.value += dt;
@@ -380,13 +391,29 @@ export class SuspectFigure {
     const breathe = Math.sin(this.t * (this.fear > 60 ? 3.4 : 1.6)) * 0.012;
     this.torso.scale.set(1 + breathe * 0.4, 1 + breathe * 0.3, 1 + breathe);
     this.torso.position.x = this.fear > 55 ? (Math.random() - 0.5) * 0.0005 * (this.fear - 55) : 0;
+    // Talking: the head nods and tilts with the rhythm of speech, the shoulders shift.
+    this.speakLeft = Math.max(0, this.speakLeft - dt);
+    this.speakAmt += ((this.speakLeft > 0 ? 1 : 0) - this.speakAmt) * Math.min(1, 6 * dt);
+    const talk = this.speakAmt;
+    const beat = Math.sin(this.t * 7.3) * 0.6 + Math.sin(this.t * 11.9 + 1.3) * 0.4;
+    // Idle: a slow shift of weight, and now and then his eyes leave the scribe (more often when afraid).
+    const sway = Math.sin(this.t * 0.55) * 0.02 + Math.sin(this.t * 0.23 + 2) * 0.012;
+    this.nextGlance -= dt;
+    if (this.nextGlance <= 0) {
+      this.glanceGoal = this.glanceGoal !== 0 || this.broken ? 0 : (Math.random() < 0.5 ? -1 : 1) * (0.22 + Math.random() * 0.25);
+      this.nextGlance = this.glanceGoal === 0 ? (this.fear > 55 ? 1.6 : 3.5) + Math.random() * 3 : 0.7 + Math.random() * 1.1;
+    }
+    this.glance += (this.glanceGoal - this.glance) * Math.min(1, 4 * dt);
     // Face the investigator; drop the head when he gives up.
     const local = this.group.worldToLocal(this.lookTarget.clone());
     const yaw = Math.atan2(local.x, local.z);
-    const targetPitch = this.broken ? 0.5 : this.fear > 65 ? 0.2 : -0.06;
-    this.head.rotation.y += (Math.max(-0.6, Math.min(0.6, yaw)) - this.head.rotation.y) * Math.min(1, 3 * dt);
-    this.head.rotation.x += (targetPitch - this.head.rotation.x) * Math.min(1, 2 * dt);
-    this.torso.rotation.x += ((this.broken ? 0.26 : 0.05) - this.torso.rotation.x) * Math.min(1, 1.5 * dt);
+    const targetPitch = (this.broken ? 0.5 : this.fear > 65 ? 0.2 : -0.06) + talk * beat * 0.045;
+    this.head.rotation.y += (Math.max(-0.6, Math.min(0.6, yaw)) + this.glance * (1 - talk) - this.head.rotation.y) * Math.min(1, 3 * dt);
+    this.head.rotation.x += (targetPitch - this.head.rotation.x) * Math.min(1, 5 * dt);
+    this.head.rotation.z += (talk * Math.sin(this.t * 3.1) * 0.05 - this.head.rotation.z) * Math.min(1, 4 * dt);
+    this.torso.rotation.x += ((this.broken ? 0.26 : 0.05) + talk * Math.sin(this.t * 2.4) * 0.025 - this.torso.rotation.x) * Math.min(1, 1.5 * dt);
+    this.torso.rotation.z = sway + talk * Math.sin(this.t * 1.9) * 0.018;
+    this.torso.rotation.y = Math.sin(this.t * 0.31) * 0.03 + talk * Math.sin(this.t * 2.9) * 0.03;
   }
 }
 

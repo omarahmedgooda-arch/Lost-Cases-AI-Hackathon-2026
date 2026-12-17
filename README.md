@@ -107,7 +107,7 @@ For development with hot reload: `npm run dev`, then open http://localhost:5173.
 | Variable | Default | Purpose |
 |---|---|---|
 | `GEMINI_API_KEY` | empty | Enables live AI (dialogue, voice transcription, Thoth's answers, voices). Empty = offline mode. |
-| `GEMINI_MODEL` | `gemini-3.5-flash` | Dialogue model. Falls back to `gemini-2.5-flash` if not available to the key. |
+| `GEMINI_FAST_MODEL` | `gemini-3.5-flash-lite` | Dialogue model tried first. If it is slow, busy or missing, the server moves on within seconds to `gemini-3.1-flash-lite`, then `GEMINI_MODEL` and the larger Flash models. |
 | `GEMINI_ANALYSIS_MODEL` | `gemini-3.5-flash-lite` | Fast model for classifying what the player said. |
 | `GEMINI_TTS_MODEL` | `gemini-3.1-flash-tts-preview` | Speech model for the voices. |
 | `AI_MODE` | `auto` | `offline` forces offline mode even with a key. |

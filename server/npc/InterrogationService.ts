@@ -66,7 +66,7 @@ async function liveAnalysis(text: string, audio?: { data: string; mime: string }
     contents: [{ role: "user", parts }],
     schema: ANALYSIS_SCHEMA,
     temperature: 0.1,
-    timeoutMs: 15000,
+    timeoutMs: 6000,
   });
   const v = validateAnalysis(data, { intents: INTENTS, topics: TOPICS, tones: ["calm", "angry", "empathetic", "hesitant", "threatening"] });
   if (!v) return undefined;

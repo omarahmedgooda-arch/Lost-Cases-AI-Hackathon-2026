@@ -141,6 +141,7 @@ export class GameController {
         this.suspect.fear = state.fear;
         this.suspect.broken = broken;
       },
+      onSpeak: (seconds) => this.suspect.speak(seconds),
       onTranscript: (entries) => {
         this.progress.transcript = entries;
         saveProgress(this.progress);
@@ -406,7 +407,7 @@ export class GameController {
     show(this.playOverlay, false);
     this.hud.visible(false);
     this.placeSuspect(true);
-    this.cameraGoal = { pos: new THREE.Vector3(11.0, 1.27, 10.0), look: new THREE.Vector3(11.0, 0.66, 8.4) };
+    this.cameraGoal = { pos: new THREE.Vector3(11.0, 1.02, 9.85), look: new THREE.Vector3(11.0, 0.3, 8.4) };
     this.audio.music("interrogation");
     this.audio.ambience("tomb");
     let opening: string | null = null;

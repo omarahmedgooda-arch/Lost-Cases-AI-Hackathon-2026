@@ -18,6 +18,8 @@ interface Deps {
   aiMode: () => "live" | "offline";
   onEnd: () => void;
   onNpc: (state: NpcState, emotion: Emotion, broken: boolean) => void;
+  /** He says a line (the 3D figure moves as he talks). */
+  onSpeak: (seconds: number) => void;
   onTranscript: (entries: TranscriptEntry[]) => void;
 }
 
@@ -39,12 +41,6 @@ export class InterrogationUI {
   private strategy = h("div", { class: "iv-strategy", "data-test": "iv-strategy" });
   private why = h("div", { class: "iv-why" });
   private modeBadge = h("div", { class: "iv-mode", "data-test": "iv-mode" });
-  /** The cinematic view: his portrait fills the screen; his last words play as subtitles. */
-  private portraits: Record<"guarded" | "afraid" | "broken", HTMLImageElement> = {
-    guarded: h("img", { class: "iv-portrait on", src: "/media/amenpanefer/guarded.jpg", alt: "", draggable: "false" }),
-    afraid: h("img", { class: "iv-portrait", src: "/media/amenpanefer/afraid.jpg", alt: "", draggable: "false" }),
-    broken: h("img", { class: "iv-portrait", src: "/media/amenpanefer/broken.jpg", alt: "", draggable: "false" }),
-  };
   private subAsk = h("div", { class: "iv-sub-ask", dir: "auto" });
   private subLine = h("div", { class: "iv-sub-line", dir: "auto", "data-test": "iv-subtitle" });
   private subMeta = h("div", { class: "iv-sub-meta" });
@@ -92,7 +88,8 @@ export class InterrogationUI {
       h("div", { class: "iv-log-title", text: t("record") }),
       this.log,
     );
-    const stage = h("div", { class: "iv-stage" }, this.portraits.guarded, this.portraits.afraid, this.portraits.broken, h("div", { class: "iv-vignette" }));
+    // The live 3D scene shows through: he is in front of the camera, moving; this layer only darkens the edges.
+    const stage = h("div", { class: "iv-stage" }, h("div", { class: "iv-vignette" }));
     const top = h("div", { class: "iv-top" }, this.modeBadge, h("div", { class: "iv-top-actions" }, dossierBtn, this.endBtn));
     const subs = h("div", { class: "iv-subs" }, this.subAsk, this.subLine, this.subMeta);
     const dock = h(
@@ -127,7 +124,6 @@ export class InterrogationUI {
     this.entries = [...restore];
     if (opening && !restore.length) this.push({ who: "npc", text: opening, meta: { behavior: "denial", emotion: "guarded" } });
     this.renderState(state, "guarded", null, {});
-    this.setPortrait(state, "guarded", null, 0);
     const lastNpc = [...this.entries].reverse().find((e) => e.who === "npc");
     if (lastNpc) this.subtitle(lastNpc);
     this.renderChips();
@@ -162,6 +158,7 @@ export class InterrogationUI {
     this.entries.push(e);
     this.render(e);
     if (e.who === "npc" || (e.who === "thoth" && caption)) this.subtitle(e);
+    if (e.who === "npc") this.deps.onSpeak(Math.max(1.6, Math.min(9, e.text.length * 0.07)));
     if (e.who === "player") {
       this.subAsk.textContent = e.text ? `${t("you")}: ${e.text}` : `${t("showing")}: ${String((e.meta as any)?.evidence ?? "")}`;
       this.subLine.textContent = "";
@@ -219,13 +216,6 @@ export class InterrogationUI {
       this.subLine.classList.remove("waiting", "thoth");
       clear(this.subMeta);
     }
-  }
-
-  /** His face follows his state: guarded, then afraid, then broken once the truth is out. */
-  private setPortrait(s: NpcState, emotion: Emotion, behavior: string | null, revealed: number) {
-    const key: "guarded" | "afraid" | "broken" =
-      behavior === "full_admission" || emotion === "broken" || revealed >= 3 ? "broken" : s.fear >= 55 || emotion === "afraid" || emotion === "pleading" ? "afraid" : "guarded";
-    for (const [k, img] of Object.entries(this.portraits)) img.classList.toggle("on", k === key);
   }
 
   private toggleSide() {
@@ -407,7 +397,6 @@ export class InterrogationUI {
       });
       if (r.newlyRevealed) this.deps.audio.sfx("reveal");
       this.renderState(r.state, r.npc.emotion, r.npc.behavior, r.utilities);
-      this.setPortrait(r.state, r.npc.emotion, r.npc.behavior, r.revealed.length);
       this.renderChips();
       this.endBtn.disabled = !r.canEnd;
       this.endBtn.title = r.canEnd ? "" : t("needMoreTurns");
