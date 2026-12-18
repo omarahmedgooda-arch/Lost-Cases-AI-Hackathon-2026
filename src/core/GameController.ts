@@ -169,6 +169,7 @@ export class GameController {
     };
     this.menu.onNew = () => this.openArchive();
     this.menu.onContinue = () => void this.continueGame();
+    this.menu.onQuick = () => void this.quickInterrogation();
     this.menu.onResume = () => this.resumePlay();
     this.menu.onQuit = () => this.toMenu();
     this.menu.onSettings = (s) => this.applySettings(s);
@@ -252,6 +253,37 @@ export class GameController {
     this.menu.showMain(false);
     this.busy = false;
     await this.intro();
+  }
+
+  /**
+   * Straight to the AI interrogation, for someone who has a minute to try it: the first three pieces of evidence are
+   * already in the notebook, and the full investigation can still be played from the menu.
+   */
+  private async quickInterrogation() {
+    if (this.busy) return;
+    this.busy = true;
+    this.audio.init();
+    this.audio.sfx("ui");
+    clearProgress();
+    this.progress = blankProgress();
+    setToken(null);
+    const collected = this.episode.evidence.slice(0, this.episode.minEvidenceForInterrogation).map((e) => e.id);
+    try {
+      const s = await api.session(lang(), collected);
+      this.progress.sessionId = s.sessionId;
+      this.aiMode = s.aiMode;
+    } catch (e) {
+      this.hud.toast(String((e as Error).message), "warn");
+      this.busy = false;
+      return;
+    }
+    this.progress.collected = collected;
+    this.progress.suspectArrived = true;
+    for (const ev of this.episode.evidence) this.interactions.setEnabled(ev.id, !collected.includes(ev.id));
+    this.menu.showMain(false);
+    this.player.teleport(this.level.start.x, this.level.start.z + 4.5, Math.PI);
+    this.busy = false;
+    await this.startInterrogation();
   }
 
   private async continueGame() {

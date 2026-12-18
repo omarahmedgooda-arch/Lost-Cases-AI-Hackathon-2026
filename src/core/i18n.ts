@@ -41,6 +41,7 @@ export function tx(t: Text | undefined): string {
 
 const S = {
   newInvestigation: { ar: "تحقيق جديد", en: "New investigation" },
+  quickInterrogation: { ar: "جرّب الاستجواب بالذكاء الاصطناعي", en: "Try the AI interrogation" },
   music: { ar: "الموسيقى", en: "Music" },
   archive: { ar: "الأرشيف", en: "The archive" },
   archiveKicker: { ar: "كتاب الجد", en: "The grandfather's book" },

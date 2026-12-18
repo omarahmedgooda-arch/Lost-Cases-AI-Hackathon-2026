@@ -41,6 +41,8 @@ export class Menu {
   private slide = 0;
   private slideTimer = 0;
   onNew?: () => void;
+  /** Jump straight to the AI interrogation. */
+  onQuick?: () => void;
   onMusic?: (on: boolean) => void;
   onContinue?: () => void;
   onResume?: () => void;
@@ -106,6 +108,7 @@ export class Menu {
           { class: "menu-buttons" },
           h("button", { class: "menu-btn primary", "data-test": "menu-new", text: t("newInvestigation"), on: { click: () => this.onNew?.() } }),
           this.continueBtn,
+          h("button", { class: "menu-btn", "data-test": "menu-quick", text: t("quickInterrogation"), on: { click: () => this.onQuick?.() } }),
           h("button", { class: "menu-btn", "data-test": "menu-settings", text: t("settings"), on: { click: () => this.openSettings() } }),
         ),
         this.aiLine,

@@ -81,7 +81,7 @@ const BEHAVIOR_GUIDE: Record<Behavior, string> = {
 
 export function languageLine(lang: Lang): string {
   return lang === "ar"
-    ? "Reply in simple Egyptian colloquial Arabic (عامية مصرية بسيطة), as a working man from Thebes would speak in a modern dramatisation. No formal Modern Standard Arabic, no English."
+    ? "Reply ONLY in simple Egyptian colloquial Arabic (عامية مصرية بسيطة), the way a working man speaks in a modern Egyptian drama. Never Modern Standard Arabic, never English. Say «مش» not «ليس/لا», «معرفش» not «لا أعرف», «ده/دي» not «هذا/هذه», «اللي» not «الذي/التي», «ليه» not «لماذا», «إيه» not «ماذا», «فين» not «أين», «إزاي» not «كيف», «عايز» not «أريد», «دلوقتي» not «الآن», «حاجة» not «شيء»; no «لقد», «سوف», «لم», «لن», no tanween (ـاً)."
     : "Reply in plain, natural English.";
 }
 
